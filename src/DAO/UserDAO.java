@@ -8,6 +8,6 @@ package DAO;
  *
  * @author asus
  */
-public class Test {
+public class UserDAO {
     
 }

@@ -9,7 +9,7 @@ import java.sql.*;
  *
  * @author asus
  */
-public class MySQLConnection implements DataConnection{
+public class MySQLConnection implements DatabaseConnection{
     @Override
     public Connection openConnection() {
         try{
