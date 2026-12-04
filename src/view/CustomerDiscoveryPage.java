@@ -46,6 +46,7 @@ public class CustomerDiscoveryPage extends javax.swing.JFrame {
         logoLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         logoLabel.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/SetyuLogo.png"))); // NOI18N
 
+        searchField.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         searchField.setText("Search Local Services");
         searchField.addActionListener(this::searchFieldActionPerformed);
 

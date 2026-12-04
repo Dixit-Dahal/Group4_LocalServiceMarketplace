@@ -3,28 +3,8 @@
     <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
         <group>
-            <file>file:/C:/Users/bizar/OneDrive/Documents/NetBeansProjects/Group4_LocalServiceMarketplace/src/DAO/TestServiceDAO.java</file>
-            <file>file:/C:/Users/bizar/OneDrive/Documents/NetBeansProjects/Group4_LocalServiceMarketplace/src/model/Service.java</file>
-            <file>file:/C:/Users/bizar/OneDrive/Documents/NetBeansProjects/Group4_LocalServiceMarketplace/src/model/Category.java</file>
             <file>file:/C:/Users/bizar/OneDrive/Documents/NetBeansProjects/Group4_LocalServiceMarketplace/src/model/Test.java</file>
-            <file>file:/C:/Users/bizar/OneDrive/Documents/NetBeansProjects/Group4_LocalServiceMarketplace/src/model/Provider.java</file>
-            <file>file:/C:/Users/bizar/OneDrive/Documents/NetBeansProjects/Group4_LocalServiceMarketplace/src/DAO/ServiceDAO.java</file>
-            <file>file:/C:/Users/bizar/OneDrive/Documents/NetBeansProjects/Group4_LocalServiceMarketplace/src/DAO/ServiceRequestDAO.java</file>
-            <file>file:/C:/Users/bizar/OneDrive/Documents/NetBeansProjects/Group4_LocalServiceMarketplace/src/interfaces/Searchable.java</file>
-            <file>file:/C:/Users/bizar/OneDrive/Documents/NetBeansProjects/Group4_LocalServiceMarketplace/src/Filters/ServiceFilter.java</file>
-            <file>file:/C:/Users/bizar/OneDrive/Documents/NetBeansProjects/Group4_LocalServiceMarketplace/src/Filters/PriceFilter.java</file>
-            <file>file:/C:/Users/bizar/OneDrive/Documents/NetBeansProjects/Group4_LocalServiceMarketplace/src/Filters/RatingFilter.java</file>
-            <file>file:/C:/Users/bizar/OneDrive/Documents/NetBeansProjects/Group4_LocalServiceMarketplace/src/Filters/LocationFilter.java</file>
-            <file>file:/C:/Users/bizar/OneDrive/Documents/NetBeansProjects/Group4_LocalServiceMarketplace/src/controller/CustomerDiscoveryController.java</file>
-            <file>file:/C:/Users/bizar/OneDrive/Documents/NetBeansProjects/Group4_LocalServiceMarketplace/src/controller/ProviderDiscoveryController.java</file>
             <file>file:/C:/Users/bizar/OneDrive/Documents/NetBeansProjects/Group4_LocalServiceMarketplace/src/view/CustomerDiscoveryPage.java</file>
-            <file>file:/C:/Users/bizar/OneDrive/Documents/NetBeansProjects/Group4_LocalServiceMarketplace/src/view/ProviderDiscoveryPage.java</file>
-            <file>file:/C:/Users/bizar/OneDrive/Documents/NetBeansProjects/Group4_LocalServiceMarketplace/src/view/ServiceCard.java</file>
-            <file>file:/C:/Users/bizar/OneDrive/Documents/NetBeansProjects/Group4_LocalServiceMarketplace/src/view/RequestCard.java</file>
-            <file>file:/C:/Users/bizar/OneDrive/Documents/NetBeansProjects/Group4_LocalServiceMarketplace/src/model/ServiceRequest.java</file>
-            <file>file:/C:/Users/bizar/OneDrive/Documents/NetBeansProjects/Group4_LocalServiceMarketplace/src/Database/Test.java</file>
-            <file>file:/C:/Users/bizar/OneDrive/Documents/NetBeansProjects/Group4_LocalServiceMarketplace/src/Database/DBConnection.java</file>
-            <file>file:/C:/Users/bizar/OneDrive/Documents/NetBeansProjects/Group4_LocalServiceMarketplace/src/DAO/TestFilters.java</file>
         </group>
     </open-files>
 </project-private>
