@@ -6,8 +6,8 @@ package DAO;
 
 /**
  *
- * @author asus
+ * @author Kael
  */
-public class Test {
+public class ServiceRequestDAO {
     
 }
