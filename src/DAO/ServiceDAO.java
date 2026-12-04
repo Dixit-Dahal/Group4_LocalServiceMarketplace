@@ -9,7 +9,7 @@ package DAO;
  * @author Kael
  */
 import Database.DBConnection;
-import interfaces.Searchable;
+import view.Searchable;
 import model.Service;
 
 import java.sql.Connection;
