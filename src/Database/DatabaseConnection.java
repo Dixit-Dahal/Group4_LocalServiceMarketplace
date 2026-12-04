@@ -8,6 +8,7 @@ import java.sql.*;
  *
  * @author asus
  */
-public interface DataConnection {
-    Connection openConnection();
+public interface DatabaseConnection {
+    Connection openConnection(); 
+    void closeConnection (Connection connection);
 }
