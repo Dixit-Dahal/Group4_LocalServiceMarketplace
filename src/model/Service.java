@@ -9,7 +9,7 @@ package model;
  * @author Kael
  */
 public class Service {
-    // Encapsulation: private attributes
+
     private int serviceId;
     private String serviceName;
     private String category;
@@ -21,16 +21,13 @@ public class Service {
     private int providerId;
     private String providerName;
 
-    // Default constructor
     public Service() {
     }
 
-    // Parameterized constructor
-    public Service(int serviceId, String serviceName,
-            String category, double price,
-            String description, String location,
-            double rating, boolean featured,
-            int providerId, String providerName) {
+    public Service(int serviceId, String serviceName, String category,
+            double price, String description, String location,
+            double rating, boolean featured, int providerId,
+            String providerName) {
 
         this.serviceId = serviceId;
         this.serviceName = serviceName;
@@ -44,7 +41,6 @@ public class Service {
         this.providerName = providerName;
     }
 
-    // Getters and setters
     public int getServiceId() {
         return serviceId;
     }
@@ -74,9 +70,7 @@ public class Service {
     }
 
     public void setPrice(double price) {
-        if (price >= 0) {
-            this.price = price;
-        }
+        this.price = price;
     }
 
     public String getDescription() {
@@ -100,9 +94,7 @@ public class Service {
     }
 
     public void setRating(double rating) {
-        if (rating >= 0 && rating <= 5) {
-            this.rating = rating;
-        }
+        this.rating = rating;
     }
 
     public boolean isFeatured() {

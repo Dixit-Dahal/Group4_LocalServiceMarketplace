@@ -1,15 +1,12 @@
+
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
+
 package DAO;
 
-/**
- *
- * @author Kael
- */
-import Database.DBConnection;
-import view.Searchable;
+import database.MySQLConnection;
 import model.Service;
 
 import java.sql.Connection;
@@ -19,131 +16,79 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-public class ServiceDAO implements Searchable {
 
-    // Retrieve all active services
-    public List<Service> getAllServices() {
+/**
+ *
+ * @author Kael
+ */
+public class ServiceDAO {
+
+    private final MySQLConnection mySQL = new MySQLConnection();
+
+    // Retrieves services using a provider's unique ID.
+    public List<Service> getServicesByProviderId(int providerId) {
+
+        String sql = "SELECT s.service_id, s.service_name, "
+                + "c.category_name, s.price, s.description, "
+                + "s.location, s.rating, s.is_featured, "
+                + "s.provider_id, u.full_name "
+                + "FROM services s "
+                + "JOIN categories c ON s.category_id = c.category_id "
+                + "JOIN users u ON s.provider_id = u.user_id "
+                + "WHERE s.provider_id = ? AND s.is_active = 1";
+
+        Connection con = null;
+        PreparedStatement pstm = null;
+        ResultSet rs = null;
 
         List<Service> services = new ArrayList<>();
 
-        String sql = """
-            SELECT
-                s.service_id,
-                s.service_name,
-                c.category_name,
-                s.price,
-                s.description,
-                s.location,
-                s.rating,
-                s.is_featured,
-                u.user_id,
-                u.full_name
-            FROM services s
-            JOIN categories c
-                ON s.category_id = c.category_id
-            JOIN users u
-                ON s.provider_id = u.user_id
-            WHERE s.is_active = TRUE
-            """;
+        try {
+            con = mySQL.openConnection();
 
-        try (Connection connection = DBConnection.getConnection();
-             PreparedStatement statement =
-                     connection.prepareStatement(sql);
-             ResultSet result = statement.executeQuery()) {
+            if (con == null) {
+                return services;
+            }
 
-            while (result.next()) {
+            pstm = con.prepareStatement(sql);
 
-                Service service = new Service(
-                    result.getInt("service_id"),
-                    result.getString("service_name"),
-                    result.getString("category_name"),
-                    result.getDouble("price"),
-                    result.getString("description"),
-                    result.getString("location"),
-                    result.getDouble("rating"),
-                    result.getBoolean("is_featured"),
-                    result.getInt("user_id"),
-                    result.getString("full_name")
-                );
+            pstm.setInt(1, providerId);
+
+            rs = pstm.executeQuery();
+
+            while (rs.next()) {
+
+                Service service = new Service();
+
+                service.setServiceId(rs.getInt("service_id"));
+                service.setServiceName(rs.getString("service_name"));
+                service.setCategory(rs.getString("category_name"));
+                service.setPrice(rs.getDouble("price"));
+                service.setDescription(rs.getString("description"));
+                service.setLocation(rs.getString("location"));
+                service.setRating(rs.getDouble("rating"));
+                service.setFeatured(rs.getBoolean("is_featured"));
+                service.setProviderId(rs.getInt("provider_id"));
+                service.setProviderName(rs.getString("full_name"));
 
                 services.add(service);
             }
 
         } catch (SQLException e) {
-            System.out.println("Error retrieving services!");
-            e.printStackTrace();
-        }
+            System.out.println("Error retrieving provider services: " + e.getMessage());
 
-        return services;
-    }
+        } finally {
 
-    // Search services using a keyword
-    @Override
-    public List<Service> search(String keyword) {
+            // Close resources in reverse order of creation.
+            try {
+                if (rs != null) rs.close();
+                if (pstm != null) pstm.close();
 
-        List<Service> services = new ArrayList<>();
-
-        String sql = """
-            SELECT
-                s.service_id,
-                s.service_name,
-                c.category_name,
-                s.price,
-                s.description,
-                s.location,
-                s.rating,
-                s.is_featured,
-                u.user_id,
-                u.full_name
-            FROM services s
-            JOIN categories c
-                ON s.category_id = c.category_id
-            JOIN users u
-                ON s.provider_id = u.user_id
-            WHERE s.is_active = TRUE
-            AND (
-                s.service_name LIKE ?
-                OR c.category_name LIKE ?
-                OR s.description LIKE ?
-                OR s.location LIKE ?
-                OR u.full_name LIKE ?
-            )
-            """;
-
-        try (Connection connection = DBConnection.getConnection();
-             PreparedStatement statement =
-                     connection.prepareStatement(sql)) {
-
-            String searchValue = "%" + keyword + "%";
-
-            for (int i = 1; i <= 5; i++) {
-                statement.setString(i, searchValue);
+            } catch (SQLException e) {
+                System.out.println("Error closing query resources: " + e.getMessage());
             }
 
-            try (ResultSet result = statement.executeQuery()) {
-
-                while (result.next()) {
-
-                    Service service = new Service(
-                        result.getInt("service_id"),
-                        result.getString("service_name"),
-                        result.getString("category_name"),
-                        result.getDouble("price"),
-                        result.getString("description"),
-                        result.getString("location"),
-                        result.getDouble("rating"),
-                        result.getBoolean("is_featured"),
-                        result.getInt("user_id"),
-                        result.getString("full_name")
-                    );
-
-                    services.add(service);
-                }
-            }
-
-        } catch (SQLException e) {
-            System.out.println("Error searching services!");
-            e.printStackTrace();
+            mySQL.closeConnection(con);
         }
 
         return services;

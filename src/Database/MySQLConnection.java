@@ -2,24 +2,26 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package Database;
-import java.sql.*;
+package database;
 
+import java.sql.Connection;
+import java.sql.*;
 /**
  *
- * @author kael
+ * @author Kael
  */
-public class MySQLConnection implements DataConnection{
+public class MySQLConnection implements DataConnection {
+    
     @Override
     public Connection openConnection() {
         try{
-            String Database = "CollegeDb";
+            String database = "setyu";
             String username = "root";
-            String password = "staticintFunc1(SQL)";
+            String password = "K@elt00l@zy";
             
             Connection connection;
             connection = DriverManager.getConnection(
-                    "jdbc:mysql://localhost:3306/" + Database, username, password
+                    "jdbc:mysql://localhost:3306/" + database, username, password
             );
             if (connection == null){
                 System.out.println("Not Connected");
@@ -33,11 +35,18 @@ public class MySQLConnection implements DataConnection{
         } catch(Exception e){
             System.out.println(e);
         }
-        return null;
+        return null;         
     }
     
-    public static void main(String[] args) {
-    MySQLConnection db = new MySQLConnection();
-    db.openConnection();
+    @Override
+public void closeConnection(Connection conn) {
+    try {
+        if (conn != null && !conn.isClosed()) {
+            conn.close();
+        }
+    }catch(Exception e) {
+        System.out.print(e);
+        }
     }
 }
+
