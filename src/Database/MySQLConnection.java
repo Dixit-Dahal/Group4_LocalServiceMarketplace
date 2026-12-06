@@ -17,7 +17,7 @@ public class MySQLConnection implements DataConnection {
         try{
             String database = "setyu";
             String username = "root";
-            String password = "K@elt00l@zy";
+            String password = "staticintFunc1(SQL)";
             
             Connection connection;
             connection = DriverManager.getConnection(
