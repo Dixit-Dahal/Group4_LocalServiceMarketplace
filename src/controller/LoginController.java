@@ -31,7 +31,7 @@ public class LoginController {
                     "Login Status",
                     JOptionPane.INFORMATION_MESSAGE
             );
-            loginWindow.dispose();
+//            loginWindow.dispose();
 //            new CustomerDiscoveryPage().setVisible(true);
         } else {
             JOptionPane.showMessageDialog(
@@ -63,7 +63,7 @@ public class LoginController {
                     "Admin Login Status",
                     JOptionPane.INFORMATION_MESSAGE
             );
-            loginWindow.dispose();
+//            loginWindow.dispose();
 //            new CustomerDiscoveryPage().setVisible(true);
         } else {
             JOptionPane.showMessageDialog(
@@ -121,16 +121,53 @@ public class LoginController {
             );
         }
     }
-
+        
     // 4. "Continue with Google" button
     public void handleGoogleLogin(Window loginWindow) {
-        JOptionPane.showMessageDialog(
+        String googleEmail = JOptionPane.showInputDialog(
                 loginWindow,
-                "Google login is not set up yet.",
-                "Google Sign-In",
-                JOptionPane.INFORMATION_MESSAGE
+                "Enter your Google account email:",
+                "Continue with Google",
+                JOptionPane.PLAIN_MESSAGE
         );
+
+        if (googleEmail == null) {
+            return; // User cancelled
+        }
+
+        String cleanEmail = googleEmail.trim().toLowerCase();
+        if (cleanEmail.isEmpty() || !cleanEmail.contains("@")) {
+            JOptionPane.showMessageDialog(
+                    loginWindow,
+                    "Please enter a valid Google email address.",
+                    "Google Sign-In",
+                    JOptionPane.WARNING_MESSAGE
+            );
+            return;
+        }
+
+        User user = userDAO.findGoogleUserByEmail(cleanEmail);
+        if (user != null) {
+            JOptionPane.showMessageDialog(
+                    loginWindow,
+                    "Login successful! Welcome, " + user.getEmail(),
+                    "Login Status",
+                    JOptionPane.INFORMATION_MESSAGE
+            );
+            // TODO: Uncomment once CustomerDiscoveryPage is ready:
+            // loginWindow.dispose();
+            // new CustomerDiscoveryPage().setVisible(true);
+        } else {
+            JOptionPane.showMessageDialog(
+                    loginWindow,
+                    "Account doesn't exist, please register.",
+                    "Google Sign-In",
+                    JOptionPane.WARNING_MESSAGE
+            );
+            openRegister(loginWindow);
+        }
     }
+    
 
     // 5. "Sign up" button
     public void openRegister(Window loginWindow) {

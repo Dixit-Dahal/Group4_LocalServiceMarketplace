@@ -88,4 +88,65 @@ public class UserDAO {
         }
         return false;
     }
+    
+//    public User loginOrRegisterGoogleUser(String email) {
+//    String selectSql = "SELECT id, email, password, role FROM users WHERE email = ?";
+//    String insertSql = "INSERT INTO users (email, password, role, provider) VALUES (?, ?, 'user', 'google')";
+//
+//    try (Connection conn = getConn();
+//         PreparedStatement selectStmt = conn.prepareStatement(selectSql)) {
+//
+//        selectStmt.setString(1, email);
+//        try (ResultSet rs = selectStmt.executeQuery()) {
+//            if (rs.next()) {
+//                return new User(
+//                        rs.getInt("id"),
+//                        rs.getString("email"),
+//                        rs.getString("password"),
+//                        rs.getString("role")
+//                );
+//            }
+//        }
+//
+//            // Not found yet -> create a new customer/user account
+//            try (PreparedStatement insertStmt = conn.prepareStatement(insertSql, Statement.RETURN_GENERATED_KEYS)) {
+//                insertStmt.setString(1, email);
+//                insertStmt.setString(2, "GOOGLE_AUTH_" + java.util.UUID.randomUUID());
+//                int rows = insertStmt.executeUpdate();
+//
+//                if (rows > 0) {
+//                    try (ResultSet keys = insertStmt.getGeneratedKeys()) {
+//                        int newId = keys.next() ? keys.getInt(1) : 0;
+//                        return new User(newId, email, "", "user");
+//                    }
+//                }
+//            }
+//
+//        } catch (SQLException e) {
+//            e.printStackTrace();
+//        }
+//        return null;
+//    }
+//    
+    public User findGoogleUserByEmail(String email) {
+    String sql = "SELECT id, email, password, role FROM users WHERE email = ?";
+    try (Connection conn = getConn();
+         PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+        stmt.setString(1, email);
+        try (ResultSet rs = stmt.executeQuery()) {
+            if (rs.next()) {
+                return new User(
+                        rs.getInt("id"),
+                        rs.getString("email"),
+                        rs.getString("password"),
+                        rs.getString("role")
+                );
+            }
+        }
+    } catch (SQLException e) {
+        e.printStackTrace();
+    }
+    return null;
+}   
 }

@@ -7,10 +7,12 @@
             <file>file:/Users/shresthashreejen/NetBeansProjects/Group4_LocalServiceMarketplace/src/Database/MySQLConnection.java</file>
             <file>file:/Users/shresthashreejen/NetBeansProjects/Group4_LocalServiceMarketplace/src/Group4_LocalServiceMarketplace/Group4_LocalServiceMarketplace.java</file>
             <file>file:/Users/shresthashreejen/NetBeansProjects/Group4_LocalServiceMarketplace/src/view/login.java</file>
-            <file>file:/Users/shresthashreejen/NetBeansProjects/Group4_LocalServiceMarketplace/src/UserDAO.java</file>
             <file>file:/Users/shresthashreejen/NetBeansProjects/Group4_LocalServiceMarketplace/src/controller/LoginController.java</file>
             <file>file:/Users/shresthashreejen/NetBeansProjects/Group4_LocalServiceMarketplace/src/model/User.java</file>
             <file>file:/Users/shresthashreejen/NetBeansProjects/Group4_LocalServiceMarketplace/src/view/Register.java</file>
+            <file>file:/Users/shresthashreejen/NetBeansProjects/Group4_LocalServiceMarketplace/src/DAO/UserDAO.java</file>
+            <file>file:/Users/shresthashreejen/NetBeansProjects/Group4_LocalServiceMarketplace/src/view/CustomerDiscoveryPage.java</file>
+            <file>file:/Users/shresthashreejen/NetBeansProjects/Group4_LocalServiceMarketplace/src/view/test.java</file>
         </group>
     </open-files>
 </project-private>
