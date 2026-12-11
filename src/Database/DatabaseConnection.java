@@ -9,5 +9,6 @@ import java.sql.*;
  * @author asus
  */
 public interface DatabaseConnection {
-    Connection openConnection();
+    Connection openConnection(); 
+    void closeConnection (Connection connection);
 }

@@ -13,7 +13,7 @@ public class MySQLConnection implements DatabaseConnection{
     @Override
     public Connection openConnection() {
         try{
-            String Database = "CollegeDb";
+            String Database = "LocalServiceMarketplace";
             String username = "root";
             String password = "staticintFunc1(SQL)";
             
@@ -35,9 +35,16 @@ public class MySQLConnection implements DatabaseConnection{
         }
         return null;
     }
-    
-    public static void main(String[] args) {
-    MySQLConnection db = new MySQLConnection();
-    db.openConnection();
-    }
+
+    @Override
+    public void closeConnection(Connection connection) {
+        try{
+            if (connection != null && !connection.isClosed()) {
+            connection.close();
+            System.out.println("Database connection closed.");
+            }
+        }catch(Exception e){
+                    System.out.println(e);
+                }
+   }
 }
