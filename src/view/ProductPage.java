@@ -7,6 +7,7 @@ package view;
 import model.ProductData;
 import controller.ProductController;
 import java.util.List;
+import utils.ImageUtils;
 
 
 /**
@@ -23,7 +24,21 @@ public class ProductPage extends javax.swing.JFrame {
     public ProductPage() {
         initComponents();
     }
+    
+    private String generateStars(Double rating) {
+        int filledStars = (int) Math.round(rating);
+        StringBuilder stars = new StringBuilder();
 
+        for (int i = 0; i < 5; i++) {
+            if (i < filledStars) {
+                stars.append("\u2605"); // Filled star
+            } else {
+                stars.append("\u2606"); // Empty star
+            }
+        }
+
+        return stars.toString();
+    }
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -98,6 +113,7 @@ public class ProductPage extends javax.swing.JFrame {
         searchIcon.setIcon(new com.formdev.flatlaf.extras.FlatSVGIcon("view\\icons\\searchIcon.svg", 49, 54));
         searchIcon.setText("icon");
 
+        searchBar.setFont(new java.awt.Font("Dialog", 0, 14)); // NOI18N
         searchBar.setText("Search");
         searchBar.addActionListener(this::searchBarActionPerformed);
 
@@ -147,7 +163,7 @@ public class ProductPage extends javax.swing.JFrame {
                         .addComponent(setyuLogo, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(18, 18, 18)
                         .addComponent(searchField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 24, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(aboutButton, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(18, 18, 18)
                         .addComponent(homeButton, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -188,7 +204,7 @@ public class ProductPage extends javax.swing.JFrame {
         relatedProductTitle4.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         relatedProductTitle4.setText("Product_Title");
 
-        relatedProductRatingsVal4.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        relatedProductRatingsVal4.setFont(new java.awt.Font("Segoe UI Symbol", 0, 18)); // NOI18N
         relatedProductRatingsVal4.setText("ratings_val");
 
         relatedProductPriceVal4.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
@@ -215,8 +231,8 @@ public class ProductPage extends javax.swing.JFrame {
                     .addGroup(RelatedProduct4Layout.createSequentialGroup()
                         .addGroup(RelatedProduct4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(relatedProductPriceVal4, javax.swing.GroupLayout.PREFERRED_SIZE, 87, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(relatedProductRatingsVal4, javax.swing.GroupLayout.PREFERRED_SIZE, 74, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 89, Short.MAX_VALUE)
+                            .addComponent(relatedProductRatingsVal4, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 61, Short.MAX_VALUE)
                         .addComponent(relatedProductBookButton4, javax.swing.GroupLayout.PREFERRED_SIZE, 112, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap())
         );
@@ -246,7 +262,7 @@ public class ProductPage extends javax.swing.JFrame {
         relatedProductTitle3.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         relatedProductTitle3.setText("Product_Title");
 
-        relatedProductRatingsVal3.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        relatedProductRatingsVal3.setFont(new java.awt.Font("Segoe UI Symbol", 0, 18)); // NOI18N
         relatedProductRatingsVal3.setText("ratings_val");
 
         relatedProductPriceVal3.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
@@ -273,8 +289,8 @@ public class ProductPage extends javax.swing.JFrame {
                     .addGroup(RelatedProduct3Layout.createSequentialGroup()
                         .addGroup(RelatedProduct3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(relatedProductPriceVal3, javax.swing.GroupLayout.PREFERRED_SIZE, 87, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(relatedProductRatingsVal3, javax.swing.GroupLayout.PREFERRED_SIZE, 74, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 89, Short.MAX_VALUE)
+                            .addComponent(relatedProductRatingsVal3, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 61, Short.MAX_VALUE)
                         .addComponent(relatedProductBookButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 112, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap())
         );
@@ -304,7 +320,7 @@ public class ProductPage extends javax.swing.JFrame {
         relatedProductTitle1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         relatedProductTitle1.setText("Product_Title");
 
-        relatedProductRatingsVal1.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        relatedProductRatingsVal1.setFont(new java.awt.Font("Segoe UI Symbol", 0, 18)); // NOI18N
         relatedProductRatingsVal1.setText("ratings_val");
 
         relatedProductPriceVal1.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
@@ -334,8 +350,8 @@ public class ProductPage extends javax.swing.JFrame {
                     .addGroup(RelatedProduct1Layout.createSequentialGroup()
                         .addGroup(RelatedProduct1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(relatedProductPriceVal1, javax.swing.GroupLayout.PREFERRED_SIZE, 87, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(relatedProductRatingsVal1, javax.swing.GroupLayout.PREFERRED_SIZE, 74, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 67, Short.MAX_VALUE)
+                            .addComponent(relatedProductRatingsVal1, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 39, Short.MAX_VALUE)
                         .addComponent(relatedProductBookButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 112, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(22, 22, 22))))
         );
@@ -371,7 +387,7 @@ public class ProductPage extends javax.swing.JFrame {
         relatedProductBookButton2.setText("Book Now");
         relatedProductBookButton2.addActionListener(this::relatedProductBookButton2ActionPerformed);
 
-        relatedProductRatingsVal2.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        relatedProductRatingsVal2.setFont(new java.awt.Font("Segoe UI Symbol", 0, 18)); // NOI18N
         relatedProductRatingsVal2.setText("ratings_val");
 
         relatedProductPriceVal2.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
@@ -392,8 +408,8 @@ public class ProductPage extends javax.swing.JFrame {
                     .addGroup(RelatedProduct2Layout.createSequentialGroup()
                         .addGroup(RelatedProduct2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(relatedProductPriceVal2, javax.swing.GroupLayout.PREFERRED_SIZE, 87, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(relatedProductRatingsVal2, javax.swing.GroupLayout.PREFERRED_SIZE, 74, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 89, Short.MAX_VALUE)
+                            .addComponent(relatedProductRatingsVal2, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 61, Short.MAX_VALUE)
                         .addComponent(relatedProductBookButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 112, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap())
         );
@@ -439,7 +455,7 @@ public class ProductPage extends javax.swing.JFrame {
         bookButton.setText("Book Now");
         bookButton.addActionListener(this::bookButtonActionPerformed);
 
-        ratingsVal.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        ratingsVal.setFont(new java.awt.Font("Segoe UI Symbol", 0, 18)); // NOI18N
         ratingsVal.setText("Ratings_val");
 
         priceLabel.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
@@ -464,43 +480,42 @@ public class ProductPage extends javax.swing.JFrame {
             .addGroup(pageBackgroundLayout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(pageBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(navigationBar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(navigationBar, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
                     .addGroup(pageBackgroundLayout.createSequentialGroup()
+                        .addGap(7, 7, 7)
                         .addGroup(pageBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(pageBackgroundLayout.createSequentialGroup()
-                                .addGap(14, 14, 14)
+                                .addComponent(productImage, javax.swing.GroupLayout.PREFERRED_SIZE, 608, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(90, 90, 90)
+                                .addGroup(pageBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addGroup(pageBackgroundLayout.createSequentialGroup()
+                                        .addComponent(priceLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 82, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addGap(18, 18, 18)
+                                        .addComponent(priceVal, javax.swing.GroupLayout.PREFERRED_SIZE, 116, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                    .addGroup(pageBackgroundLayout.createSequentialGroup()
+                                        .addComponent(ratingsLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 82, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addGap(18, 18, 18)
+                                        .addComponent(ratingsVal, javax.swing.GroupLayout.PREFERRED_SIZE, 116, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                    .addGroup(pageBackgroundLayout.createSequentialGroup()
+                                        .addGap(25, 25, 25)
+                                        .addComponent(bookButton, javax.swing.GroupLayout.PREFERRED_SIZE, 217, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addGap(18, 18, 18)
+                                        .addComponent(shareButton, javax.swing.GroupLayout.PREFERRED_SIZE, 217, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                    .addComponent(descriptionField, javax.swing.GroupLayout.PREFERRED_SIZE, 722, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(productTitle, javax.swing.GroupLayout.PREFERRED_SIZE, 303, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGap(0, 1, Short.MAX_VALUE))
+                            .addGroup(pageBackgroundLayout.createSequentialGroup()
                                 .addGroup(pageBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addComponent(relatedProductsLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 183, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addGroup(pageBackgroundLayout.createSequentialGroup()
                                         .addComponent(RelatedProduct1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                                         .addGap(71, 71, 71)
-                                        .addComponent(RelatedProduct2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pageBackgroundLayout.createSequentialGroup()
-                                .addComponent(productImage, javax.swing.GroupLayout.PREFERRED_SIZE, 608, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(68, 68, 68)))
-                        .addGroup(pageBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                            .addGroup(pageBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                .addGroup(pageBackgroundLayout.createSequentialGroup()
-                                    .addComponent(priceLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 82, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addGap(18, 18, 18)
-                                    .addComponent(priceVal, javax.swing.GroupLayout.PREFERRED_SIZE, 116, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addGroup(pageBackgroundLayout.createSequentialGroup()
-                                    .addComponent(ratingsLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 82, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addGap(18, 18, 18)
-                                    .addComponent(ratingsVal, javax.swing.GroupLayout.PREFERRED_SIZE, 116, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addGroup(pageBackgroundLayout.createSequentialGroup()
-                                    .addGap(25, 25, 25)
-                                    .addComponent(bookButton, javax.swing.GroupLayout.PREFERRED_SIZE, 217, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addGap(18, 18, 18)
-                                    .addComponent(shareButton, javax.swing.GroupLayout.PREFERRED_SIZE, 217, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addComponent(descriptionField, javax.swing.GroupLayout.PREFERRED_SIZE, 722, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addComponent(productTitle, javax.swing.GroupLayout.PREFERRED_SIZE, 303, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addGroup(pageBackgroundLayout.createSequentialGroup()
+                                        .addComponent(RelatedProduct2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                                 .addGap(70, 70, 70)
                                 .addComponent(RelatedProduct3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 70, Short.MAX_VALUE)
-                                .addComponent(RelatedProduct4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 24, Short.MAX_VALUE)))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(RelatedProduct4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(14, 14, 14)))))
                 .addContainerGap())
         );
         pageBackgroundLayout.setVerticalGroup(
@@ -527,7 +542,7 @@ public class ProductPage extends javax.swing.JFrame {
                             .addComponent(bookButton, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(shareButton, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)))
                     .addComponent(productImage, javax.swing.GroupLayout.PREFERRED_SIZE, 337, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(27, 27, 27)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 173, Short.MAX_VALUE)
                 .addComponent(relatedProductsLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(pageBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
@@ -535,7 +550,7 @@ public class ProductPage extends javax.swing.JFrame {
                     .addComponent(RelatedProduct3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(RelatedProduct4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(RelatedProduct1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap())
+                .addGap(98, 98, 98))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -548,7 +563,7 @@ public class ProductPage extends javax.swing.JFrame {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addComponent(pageBackground, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 274, Short.MAX_VALUE))
+                .addGap(0, 320, Short.MAX_VALUE))
         );
 
         pack();
@@ -602,7 +617,15 @@ public class ProductPage extends javax.swing.JFrame {
 
         priceVal.setText(String.valueOf(product.getPrice()));
 
-        ratingsVal.setText(String.valueOf(product.getRating()));
+        ratingsVal.setText(generateStars(product.getRating()));
+        ratingsVal.setForeground(new java.awt.Color(245, 184, 0));
+        
+        productImage.setText("");
+
+        productImage.setIcon(
+            ImageUtils.scaleImage(
+                product.getImagePath(), 608, 337)
+        );
     }
     
     public void setRelatedProducts(List<ProductData> relatedProducts) {
@@ -627,6 +650,13 @@ public class ProductPage extends javax.swing.JFrame {
             relatedProductRatingsVal3,
             relatedProductRatingsVal4
         };
+        
+        javax.swing.JLabel[] images = {
+            relatedProductsImg1,
+            relatedProductsImg2,
+            relatedProductsImg3,
+            relatedProductsImg4
+        };
 
         for (int i = 0; i < relatedProducts.size() && i < 4; i++) {
 
@@ -635,12 +665,36 @@ public class ProductPage extends javax.swing.JFrame {
             titles[i].setText(product.getTitle());
 
             prices[i].setText("Rs. " + product.getPrice());
+            
+            images[i].setText("");
 
-            if (product.getRating() != null) {
-                ratings[i].setText(String.valueOf(product.getRating()));
+            images[i].setIcon(
+            ImageUtils.scaleImage(
+            relatedProducts.get(i).getImagePath(),
+            200,
+            134
+    )
+);
+
+            if (relatedProducts.get(i).getRating() != null) {
+                ratings[i].setText(generateStars(relatedProducts.get(i).getRating()));
+                
+                ratings[i].setForeground(new java.awt.Color(245, 184, 0));
             } else {
                 ratings[i].setText("Not rated yet");
             }
+            
+            int imageWidth = images[i].getWidth();
+            int imageHeight = images[i].getHeight();
+
+            images[i].setText("");
+            images[i].setIcon(
+                ImageUtils.scaleImage(
+                    relatedProducts.get(i).getImagePath(),
+                    imageWidth,
+                    imageHeight
+                )
+            );
         }
     }
     
@@ -674,10 +728,12 @@ public class ProductPage extends javax.swing.JFrame {
 
             ProductController controller = new ProductController(page);
 
+            page.setVisible(true);
+            
+            javax.swing.SwingUtilities.invokeLater(() -> {
             controller.loadProduct(1);
 
-            page.setVisible(true);
-
+            });
         });
     }
 

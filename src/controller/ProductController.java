@@ -68,7 +68,7 @@ public class ProductController {
         product1.setProductId(2);
         product1.setTitle("Electrical Repair");
         product1.setDescription("Electrical installation and household repair services.");
-        product1.setImagePath("electrical.jpg");
+        product1.setImagePath("products/electrical.jpg");
         product1.setPrice(new BigDecimal("2000.00"));
         product1.setRating(4.2);
 
@@ -76,7 +76,7 @@ public class ProductController {
         product2.setProductId(3);
         product2.setTitle("Home Cleaning");
         product2.setDescription("Complete residential cleaning services.");
-        product2.setImagePath("cleaning.jpg");
+        product2.setImagePath("products/cleaning.jpg");
         product2.setPrice(new BigDecimal("1200.00"));
         product2.setRating(4.8);
 
@@ -84,7 +84,7 @@ public class ProductController {
         product3.setProductId(4);
         product3.setTitle("Painting Service");
         product3.setDescription("Professional interior and exterior painting.");
-        product3.setImagePath("painting.jpg");
+        product3.setImagePath("products/painting.jpg");
         product3.setPrice(new BigDecimal("3000.00"));
         product3.setRating(4.5);
 
@@ -92,7 +92,7 @@ public class ProductController {
         product4.setProductId(5);
         product4.setTitle("Carpentry Service");
         product4.setDescription("Furniture repair and custom carpentry services.");
-        product4.setImagePath("carpentry.jpg");
+        product4.setImagePath("products/carpentry.jpg");
         product4.setPrice(new BigDecimal("2500.00"));
         product4.setRating(4.3);
 
