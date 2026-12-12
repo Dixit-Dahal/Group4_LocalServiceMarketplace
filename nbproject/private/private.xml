@@ -3,13 +3,18 @@
     <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
         <group>
-            <file>file:/C:/Users/bizar/OneDrive/Documents/NetBeansProjects/Group4_LocalServiceMarketplace/src/view/ManageProviderSkills.java</file>
-            <file>file:/C:/Users/bizar/OneDrive/Documents/NetBeansProjects/Group4_LocalServiceMarketplace/src/model/Skill.java</file>
-            <file>file:/C:/Users/bizar/OneDrive/Documents/NetBeansProjects/Group4_LocalServiceMarketplace/src/DAO/SkillDAO.java</file>
             <file>file:/C:/Users/bizar/OneDrive/Documents/NetBeansProjects/Group4_LocalServiceMarketplace/src/view/CustomerDiscoveryPage.java</file>
             <file>file:/C:/Users/bizar/OneDrive/Documents/NetBeansProjects/Group4_LocalServiceMarketplace/src/DAO/ServiceDAO.java</file>
-            <file>file:/C:/Users/bizar/OneDrive/Documents/NetBeansProjects/Group4_LocalServiceMarketplace/src/DAO/ServiceDAOTest.java</file>
-            <file>file:/C:/Users/bizar/OneDrive/Documents/NetBeansProjects/Group4_LocalServiceMarketplace/src/view/skillCard.java</file>
+            <file>file:/C:/Users/bizar/OneDrive/Documents/NetBeansProjects/Group4_LocalServiceMarketplace/src/view/test.java</file>
+            <file>file:/C:/Users/bizar/OneDrive/Documents/NetBeansProjects/Group4_LocalServiceMarketplace/src/Database/MySQLConnection.java</file>
+            <file>file:/C:/Users/bizar/OneDrive/Documents/NetBeansProjects/Group4_LocalServiceMarketplace/src/DAO/ServiceRequestDAO.java</file>
+            <file>file:/C:/Users/bizar/OneDrive/Documents/NetBeansProjects/Group4_LocalServiceMarketplace/src/DAO/UserDAO.java</file>
+            <file>file:/C:/Users/bizar/OneDrive/Documents/NetBeansProjects/Group4_LocalServiceMarketplace/src/Database/DatabaseConnection.java</file>
+            <file>file:/C:/Users/bizar/OneDrive/Documents/NetBeansProjects/Group4_LocalServiceMarketplace/src/DAO/TestServiceDAO.java</file>
+            <file>file:/C:/Users/bizar/OneDrive/Documents/NetBeansProjects/Group4_LocalServiceMarketplace/src/view/ProviderDiscoveryPage.java</file>
+            <file>file:/C:/Users/bizar/OneDrive/Documents/NetBeansProjects/Group4_LocalServiceMarketplace/src/view/RequestCard.java</file>
+            <file>file:/C:/Users/bizar/OneDrive/Documents/NetBeansProjects/Group4_LocalServiceMarketplace/src/view/ServiceCard.java</file>
+            <file>file:/C:/Users/bizar/OneDrive/Documents/NetBeansProjects/Group4_LocalServiceMarketplace/src/view/frontend.java</file>
         </group>
     </open-files>
 </project-private>
