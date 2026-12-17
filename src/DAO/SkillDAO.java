@@ -29,8 +29,7 @@ public class SkillDAO {
         List<Skill> skills = new ArrayList<>();
 
         String sql = """
-                SELECT provider_skill_id, provider_id, skill_name,
-                       skill_logo, skill_description
+                SELECT provider_skill_id, provider_id, skill_name
                 FROM provider_skills
                 WHERE provider_id = ?
                 ORDER BY skill_name
@@ -47,9 +46,7 @@ public class SkillDAO {
                     skills.add(new Skill(
                             rs.getInt("provider_skill_id"),
                             rs.getInt("provider_id"),
-                            rs.getString("skill_name"),
-                            rs.getString("skill_logo"),
-                            rs.getString("skill_description")
+                            rs.getString("skill_name")
                     ));
                 }
             }
@@ -105,26 +102,19 @@ public class SkillDAO {
         }
     }
 
-    // Edit skill name, logo and description
+    // Update only the skill name
     public boolean updateSkill(int providerSkillId,
                                int providerId,
-                               String newSkillName,
-                               String newSkillLogo,
-                               String newSkillDescription) {
+                               String newSkillName) {
 
         if (newSkillName == null || newSkillName.trim().isEmpty()
-                || newSkillName.trim().length() > 100
-                || newSkillLogo == null || newSkillLogo.trim().isEmpty()
-                || newSkillDescription == null
-                || newSkillDescription.trim().length() > 25) {
+                || newSkillName.trim().length() > 100) {
             return false;
         }
 
         String sql = """
                 UPDATE provider_skills
-                SET skill_name = ?,
-                    skill_logo = ?,
-                    skill_description = ?
+                SET skill_name = ?
                 WHERE provider_skill_id = ?
                 AND provider_id = ?
                 """;
@@ -133,10 +123,8 @@ public class SkillDAO {
              PreparedStatement pst = conn.prepareStatement(sql)) {
 
             pst.setString(1, newSkillName.trim());
-            pst.setString(2, newSkillLogo.trim());
-            pst.setString(3, newSkillDescription.trim());
-            pst.setInt(4, providerSkillId);
-            pst.setInt(5, providerId);
+            pst.setInt(2, providerSkillId);
+            pst.setInt(3, providerId);
 
             return pst.executeUpdate() > 0;
 
@@ -195,5 +183,115 @@ public class SkillDAO {
         }
 
         return 0;
+    }
+    
+    // Save all pending skill changes in one transaction.
+    public boolean saveProviderSkills(
+            int providerId,
+            List<Skill> originalSkills,
+            List<Skill> pendingSkills) {
+
+        String insertSQL = """
+                INSERT INTO provider_skills
+                (provider_id, skill_name, skill_logo, skill_description)
+                VALUES (?, ?, ?, ?)
+                """;
+
+        String updateSQL = """
+                UPDATE provider_skills
+                SET skill_name = ?, skill_logo = ?, skill_description = ?
+                WHERE provider_skill_id = ? AND provider_id = ?
+                """;
+
+        String deleteSQL = """
+                DELETE FROM provider_skills
+                WHERE provider_skill_id = ? AND provider_id = ?
+                """;
+
+        try (Connection conn = db.openConnection()) {
+
+            conn.setAutoCommit(false);
+
+            try {
+                // Update existing skills and insert new ones.
+                for (Skill skill : pendingSkills) {
+
+                    if (skill.getProviderSkillId() > 0) {
+
+                        try (PreparedStatement pst =
+                                conn.prepareStatement(updateSQL)) {
+
+                            pst.setString(1, skill.getSkillName());
+                            pst.setString(2, skill.getSkillLogo());
+                            pst.setString(3, skill.getSkillDescription());
+                            pst.setInt(4, skill.getProviderSkillId());
+                            pst.setInt(5, providerId);
+
+                            pst.executeUpdate();
+                        }
+
+                    } else {
+
+                        try (PreparedStatement pst =
+                                conn.prepareStatement(
+                                        insertSQL,
+                                        java.sql.Statement.RETURN_GENERATED_KEYS)) {
+
+                            pst.setInt(1, providerId);
+                            pst.setString(2, skill.getSkillName());
+                            pst.setString(3, skill.getSkillLogo());
+                            pst.setString(4, skill.getSkillDescription());
+
+                            pst.executeUpdate();
+
+                            try (ResultSet rs = pst.getGeneratedKeys()) {
+                                if (rs.next()) {
+                                    skill.setProviderSkillId(rs.getInt(1));
+                                }
+                            }
+                        }
+                    }
+                }
+
+                // Delete skills removed from the pending list.
+                for (Skill original : originalSkills) {
+
+                    boolean stillExists = false;
+
+                    for (Skill pending : pendingSkills) {
+                        if (pending.getProviderSkillId()
+                                == original.getProviderSkillId()) {
+                            stillExists = true;
+                            break;
+                        }
+                    }
+
+                    if (!stillExists) {
+                        try (PreparedStatement pst =
+                                conn.prepareStatement(deleteSQL)) {
+
+                            pst.setInt(1, original.getProviderSkillId());
+                            pst.setInt(2, providerId);
+                            pst.executeUpdate();
+                        }
+                    }
+                }
+
+                conn.commit();
+                return true;
+
+            } catch (SQLException e) {
+                conn.rollback();
+                e.printStackTrace();
+                return false;
+
+            } finally {
+                conn.setAutoCommit(true);
+            }
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return false;
+        }
     }
 }

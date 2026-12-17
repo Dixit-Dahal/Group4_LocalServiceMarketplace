@@ -5,13 +5,8 @@
 
 package view;
 
-import DAO.SkillDAO;
-import model.Skill;
 import java.util.List;
-import java.awt.event.ActionListener;
-import java.util.ArrayList;
-import javax.swing.JLabel;
-import javax.swing.JOptionPane;
+import controller.ProviderSkillsController;
 
 /**
  *
@@ -22,206 +17,11 @@ public class ManageProviderSkills extends javax.swing.JFrame {
     private static final java.util.logging.Logger logger =
             java.util.logging.Logger.getLogger(ManageProviderSkills.class.getName());
 
-    // Predefined skills
-    private final String[] predefinedSkills = {
-        "Home Cleaning",
-        "Deep Cleaning",
-        "Carpet Cleaning",
-        "Window Cleaning",
-        "Plumbing",
-        "Electrical Repair",
-        "Painting",
-        "Furniture Assembly",
-        "Carpentry",
-        "Computer Repair",
-        "Laptop Repair",
-        "Software Installation",
-        "Graphic Design",
-        "Web Development",
-        "Photography",
-        "Tutoring",
-        "Cooking",
-        "Gardening",
-        "Beauty Services",
-        "Vehicle Repair"
-    };
-
-    private final int providerId = 3;
-    private final SkillDAO skillDAO = new SkillDAO();
-
-    // References to the 10 labels created manually in NetBeans Design
-    private List<skillCard> skillCards = new ArrayList<>();
-
     public ManageProviderSkills() {
-    initComponents();
-
-    setResizable(false);
-    setLocationRelativeTo(null);
-
-    loadProviderSkills();
-}
-
-    // Load skills saved by the provider
-    private void loadProviderSkills() {
-
-        try {
-            List<Skill> providerSkills =
-                    skillDAO.getProviderSkills(providerId);
-
-            displaySkills(providerSkills);
-
-        } catch (Exception e) {
-
-            JOptionPane.showMessageDialog(
-                    this,
-                    "Unable to load provider skills.\n" + e.getMessage(),
-                    "Database Error",
-                    JOptionPane.ERROR_MESSAGE
-            );
-
-            e.printStackTrace();
-        }
+        initComponents();
+        setResizable(false);
+        setLocationRelativeTo(null);
     }
-
-    // Display saved skills using existing GUI components
-    private void displaySkills(List<Skill> skills) {
-
-    int skillCount = skills.size();
-
-    skillCountLabel.setText(skillCount + "/10 Skills Added");
-
-    // Clear previously displayed cards
-    skillListPanel.removeAll();
-    skillCards.clear();
-
-    if (skills.isEmpty()) {
-
-        emptySkillsLabel.setVisible(true);
-        skillListPanel.add(emptySkillsLabel);
-
-    } else {
-
-        emptySkillsLabel.setVisible(false);
-
-        for (Skill skill : skills) {
-
-            skillCard card = new skillCard(
-                skill.getSkillName(),
-                "Showcase your " + skill.getSkillName().toLowerCase() + " expertise.",
-                getSkillSymbol(skill.getSkillName()),
-
-                e -> editSkill(skill),
-
-                e -> deleteSkill(skill)
-            );
-
-            skillCards.add(card);
-            skillListPanel.add(card);
-        }
-    }
-
-    skillListPanel.revalidate();
-    skillListPanel.repaint();
-}
-
-    
-private String getSkillSymbol(String skillName) {
-
-    String name = skillName.toLowerCase();
-
-    if (name.contains("clean")) return "✨";
-    if (name.contains("plumb")) return "🔧";
-    if (name.contains("electrical")) return "⚡";
-    if (name.contains("paint")) return "🎨";
-    if (name.contains("computer") || name.contains("laptop")
-            || name.contains("software") || name.contains("web")) return "💻";
-    if (name.contains("garden")) return "🌱";
-    if (name.contains("photo")) return "📷";
-    if (name.contains("cook")) return "🍳";
-    if (name.contains("vehicle")) return "🚗";
-    if (name.contains("tutor")) return "📚";
-
-    return "✦";
-}
-
-
-private void editSkill(Skill selectedSkill) {
-
-    // Check for duplicate skill names before opening the dialog
-    List<Skill> skills = skillDAO.getProviderSkills(providerId);
-
-    EditSkillDialog dialog = new EditSkillDialog(
-            this,
-            true,
-            selectedSkill
-    );
-
-    dialog.setVisible(true);
-
-    // Stop if the user cancelled
-    if (!dialog.isSaved()) {
-        return;
-    }
-
-    String newSkillName = dialog.getUpdatedSkillName().trim();
-
-    // Check whether the updated name already exists
-    for (Skill skill : skills) {
-
-        if (skill.getProviderSkillId()
-                != selectedSkill.getProviderSkillId()
-                && skill.getSkillName().equalsIgnoreCase(newSkillName)) {
-
-            JOptionPane.showMessageDialog(
-                    this,
-                    "This skill already exists.",
-                    "Duplicate Skill",
-                    JOptionPane.WARNING_MESSAGE
-            );
-
-            return;
-        }
-    }
-
-    // Save all three updated fields
-    boolean updated = skillDAO.updateSkill(
-            selectedSkill.getProviderSkillId(),
-            providerId,
-            newSkillName,
-            dialog.getUpdatedSkillLogo(),
-            dialog.getUpdatedSkillDescription()
-    );
-
-    if (updated) {
-        loadProviderSkills();
-    } else {
-        JOptionPane.showMessageDialog(
-                this,
-                "Unable to update skill. Please try again.",
-                "Update Failed",
-                JOptionPane.WARNING_MESSAGE
-        );
-    }
-}
-
-
-private void deleteSkill(Skill selectedSkill) {
-
-    boolean deleted = skillDAO.deleteSkill(
-            selectedSkill.getProviderSkillId(),
-            providerId
-    );
-
-    if (deleted) {
-        loadProviderSkills();
-    } else {
-        JOptionPane.showMessageDialog(
-                this,
-                "Unable to delete skill."
-        );
-    }
-}
-
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -240,11 +40,11 @@ private void deleteSkill(Skill selectedSkill) {
         menuButton = new javax.swing.JButton();
         profileButton = new javax.swing.JButton();
         mainContentPanel = new javax.swing.JPanel();
-        jProgressBar = new javax.swing.JProgressBar();
         pageTitleLabel = new javax.swing.JLabel();
         pageSubtitleLabel = new javax.swing.JLabel();
         skillsDescriptionLabel = new javax.swing.JLabel();
         skillsCardPanel = new javax.swing.JPanel();
+        saveContinueButton = new javax.swing.JButton();
         jScrollPane = new javax.swing.JScrollPane();
         skillListPanel = new javax.swing.JPanel();
         emptySkillsLabel = new javax.swing.JLabel();
@@ -252,9 +52,7 @@ private void deleteSkill(Skill selectedSkill) {
         addSkillButton = new javax.swing.JButton();
         skillHintLabel = new javax.swing.JLabel();
         skillsHeadingLabel = new javax.swing.JLabel();
-        jButton1 = new javax.swing.JButton();
         profileNoticeLabel = new javax.swing.JLabel();
-        pageTitleLabel1 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -325,13 +123,6 @@ private void deleteSkill(Skill selectedSkill) {
         mainContentPanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 0, 0));
         mainContentPanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jProgressBar.setBackground(new java.awt.Color(228, 237, 251));
-        jProgressBar.setMaximum(60);
-        jProgressBar.setBorder(null);
-        jProgressBar.setString("60%");
-        jProgressBar.setStringPainted(true);
-        mainContentPanel.add(jProgressBar, new org.netbeans.lib.awtextra.AbsoluteConstraints(36, 110, 1368, 56));
-
         pageTitleLabel.setFont(new java.awt.Font("Segoe UI", 1, 26)); // NOI18N
         pageTitleLabel.setForeground(new java.awt.Color(35, 40, 50));
         pageTitleLabel.setText("Your Service & Skills");
@@ -350,6 +141,13 @@ private void deleteSkill(Skill selectedSkill) {
         skillsCardPanel.setBackground(new java.awt.Color(255, 255, 255));
         skillsCardPanel.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(225, 229, 235)));
         skillsCardPanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        saveContinueButton.setBackground(new java.awt.Color(0, 56, 136));
+        saveContinueButton.setFont(new java.awt.Font("Segoe UI", 1, 26)); // NOI18N
+        saveContinueButton.setForeground(new java.awt.Color(255, 255, 255));
+        saveContinueButton.setText("Save & Continue");
+        saveContinueButton.addActionListener(this::saveContinueButtonActionPerformed);
+        skillsCardPanel.add(saveContinueButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(1000, 590, 340, 68));
 
         jScrollPane.setVerticalScrollBarPolicy(javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_NEVER);
 
@@ -392,13 +190,6 @@ private void deleteSkill(Skill selectedSkill) {
         skillsHeadingLabel.setText("Your Added Skills");
         skillsCardPanel.add(skillsHeadingLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 150, 300, 35));
 
-        jButton1.setBackground(new java.awt.Color(0, 56, 136));
-        jButton1.setFont(new java.awt.Font("Segoe UI", 1, 26)); // NOI18N
-        jButton1.setForeground(new java.awt.Color(255, 255, 255));
-        jButton1.setText("Save & Continue");
-        jButton1.addActionListener(this::jButton1ActionPerformed);
-        skillsCardPanel.add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(1000, 590, 340, 68));
-
         profileNoticeLabel.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         profileNoticeLabel.setForeground(new java.awt.Color(90, 106, 130));
         profileNoticeLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -406,11 +197,6 @@ private void deleteSkill(Skill selectedSkill) {
         skillsCardPanel.add(profileNoticeLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(1000, 550, 340, 30));
 
         mainContentPanel.add(skillsCardPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(36, 201, 1368, 679));
-
-        pageTitleLabel1.setFont(new java.awt.Font("Segoe UI", 1, 32)); // NOI18N
-        pageTitleLabel1.setForeground(new java.awt.Color(35, 40, 50));
-        pageTitleLabel1.setText("Profile 60% Complete");
-        mainContentPanel.add(pageTitleLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 30, 450, 50));
 
         mainPanel.add(mainContentPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 94, 1440, 930));
 
@@ -435,97 +221,40 @@ private void deleteSkill(Skill selectedSkill) {
         // TODO add your handling code here:
     }//GEN-LAST:event_profileButtonActionPerformed
 
-    private void addSkillButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_addSkillButtonActionPerformed
+    private void saveContinueButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_saveContinueButtonActionPerformed
         // TODO add your handling code here:
-    int skillCount = skillDAO.getSkillCount(providerId);
-
-    if (skillCount >= 10) {
-        JOptionPane.showMessageDialog(
-                this,
-                "You can add a maximum of 10 skills.",
-                "Skill Limit Reached",
-                JOptionPane.WARNING_MESSAGE
-        );
-        return;
+    }//GEN-LAST:event_saveContinueButtonActionPerformed
+    private void addSkillButtonActionPerformed(java.awt.event.ActionEvent evt) {
+    // Add Skill button is handled by ProviderSkillsController.
     }
 
-    String[] skillOptions = java.util.Arrays.copyOf(
-            predefinedSkills,
-            predefinedSkills.length + 1
-    );
+// Displays the skill cards received from the Controller.
+public void displaySkillCards(
+        List<view.skillCard> cards, int count) {
 
-    skillOptions[skillOptions.length - 1] = "Enter a Custom Skill";
+    skillListPanel.removeAll();
 
-    String selectedSkill = (String) JOptionPane.showInputDialog(
-            this,
-            "Choose a skill to add:",
-            "Add Skill",
-            JOptionPane.PLAIN_MESSAGE,
-            null,
-            skillOptions,
-            skillOptions[0]
-    );
+    if (cards.isEmpty()) {
+        emptySkillsLabel.setVisible(true);
+        skillListPanel.add(emptySkillsLabel);
+    } else {
+        emptySkillsLabel.setVisible(false);
 
-    if (selectedSkill == null) {
-        return;
-    }
-
-    String skillToAdd;
-
-    if (selectedSkill.equals("Enter a Custom Skill")) {
-
-        String customSkill = JOptionPane.showInputDialog(
-                this,
-                "Enter your skill name:",
-                "Custom Skill",
-                JOptionPane.PLAIN_MESSAGE
-        );
-
-        if (customSkill == null) {
-            return;
+        for (view.skillCard card : cards) {
+            skillListPanel.add(card);
         }
-
-        skillToAdd = customSkill.trim();
-
-        if (skillToAdd.isEmpty() || skillToAdd.length() > 100) {
-            JOptionPane.showMessageDialog(
-                    this,
-                    "Enter a skill name between 1 and 100 characters.",
-                    "Invalid Skill",
-                    JOptionPane.WARNING_MESSAGE
-            );
-            return;
-        }
-
-    } else {
-        skillToAdd = selectedSkill;
     }
 
-    boolean added;
+    skillCountLabel.setText(count + "/10 Skills Added");
 
-    if (selectedSkill.equals("Enter a Custom Skill")) {
-        added = skillDAO.addCustomSkill(providerId, skillToAdd);
-    } else {
-        added = skillDAO.addPredefinedSkill(providerId, skillToAdd);
-    }
+    skillListPanel.revalidate();
+    skillListPanel.repaint();
+}
 
-    if (added) {
-        loadProviderSkills();
-    } else {
-        JOptionPane.showMessageDialog(
-                this,
-                "Unable to add. Skill already exists.",
-                "Unable to Add Skill",
-                JOptionPane.WARNING_MESSAGE
-        );
-    }
-    }//GEN-LAST:event_addSkillButtonActionPerformed
+public javax.swing.JButton getAddSkillButton() {
+    return addSkillButton;
+}
 
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jButton1ActionPerformed
-
- 
     /**
      * @param args the command line arguments
      */
@@ -547,8 +276,16 @@ private void deleteSkill(Skill selectedSkill) {
             logger.log(java.util.logging.Level.SEVERE, null, ex);
         }
 
-        java.awt.EventQueue.invokeLater(() ->
-                new ManageProviderSkills().setVisible(true));
+        java.awt.EventQueue.invokeLater(() -> {
+
+    ManageProviderSkills view = new ManageProviderSkills();
+
+    // Provider ID 3 for testing.
+    ProviderSkillsController controller =
+            new ProviderSkillsController(3, view);
+
+    view.setVisible(true);
+});
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
@@ -557,8 +294,6 @@ private void deleteSkill(Skill selectedSkill) {
     private javax.swing.JLabel emptySkillsLabel;
     private javax.swing.JPanel headerPanel;
     private javax.swing.JButton homeButton;
-    private javax.swing.JButton jButton1;
-    private javax.swing.JProgressBar jProgressBar;
     private javax.swing.JScrollPane jScrollPane;
     private javax.swing.JLabel logoLabel1;
     private javax.swing.JPanel mainContentPanel;
@@ -566,9 +301,9 @@ private void deleteSkill(Skill selectedSkill) {
     private javax.swing.JButton menuButton;
     private javax.swing.JLabel pageSubtitleLabel;
     private javax.swing.JLabel pageTitleLabel;
-    private javax.swing.JLabel pageTitleLabel1;
     private javax.swing.JButton profileButton;
     private javax.swing.JLabel profileNoticeLabel;
+    public javax.swing.JButton saveContinueButton;
     private javax.swing.JLabel skillCountLabel;
     private javax.swing.JLabel skillHintLabel;
     private javax.swing.JPanel skillListPanel;

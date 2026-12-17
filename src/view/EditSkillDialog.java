@@ -6,11 +6,6 @@ package view;
 
 import model.Skill;
 import java.awt.Frame;
-import javax.swing.JOptionPane;
-import javax.swing.text.AbstractDocument;
-import javax.swing.text.AttributeSet;
-import javax.swing.text.BadLocationException;
-import javax.swing.text.DocumentFilter;
 
 /**
  *
@@ -18,222 +13,149 @@ import javax.swing.text.DocumentFilter;
  */
 public class EditSkillDialog extends javax.swing.JDialog {
 
-    private static final java.util.logging.Logger logger
-            = java.util.logging.Logger.getLogger(EditSkillDialog.class.getName());
-
     private boolean saved = false;
-
-    private String updatedSkillName;
-    private String updatedSkillLogo;
-    private String updatedSkillDescription;
 
     public EditSkillDialog(Frame parent, boolean modal) {
         this(parent, modal, null);
     }
+    
+    public void setDialogTitle(String title) {
+    dialogTitleLabel.setText(title);
+    setTitle(title);
+    }
+    
+    // Show the correct skill input based on the selected type.
+    public void showDefaultSkillInput(boolean isDefault) {
+        defaultSkillComboBox.setVisible(isDefault);
+        skillNameField.setVisible(!isDefault);
+    }
+    
+    // Select the appropriate input when editing an existing skill.
+    public void setSkillType(String skillType) {
+    skillTypeComboBox.setSelectedItem(skillType);
+
+    boolean isDefault = "Default Skills".equals(skillType);
+    showDefaultSkillInput(isDefault);
+    }
+
+    // Populate the predefined skills dropdown.
+    public void setDefaultSkillOptions(String[] skills) {
+        defaultSkillComboBox.setModel(
+            new javax.swing.DefaultComboBoxModel<>(skills)
+        );
+    }
+
+    // Return the selected skill type.
+    public String getSelectedSkillType() {
+        return (String) skillTypeComboBox.getSelectedItem();
+    }
+
+    // Return the selected predefined skill.
+    public String getSelectedDefaultSkill() {
+        return (String) defaultSkillComboBox.getSelectedItem();
+    }
+    
+    // Select a predefined skill when editing.
+    public void setSelectedDefaultSkill(String skillName) {
+    defaultSkillComboBox.setSelectedItem(skillName);
+    }
+
+    // Allow the Controller to access the skill type dropdown.
+    public javax.swing.JComboBox<String> getSkillTypeComboBox() {
+        return skillTypeComboBox;
+    }
+    
+    public void loadDefaultSkills(String[] skills) {
+    defaultSkillComboBox.setModel(
+        new javax.swing.DefaultComboBoxModel<>(skills)
+    );
+    }
+    
+    public boolean isDefaultSkillSelected() {
+    return "Default Skills".equals(
+        skillTypeComboBox.getSelectedItem()
+    );
+}
 
     public EditSkillDialog(Frame parent, boolean modal, Skill skill) {
         super(parent, modal);
 
         initComponents();
 
+        setSize(520, 470);
+        setResizable(false);
         setLocationRelativeTo(parent);
 
-        // Clear the design-time sample text
-        skillNameField.setText("");
-        descriptionField.setText("");
-
-        // Limit description to 25 characters
-        ((AbstractDocument) descriptionField.getDocument())
-                .setDocumentFilter(new DocumentFilter() {
-
-            @Override
-            public void insertString(FilterBypass fb, int offset,
-                    String string, AttributeSet attr)
-                    throws BadLocationException {
-
-                if (string != null
-                        && fb.getDocument().getLength() + string.length() <= 25) {
-                    super.insertString(fb, offset, string, attr);
-                }
-            }
-
-            @Override
-            public void replace(FilterBypass fb, int offset, int length,
-                    String text, AttributeSet attrs)
-                    throws BadLocationException {
-
-                int currentLength = fb.getDocument().getLength();
-                int newLength = currentLength - length
-                        + (text == null ? 0 : text.length());
-
-                if (newLength <= 25) {
-                    super.replace(fb, offset, length, text, attrs);
-                }
-            }
-        });
-
-        // Load selected skill information
         if (skill != null) {
-
-            skillNameField.setText(skill.getSkillName());
-
-            String logo = skill.getSkillLogo();
-
-            if (logo == null || logo.isEmpty()) {
-                logo = getDefaultLogo(skill.getSkillName());
-            }
-
-            logoComboBox.setSelectedItem(logo);
-
-            String description = skill.getSkillDescription();
-
-            if (description == null || description.isEmpty()) {
-                description = getDefaultDescription(skill.getSkillName());
-            }
-
-            descriptionField.setText(description);
+            setSkill(skill);
         }
-
-        // Cancel button
-        cancelButton.addActionListener(e -> dispose());
-
-        // Save button
-        saveButton.addActionListener(e -> saveSkill());
     }
 
-    // Default logo based on skill name
-    private String getDefaultLogo(String skillName) {
-
-        String name = skillName.toLowerCase();
-
-        if (name.contains("clean")) return "✨";
-        if (name.contains("plumb")) return "🔧";
-        if (name.contains("electrical")) return "⚡";
-        if (name.contains("paint")) return "🎨";
-
-        if (name.contains("computer") || name.contains("laptop")
-                || name.contains("software") || name.contains("web")) {
-            return "💻";
+    // Display existing skill information.
+    public void setSkill(Skill skill) {
+        if (skill == null) {
+            return;
         }
 
-        if (name.contains("garden")) return "🌱";
-        if (name.contains("photo")) return "📷";
-        if (name.contains("cook")) return "🍳";
-        if (name.contains("vehicle")) return "🚗";
-        if (name.contains("tutor")) return "📚";
+        skillNameField.setText(skill.getSkillName());
 
-        return "✦";
+        if (skill.getSkillLogo() != null) {
+            logoComboBox.setSelectedItem(skill.getSkillLogo());
+        }
+
+        if (skill.getSkillDescription() != null) {
+            descriptionField.setText(skill.getSkillDescription());
+        }
     }
 
-    // Default description stored in Java source
-    private String getDefaultDescription(String skillName) {
+    // Get values entered by the user.
+    public String getSkillName() {
 
-        String name = skillName.toLowerCase();
-
-        if (name.contains("clean")) return "Clean and tidy spaces";
-        if (name.contains("plumb")) return "Reliable plumbing work";
-        if (name.contains("electrical")) return "Safe electrical repairs";
-        if (name.contains("paint")) return "Quality painting work";
-
-        if (name.contains("computer") || name.contains("laptop")) {
-            return "Computer repair expert";
-        }
-
-        if (name.contains("software")) return "Software installation";
-        if (name.contains("web")) return "Creative web solutions";
-        if (name.contains("garden")) return "Beautiful garden care";
-        if (name.contains("photo")) return "Professional photography";
-        if (name.contains("cook")) return "Fresh homemade meals";
-        if (name.contains("vehicle")) return "Vehicle repair expert";
-        if (name.contains("tutor")) return "Personalized tutoring";
-
-        return "Skilled service provider";
+    if ("Default Skills".equals(getSelectedSkillType())) {
+        return getSelectedDefaultSkill();
     }
 
-    // Save entered information
-    private void saveSkill() {
+    return skillNameField.getText().trim();
+    }
 
-        String name = skillNameField.getText().trim();
-        String description = descriptionField.getText().trim();
-        String logo = (String) logoComboBox.getSelectedItem();
+    public String getSkillLogo() {
+        return (String) logoComboBox.getSelectedItem();
+    }
 
-        if (name.isEmpty()) {
-            JOptionPane.showMessageDialog(
-                    this,
-                    "Skill name cannot be empty.",
-                    "Invalid Skill Name",
-                    JOptionPane.WARNING_MESSAGE
-            );
-            return;
-        }
+    public String getSkillDescription() {
+        return descriptionField.getText().trim();
+    }
 
-        if (name.length() > 100) {
-            JOptionPane.showMessageDialog(
-                    this,
-                    "Skill name cannot exceed 100 characters.",
-                    "Invalid Skill Name",
-                    JOptionPane.WARNING_MESSAGE
-            );
-            return;
-        }
+    // Allow Controller to access buttons.
+    public javax.swing.JButton getSaveButton() {
+        return saveButton;
+    }
 
-        if (description.length() > 25) {
-            JOptionPane.showMessageDialog(
-                    this,
-                    "Description cannot exceed 25 characters.",
-                    "Invalid Description",
-                    JOptionPane.WARNING_MESSAGE
-            );
-            return;
-        }
+    public javax.swing.JButton getCancelButton() {
+        return cancelButton;
+    }
 
-        if (logo == null || logo.isEmpty()) {
-            JOptionPane.showMessageDialog(
-                    this,
-                    "Please select a logo.",
-                    "Missing Logo",
-                    JOptionPane.WARNING_MESSAGE
-            );
-            return;
-        }
-
-        updatedSkillName = name;
-        updatedSkillLogo = logo;
-        updatedSkillDescription = description;
-
-        saved = true;
-        dispose();
+    // Controller manages the saved state.
+    public void setSaved(boolean saved) {
+        this.saved = saved;
     }
 
     public boolean isSaved() {
         return saved;
     }
 
-    public String getUpdatedSkillName() {
-        return updatedSkillName;
-    }
 
-    public String getUpdatedSkillLogo() {
-        return updatedSkillLogo;
-    }
-
-    public String getUpdatedSkillDescription() {
-        return updatedSkillDescription;
-    }
-
-    /**
-     * This method is called from within the constructor to initialize the form.
-     * WARNING: Do NOT modify this code. The content of this method is always
-     * regenerated by the Form Editor.
-     */
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
         dialogTitleLabel = new javax.swing.JLabel();
+        skillTypeLabel = new javax.swing.JLabel();
+        skillTypeComboBox = new javax.swing.JComboBox<>();
         logoLabel = new javax.swing.JLabel();
         logoComboBox = new javax.swing.JComboBox<>();
         skillNameLabel = new javax.swing.JLabel();
+        defaultSkillComboBox = new javax.swing.JComboBox<>();
         skillNameField = new javax.swing.JTextField();
         descriptionLabel = new javax.swing.JLabel();
         descriptionField = new javax.swing.JTextField();
@@ -251,38 +173,53 @@ public class EditSkillDialog extends javax.swing.JDialog {
         dialogTitleLabel.setText("Edit Skill");
         getContentPane().add(dialogTitleLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 20, 480, 35));
 
-        logoLabel.setText("Choose Logo");
-        getContentPane().add(logoLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 85, 150, 25));
+        skillTypeLabel.setText("Skill Type");
+        getContentPane().add(skillTypeLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 60, 150, 25));
 
-        logoComboBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "⚡", "🔧", "🎨", "💻", "✨", "📷", "🌱", "🍳", "📚", "🚗" }));
-        getContentPane().add(logoComboBox, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 115, 440, 40));
+        skillTypeComboBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Default Skills", "Custom Skill" }));
+        skillTypeComboBox.addActionListener(this::skillTypeComboBoxActionPerformed);
+        getContentPane().add(skillTypeComboBox, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 90, 440, 38));
+
+        logoLabel.setText("Choose Logo");
+        getContentPane().add(logoLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 140, 150, 25));
+
+        logoComboBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "⚡", "⚒", "✿", "▣", "✨", "◎", "♧", "♨", "▤", "◈", "✦" }));
+        getContentPane().add(logoComboBox, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 170, 440, 38));
 
         skillNameLabel.setText("Skill Name");
-        getContentPane().add(skillNameLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 175, 440, 25));
+        getContentPane().add(skillNameLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 220, 440, 25));
 
-        skillNameField.setText("Electrical Repair");
-        getContentPane().add(skillNameField, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 205, 440, 38));
+        defaultSkillComboBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        getContentPane().add(defaultSkillComboBox, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 250, 440, 38));
+
+        skillNameField.addActionListener(this::skillNameFieldActionPerformed);
+        getContentPane().add(skillNameField, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 250, 440, 38));
 
         descriptionLabel.setText("Short Description (25 characters max)");
-        getContentPane().add(descriptionLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 265, 440, 25));
-
-        descriptionField.setText("jTextField2");
-        getContentPane().add(descriptionField, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 295, 440, 38));
+        getContentPane().add(descriptionLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 300, 440, 25));
+        getContentPane().add(descriptionField, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 330, 440, 38));
 
         cancelButton.setText("Cancel");
-        getContentPane().add(cancelButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 360, 110, 38));
+        getContentPane().add(cancelButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 380, 110, 38));
 
         saveButton.setText("Save");
-        getContentPane().add(saveButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(370, 360, 110, 38));
+        getContentPane().add(saveButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(370, 380, 110, 38));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    private void skillNameFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_skillNameFieldActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_skillNameFieldActionPerformed
+
+    private void skillTypeComboBoxActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_skillTypeComboBoxActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_skillTypeComboBoxActionPerformed
+
     /**
      * @param args the command line arguments
      */
-     public static void main(String args[]) {
-
+   public static void main(String args[]) {
         java.awt.EventQueue.invokeLater(() -> {
             EditSkillDialog dialog =
                     new EditSkillDialog(new javax.swing.JFrame(), true);
@@ -292,8 +229,10 @@ public class EditSkillDialog extends javax.swing.JDialog {
     }
 
 
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton cancelButton;
+    private javax.swing.JComboBox<String> defaultSkillComboBox;
     private javax.swing.JTextField descriptionField;
     private javax.swing.JLabel descriptionLabel;
     private javax.swing.JLabel dialogTitleLabel;
@@ -302,5 +241,7 @@ public class EditSkillDialog extends javax.swing.JDialog {
     private javax.swing.JButton saveButton;
     private javax.swing.JTextField skillNameField;
     private javax.swing.JLabel skillNameLabel;
+    private javax.swing.JComboBox<String> skillTypeComboBox;
+    private javax.swing.JLabel skillTypeLabel;
     // End of variables declaration//GEN-END:variables
 }

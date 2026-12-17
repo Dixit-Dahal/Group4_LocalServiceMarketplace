@@ -11,26 +11,26 @@ package view;
  */
 public class skillCard extends javax.swing.JPanel {
 
-    /**
-     * Creates new form skillCard
-     */
     public skillCard() {
         initComponents();
     }
 
-public skillCard(String skillName, String description, String symbol,
-                 java.awt.event.ActionListener editAction,
-                 java.awt.event.ActionListener removeAction) {
-    this();
+    public skillCard(String skillName, String description, String symbol) {
+        this();
 
-    skillNameLabel.setText(skillName);
-    skillDescriptionLabel.setText(description);
-    skillSymbol.setText(symbol);
+        skillNameLabel.setText(skillName);
+        skillDescriptionLabel.setText(description);
+        skillSymbol.setText(symbol);
+    }
 
-    editButton.addActionListener(editAction);
-    removeButton.addActionListener(removeAction);
-}
+    // Allows the Controller to attach button actions.
+    public javax.swing.JButton getEditButton() {
+        return editButton;
+    }
 
+    public javax.swing.JButton getRemoveButton() {
+        return removeButton;
+    }
 
     /**
      * This method is called from within the constructor to initialize the form.
