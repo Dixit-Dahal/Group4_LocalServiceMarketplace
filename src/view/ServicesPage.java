@@ -4,11 +4,35 @@
  */
 package view;
 
+import controller.ServicePageController;
+import controller.ServiceController;
+
+import model.ServiceData;
+
+import javax.swing.Icon;
+import utils.ImageUtils;
+
+import java.io.File;
+
+
 /**
  *
  * @author asus
  */
 public class ServicesPage extends javax.swing.JFrame {
+
+    private final ServiceController serviceController = new ServiceController();
+    private ServiceData editingService = null;
+    private File selectedImageFile = null;
+    
+    private final ServicePageController pageController =
+        new ServicePageController();
+    
+    private Icon toggleOnIcon;
+    private Icon toggleOffIcon;
+
+    // Temporary provider ID for backend testing.
+    private final int currentProviderId = 1;
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(ServicesPage.class.getName());
 
@@ -17,8 +41,95 @@ public class ServicesPage extends javax.swing.JFrame {
      */
     public ServicesPage() {
         initComponents();
-    }
+        
+        System.out.println("Icon width: " + uploadImageIcon.getPreferredSize().width);
+        System.out.println("Icon height: " + uploadImageIcon.getPreferredSize().height);
+        uploadImageIcon.setIcon(
+            ImageUtils.scaleImageFit(
+                "view/icons/dragAndDrop.jpeg",
+                uploadImageIcon.getPreferredSize().width,
+                uploadImageIcon.getPreferredSize().height
+            )
+        );
+        
+        pageController.installImageDropHandler(
+            dragAndDropArea,
+            file -> {
+                System.out.println("FILE DROPPED: " + file.getAbsolutePath());
+                selectedImageFile = file;
 
+                uploadImageIcon.setIcon(null);
+                uploadImageIcon.setText(file.getName());
+            }
+        );
+        
+        toggleOnIcon = ImageUtils.loadSvgIcon("toggleOn.svg", 112, 35);
+        toggleOffIcon = ImageUtils.loadSvgIcon("toggleOff.svg", 112, 35);
+
+        statusToggleButton.setIcon(toggleOffIcon);
+
+        statusToggleButton.addItemListener(e -> {
+            if (statusToggleButton.isSelected()) {
+                statusToggleButton.setIcon(toggleOnIcon);
+            } else {
+                statusToggleButton.setIcon(toggleOffIcon);
+            }
+
+            statusToggleButton.repaint();
+        });
+        
+        loadServices();
+    }
+    
+    
+    // Edit Services
+    private void handleEditService(ServiceData service) {
+
+        editingService = service;
+
+        pageController.populateEditForm(
+                service,
+                serviceTitleVal,
+                serviceDescriptionVal,
+                servicePriceVal,
+                serviceCategorySelectionMenu,
+                jTabbedPane1,
+                addServicePanel,
+                statusToggleButton,
+                inactiveServiceFact,
+                uploadImageIcon
+        );
+    }
+    
+    
+    // Delete Services
+    private void handleDeleteService(ServiceData service) {
+
+        boolean deleted = pageController.deleteService(
+                service,
+                currentProviderId,
+                serviceController,
+                this
+        );
+
+        if (deleted) {
+            loadServices();
+        }
+    }
+    
+    
+    // Load Services
+    private void loadServices() {
+
+        pageController.loadServices(
+                servicePanel,
+                currentProviderId,
+                serviceController,
+                this::handleDeleteService,
+                this::handleEditService
+        );
+    }
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -50,77 +161,33 @@ public class ServicesPage extends javax.swing.JFrame {
         navigationBarSeparator = new javax.swing.JSeparator();
         jTabbedPane1 = new javax.swing.JTabbedPane();
         serviceListingPanel = new javax.swing.JPanel();
-        navigationField = new javax.swing.JPanel();
-        servicesTitle = new javax.swing.JLabel();
-        searchServiceField = new javax.swing.JPanel();
-        searchIcon1 = new javax.swing.JLabel();
-        searchBar1 = new java.awt.TextField();
-        StatusFilterMenu = new javax.swing.JButton();
-        jScrollPane1 = new javax.swing.JScrollPane();
+        myServicesScrollableTab = new javax.swing.JScrollPane();
+        serviceListing = new javax.swing.JPanel();
         servicePanel = new javax.swing.JPanel();
-        service1 = new javax.swing.JPanel();
-        statusDisplay1 = new javax.swing.JLabel();
-        deleteButton1 = new javax.swing.JButton();
-        serviceDescription1 = new javax.swing.JLabel();
-        serviceTitle1 = new javax.swing.JLabel();
-        priceTag1 = new javax.swing.JLabel();
-        editButton1 = new javax.swing.JButton();
-        servicePhoto1 = new javax.swing.JLabel();
-        service2 = new javax.swing.JPanel();
-        statusDisplay2 = new javax.swing.JLabel();
-        deleteButton2 = new javax.swing.JButton();
-        serviceDescription2 = new javax.swing.JLabel();
-        serviceTitle2 = new javax.swing.JLabel();
-        priceTag2 = new javax.swing.JLabel();
-        editButton2 = new javax.swing.JButton();
-        servicePhoto2 = new javax.swing.JLabel();
-        service3 = new javax.swing.JPanel();
-        statusDisplay3 = new javax.swing.JLabel();
-        deleteButton3 = new javax.swing.JButton();
-        serviceDescription3 = new javax.swing.JLabel();
-        serviceTitle3 = new javax.swing.JLabel();
-        priceTag3 = new javax.swing.JLabel();
-        editButton3 = new javax.swing.JButton();
-        servicePhoto3 = new javax.swing.JLabel();
-        service4 = new javax.swing.JPanel();
-        statusDisplay4 = new javax.swing.JLabel();
-        deleteButton4 = new javax.swing.JButton();
-        serviceDescription4 = new javax.swing.JLabel();
-        serviceTitle4 = new javax.swing.JLabel();
-        priceTag4 = new javax.swing.JLabel();
-        editButton4 = new javax.swing.JButton();
-        servicePhoto4 = new javax.swing.JLabel();
-        service5 = new javax.swing.JPanel();
-        statusDisplay5 = new javax.swing.JLabel();
-        deleteButton5 = new javax.swing.JButton();
-        serviceDescription5 = new javax.swing.JLabel();
-        serviceTitle5 = new javax.swing.JLabel();
-        priceTag5 = new javax.swing.JLabel();
-        editButton5 = new javax.swing.JButton();
-        servicePhoto5 = new javax.swing.JLabel();
         addServicePanel = new javax.swing.JPanel();
+        jScrollPane1 = new javax.swing.JScrollPane();
         addServicePageBackground = new javax.swing.JPanel();
         addServiceMetaField = new javax.swing.JPanel();
         addServiceTitle = new javax.swing.JLabel();
         addServiceDescription = new javax.swing.JLabel();
-        jLabel5 = new javax.swing.JLabel();
-        jTextField1 = new javax.swing.JTextField();
-        jLabel1 = new javax.swing.JLabel();
-        jTextField3 = new javax.swing.JTextField();
-        jLabel6 = new javax.swing.JLabel();
-        jLabel2 = new javax.swing.JLabel();
-        jLabel4 = new javax.swing.JLabel();
-        jLabel9 = new javax.swing.JLabel();
-        jToggleButton1 = new javax.swing.JToggleButton();
-        jLabel3 = new javax.swing.JLabel();
-        jPanel3 = new javax.swing.JPanel();
-        jLabel10 = new javax.swing.JLabel();
-        jPanel2 = new javax.swing.JPanel();
-        jLabel7 = new javax.swing.JLabel();
-        jTextField2 = new javax.swing.JTextField();
-        jLabel8 = new javax.swing.JLabel();
-        jComboBox1 = new javax.swing.JComboBox<>();
-        jButton1 = new javax.swing.JButton();
+        serviceStatusLabel = new javax.swing.JLabel();
+        serviceTitleVal = new javax.swing.JTextField();
+        serviceTitleLabel = new javax.swing.JLabel();
+        serviceDescriptionVal = new javax.swing.JTextField();
+        serviceImageLabel = new javax.swing.JLabel();
+        serviceCategoryLabel = new javax.swing.JLabel();
+        serviceDescriptionLabel = new javax.swing.JLabel();
+        inactiveServiceFact = new javax.swing.JLabel();
+        statusToggleButton = new javax.swing.JToggleButton();
+        servicePriceLabel = new javax.swing.JLabel();
+        dragAndDropArea = new javax.swing.JPanel();
+        uploadImageIcon = new javax.swing.JLabel();
+        servicePriceField = new javax.swing.JPanel();
+        nprLabel = new javax.swing.JLabel();
+        servicePriceVal = new javax.swing.JTextField();
+        activeLabel = new javax.swing.JLabel();
+        serviceCategorySelectionMenu = new javax.swing.JComboBox<>();
+        saveButton = new javax.swing.JButton();
         metaDescription = new javax.swing.JLabel();
         metaTitle = new javax.swing.JLabel();
 
@@ -147,10 +214,11 @@ public class ServicesPage extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setBackground(new java.awt.Color(248, 249, 253));
-        setPreferredSize(new java.awt.Dimension(1440, 1024));
-        setSize(new java.awt.Dimension(1440, 1024));
+        setPreferredSize(new java.awt.Dimension(1440, 850));
+        setSize(new java.awt.Dimension(1440, 850));
 
         pageBackground.setBackground(new java.awt.Color(248, 249, 253));
+        pageBackground.setPreferredSize(new java.awt.Dimension(1480, 750));
 
         navigationBar.setBackground(new java.awt.Color(248, 249, 253));
 
@@ -245,473 +313,57 @@ public class ServicesPage extends javax.swing.JFrame {
 
         jTabbedPane1.setBackground(new java.awt.Color(255, 255, 255));
         jTabbedPane1.setBorder(javax.swing.BorderFactory.createEtchedBorder());
+        jTabbedPane1.setPreferredSize(new java.awt.Dimension(1474, 800));
 
         serviceListingPanel.setBackground(new java.awt.Color(255, 255, 255));
+        serviceListingPanel.setPreferredSize(new java.awt.Dimension(1438, 700));
 
-        navigationField.setBackground(new java.awt.Color(255, 255, 255));
-
-        servicesTitle.setFont(new java.awt.Font("Georgia", 1, 18)); // NOI18N
-        servicesTitle.setText("Your Services");
-
-        searchServiceField.setBackground(new java.awt.Color(255, 255, 255));
-        searchServiceField.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 1, true));
-
-        searchIcon1.setIcon(new com.formdev.flatlaf.extras.FlatSVGIcon("view\\icons\\searchIcon.svg", 49, 54));
-        searchIcon1.setText("icon");
-
-        searchBar1.setFont(new java.awt.Font("Dialog", 0, 14)); // NOI18N
-        searchBar1.setText("Search your services...");
-        searchBar1.addActionListener(this::searchBar1ActionPerformed);
-
-        javax.swing.GroupLayout searchServiceFieldLayout = new javax.swing.GroupLayout(searchServiceField);
-        searchServiceField.setLayout(searchServiceFieldLayout);
-        searchServiceFieldLayout.setHorizontalGroup(
-            searchServiceFieldLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(searchServiceFieldLayout.createSequentialGroup()
-                .addComponent(searchIcon1, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 11, Short.MAX_VALUE)
-                .addComponent(searchBar1, javax.swing.GroupLayout.PREFERRED_SIZE, 367, javax.swing.GroupLayout.PREFERRED_SIZE))
-        );
-        searchServiceFieldLayout.setVerticalGroup(
-            searchServiceFieldLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(searchBar1, javax.swing.GroupLayout.DEFAULT_SIZE, 40, Short.MAX_VALUE)
-            .addComponent(searchIcon1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-        );
-
-        StatusFilterMenu.setText("All Status");
-        StatusFilterMenu.addActionListener(this::StatusFilterMenuActionPerformed);
-
-        javax.swing.GroupLayout navigationFieldLayout = new javax.swing.GroupLayout(navigationField);
-        navigationField.setLayout(navigationFieldLayout);
-        navigationFieldLayout.setHorizontalGroup(
-            navigationFieldLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, navigationFieldLayout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(servicesTitle, javax.swing.GroupLayout.PREFERRED_SIZE, 394, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(417, 417, 417)
-                .addComponent(searchServiceField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(46, 46, 46)
-                .addComponent(StatusFilterMenu, javax.swing.GroupLayout.PREFERRED_SIZE, 119, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(58, 58, 58))
-        );
-        navigationFieldLayout.setVerticalGroup(
-            navigationFieldLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(navigationFieldLayout.createSequentialGroup()
-                .addGap(14, 14, 14)
-                .addGroup(navigationFieldLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(servicesTitle, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(navigationFieldLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                        .addComponent(searchServiceField, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(StatusFilterMenu, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
-                .addContainerGap(8, Short.MAX_VALUE))
-        );
+        myServicesScrollableTab.setPreferredSize(new java.awt.Dimension(1400, 800));
 
         servicePanel.setBackground(new java.awt.Color(255, 255, 255));
+        servicePanel.setLayout(new javax.swing.BoxLayout(servicePanel, javax.swing.BoxLayout.Y_AXIS));
 
-        service1.setBackground(new java.awt.Color(255, 255, 255));
-        service1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
-
-        statusDisplay1.setText("Status");
-
-        deleteButton1.setText("Delete");
-
-        serviceDescription1.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
-        serviceDescription1.setText("jLabel1");
-
-        serviceTitle1.setFont(new java.awt.Font("Georgia", 1, 18)); // NOI18N
-        serviceTitle1.setText("jLabel1");
-
-        priceTag1.setFont(new java.awt.Font("Georgia", 1, 14)); // NOI18N
-        priceTag1.setText("jLabel1");
-
-        editButton1.setText("Edit");
-
-        servicePhoto1.setText("jLabel1");
-
-        javax.swing.GroupLayout service1Layout = new javax.swing.GroupLayout(service1);
-        service1.setLayout(service1Layout);
-        service1Layout.setHorizontalGroup(
-            service1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(service1Layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(servicePhoto1, javax.swing.GroupLayout.PREFERRED_SIZE, 179, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(service1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(service1Layout.createSequentialGroup()
-                        .addComponent(serviceDescription1, javax.swing.GroupLayout.PREFERRED_SIZE, 599, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(529, 529, 529))
-                    .addGroup(service1Layout.createSequentialGroup()
-                        .addGroup(service1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(priceTag1, javax.swing.GroupLayout.PREFERRED_SIZE, 132, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(serviceTitle1, javax.swing.GroupLayout.PREFERRED_SIZE, 244, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 578, Short.MAX_VALUE)
-                        .addComponent(statusDisplay1, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(35, 35, 35)
-                        .addComponent(editButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(18, 18, 18)
-                        .addComponent(deleteButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(39, 39, 39))))
+        javax.swing.GroupLayout serviceListingLayout = new javax.swing.GroupLayout(serviceListing);
+        serviceListing.setLayout(serviceListingLayout);
+        serviceListingLayout.setHorizontalGroup(
+            serviceListingLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 1470, Short.MAX_VALUE)
+            .addGroup(serviceListingLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(serviceListingLayout.createSequentialGroup()
+                    .addComponent(servicePanel, javax.swing.GroupLayout.PREFERRED_SIZE, 1463, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGap(0, 7, Short.MAX_VALUE)))
         );
-        service1Layout.setVerticalGroup(
-            service1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(service1Layout.createSequentialGroup()
-                .addGroup(service1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(service1Layout.createSequentialGroup()
-                        .addGroup(service1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, service1Layout.createSequentialGroup()
-                                .addGap(20, 20, 20)
-                                .addGroup(service1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                                    .addComponent(statusDisplay1, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(editButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(deleteButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                            .addGroup(service1Layout.createSequentialGroup()
-                                .addContainerGap()
-                                .addComponent(serviceTitle1, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(priceTag1)))
-                        .addGap(18, 18, 18)
-                        .addComponent(serviceDescription1, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(0, 0, Short.MAX_VALUE))
-                    .addGroup(service1Layout.createSequentialGroup()
-                        .addContainerGap()
-                        .addComponent(servicePhoto1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
-                .addContainerGap())
+        serviceListingLayout.setVerticalGroup(
+            serviceListingLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 740, Short.MAX_VALUE)
+            .addGroup(serviceListingLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(serviceListingLayout.createSequentialGroup()
+                    .addComponent(servicePanel, javax.swing.GroupLayout.PREFERRED_SIZE, 731, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGap(0, 9, Short.MAX_VALUE)))
         );
 
-        service2.setBackground(new java.awt.Color(255, 255, 255));
-        service2.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
-
-        statusDisplay2.setText("Status");
-
-        deleteButton2.setText("Delete");
-
-        serviceDescription2.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
-        serviceDescription2.setText("jLabel1");
-
-        serviceTitle2.setFont(new java.awt.Font("Georgia", 1, 18)); // NOI18N
-        serviceTitle2.setText("jLabel1");
-
-        priceTag2.setFont(new java.awt.Font("Georgia", 1, 14)); // NOI18N
-        priceTag2.setText("jLabel1");
-
-        editButton2.setText("Edit");
-
-        servicePhoto2.setText("jLabel1");
-
-        javax.swing.GroupLayout service2Layout = new javax.swing.GroupLayout(service2);
-        service2.setLayout(service2Layout);
-        service2Layout.setHorizontalGroup(
-            service2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(service2Layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(servicePhoto2, javax.swing.GroupLayout.PREFERRED_SIZE, 179, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(service2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(service2Layout.createSequentialGroup()
-                        .addComponent(serviceDescription2, javax.swing.GroupLayout.PREFERRED_SIZE, 599, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(529, 529, 529))
-                    .addGroup(service2Layout.createSequentialGroup()
-                        .addGroup(service2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(priceTag2, javax.swing.GroupLayout.PREFERRED_SIZE, 132, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(serviceTitle2, javax.swing.GroupLayout.PREFERRED_SIZE, 244, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 578, Short.MAX_VALUE)
-                        .addComponent(statusDisplay2, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(35, 35, 35)
-                        .addComponent(editButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(18, 18, 18)
-                        .addComponent(deleteButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(39, 39, 39))))
-        );
-        service2Layout.setVerticalGroup(
-            service2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(service2Layout.createSequentialGroup()
-                .addGroup(service2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(service2Layout.createSequentialGroup()
-                        .addGroup(service2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, service2Layout.createSequentialGroup()
-                                .addGap(20, 20, 20)
-                                .addGroup(service2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                                    .addComponent(statusDisplay2, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(editButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(deleteButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                            .addGroup(service2Layout.createSequentialGroup()
-                                .addContainerGap()
-                                .addComponent(serviceTitle2, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(priceTag2)))
-                        .addGap(18, 18, 18)
-                        .addComponent(serviceDescription2, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(0, 0, Short.MAX_VALUE))
-                    .addGroup(service2Layout.createSequentialGroup()
-                        .addContainerGap()
-                        .addComponent(servicePhoto2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
-                .addContainerGap())
-        );
-
-        service3.setBackground(new java.awt.Color(255, 255, 255));
-        service3.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
-
-        statusDisplay3.setText("Status");
-
-        deleteButton3.setText("Delete");
-
-        serviceDescription3.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
-        serviceDescription3.setText("jLabel1");
-
-        serviceTitle3.setFont(new java.awt.Font("Georgia", 1, 18)); // NOI18N
-        serviceTitle3.setText("jLabel1");
-
-        priceTag3.setFont(new java.awt.Font("Georgia", 1, 14)); // NOI18N
-        priceTag3.setText("jLabel1");
-
-        editButton3.setText("Edit");
-
-        servicePhoto3.setText("jLabel1");
-
-        javax.swing.GroupLayout service3Layout = new javax.swing.GroupLayout(service3);
-        service3.setLayout(service3Layout);
-        service3Layout.setHorizontalGroup(
-            service3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(service3Layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(servicePhoto3, javax.swing.GroupLayout.PREFERRED_SIZE, 179, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(service3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(service3Layout.createSequentialGroup()
-                        .addComponent(serviceDescription3, javax.swing.GroupLayout.PREFERRED_SIZE, 599, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(529, 529, 529))
-                    .addGroup(service3Layout.createSequentialGroup()
-                        .addGroup(service3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(priceTag3, javax.swing.GroupLayout.PREFERRED_SIZE, 132, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(serviceTitle3, javax.swing.GroupLayout.PREFERRED_SIZE, 244, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 578, Short.MAX_VALUE)
-                        .addComponent(statusDisplay3, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(35, 35, 35)
-                        .addComponent(editButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(18, 18, 18)
-                        .addComponent(deleteButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(39, 39, 39))))
-        );
-        service3Layout.setVerticalGroup(
-            service3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(service3Layout.createSequentialGroup()
-                .addGroup(service3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(service3Layout.createSequentialGroup()
-                        .addGroup(service3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, service3Layout.createSequentialGroup()
-                                .addGap(20, 20, 20)
-                                .addGroup(service3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                                    .addComponent(statusDisplay3, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(editButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(deleteButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                            .addGroup(service3Layout.createSequentialGroup()
-                                .addContainerGap()
-                                .addComponent(serviceTitle3, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(priceTag3)))
-                        .addGap(18, 18, 18)
-                        .addComponent(serviceDescription3, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(0, 0, Short.MAX_VALUE))
-                    .addGroup(service3Layout.createSequentialGroup()
-                        .addContainerGap()
-                        .addComponent(servicePhoto3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
-                .addContainerGap())
-        );
-
-        service4.setBackground(new java.awt.Color(255, 255, 255));
-        service4.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
-
-        statusDisplay4.setText("Status");
-
-        deleteButton4.setText("Delete");
-
-        serviceDescription4.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
-        serviceDescription4.setText("jLabel1");
-
-        serviceTitle4.setFont(new java.awt.Font("Georgia", 1, 18)); // NOI18N
-        serviceTitle4.setText("jLabel1");
-
-        priceTag4.setFont(new java.awt.Font("Georgia", 1, 14)); // NOI18N
-        priceTag4.setText("jLabel1");
-
-        editButton4.setText("Edit");
-
-        servicePhoto4.setText("jLabel1");
-
-        javax.swing.GroupLayout service4Layout = new javax.swing.GroupLayout(service4);
-        service4.setLayout(service4Layout);
-        service4Layout.setHorizontalGroup(
-            service4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(service4Layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(servicePhoto4, javax.swing.GroupLayout.PREFERRED_SIZE, 179, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(service4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(service4Layout.createSequentialGroup()
-                        .addComponent(serviceDescription4, javax.swing.GroupLayout.PREFERRED_SIZE, 599, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(529, 529, 529))
-                    .addGroup(service4Layout.createSequentialGroup()
-                        .addGroup(service4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(priceTag4, javax.swing.GroupLayout.PREFERRED_SIZE, 132, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(serviceTitle4, javax.swing.GroupLayout.PREFERRED_SIZE, 244, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 578, Short.MAX_VALUE)
-                        .addComponent(statusDisplay4, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(35, 35, 35)
-                        .addComponent(editButton4, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(18, 18, 18)
-                        .addComponent(deleteButton4, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(39, 39, 39))))
-        );
-        service4Layout.setVerticalGroup(
-            service4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(service4Layout.createSequentialGroup()
-                .addGroup(service4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(service4Layout.createSequentialGroup()
-                        .addGroup(service4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, service4Layout.createSequentialGroup()
-                                .addGap(20, 20, 20)
-                                .addGroup(service4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                                    .addComponent(statusDisplay4, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(editButton4, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(deleteButton4, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                            .addGroup(service4Layout.createSequentialGroup()
-                                .addContainerGap()
-                                .addComponent(serviceTitle4, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(priceTag4)))
-                        .addGap(18, 18, 18)
-                        .addComponent(serviceDescription4, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(0, 0, Short.MAX_VALUE))
-                    .addGroup(service4Layout.createSequentialGroup()
-                        .addContainerGap()
-                        .addComponent(servicePhoto4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
-                .addContainerGap())
-        );
-
-        service5.setBackground(new java.awt.Color(255, 255, 255));
-        service5.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
-
-        statusDisplay5.setText("Status");
-
-        deleteButton5.setText("Delete");
-
-        serviceDescription5.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
-        serviceDescription5.setText("jLabel1");
-
-        serviceTitle5.setFont(new java.awt.Font("Georgia", 1, 18)); // NOI18N
-        serviceTitle5.setText("jLabel1");
-
-        priceTag5.setFont(new java.awt.Font("Georgia", 1, 14)); // NOI18N
-        priceTag5.setText("jLabel1");
-
-        editButton5.setText("Edit");
-
-        servicePhoto5.setText("jLabel1");
-
-        javax.swing.GroupLayout service5Layout = new javax.swing.GroupLayout(service5);
-        service5.setLayout(service5Layout);
-        service5Layout.setHorizontalGroup(
-            service5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(service5Layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(servicePhoto5, javax.swing.GroupLayout.PREFERRED_SIZE, 179, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(service5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(service5Layout.createSequentialGroup()
-                        .addComponent(serviceDescription5, javax.swing.GroupLayout.PREFERRED_SIZE, 599, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(529, 529, 529))
-                    .addGroup(service5Layout.createSequentialGroup()
-                        .addGroup(service5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(priceTag5, javax.swing.GroupLayout.PREFERRED_SIZE, 132, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(serviceTitle5, javax.swing.GroupLayout.PREFERRED_SIZE, 244, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 578, Short.MAX_VALUE)
-                        .addComponent(statusDisplay5, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(35, 35, 35)
-                        .addComponent(editButton5, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(18, 18, 18)
-                        .addComponent(deleteButton5, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(39, 39, 39))))
-        );
-        service5Layout.setVerticalGroup(
-            service5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(service5Layout.createSequentialGroup()
-                .addGroup(service5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(service5Layout.createSequentialGroup()
-                        .addGroup(service5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, service5Layout.createSequentialGroup()
-                                .addGap(20, 20, 20)
-                                .addGroup(service5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                                    .addComponent(statusDisplay5, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(editButton5, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(deleteButton5, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                            .addGroup(service5Layout.createSequentialGroup()
-                                .addContainerGap()
-                                .addComponent(serviceTitle5, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(priceTag5)))
-                        .addGap(18, 18, 18)
-                        .addComponent(serviceDescription5, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(0, 0, Short.MAX_VALUE))
-                    .addGroup(service5Layout.createSequentialGroup()
-                        .addContainerGap()
-                        .addComponent(servicePhoto5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
-                .addContainerGap())
-        );
-
-        javax.swing.GroupLayout servicePanelLayout = new javax.swing.GroupLayout(servicePanel);
-        servicePanel.setLayout(servicePanelLayout);
-        servicePanelLayout.setHorizontalGroup(
-            servicePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(servicePanelLayout.createSequentialGroup()
-                .addGap(16, 16, 16)
-                .addGroup(servicePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(service1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(service2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(service3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(service4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(service5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(300, Short.MAX_VALUE))
-        );
-        servicePanelLayout.setVerticalGroup(
-            servicePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(servicePanelLayout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(service1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(service2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(service3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(service4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(service5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(981, Short.MAX_VALUE))
-        );
-
-        jScrollPane1.setViewportView(servicePanel);
+        myServicesScrollableTab.setViewportView(serviceListing);
 
         javax.swing.GroupLayout serviceListingPanelLayout = new javax.swing.GroupLayout(serviceListingPanel);
         serviceListingPanel.setLayout(serviceListingPanelLayout);
         serviceListingPanelLayout.setHorizontalGroup(
             serviceListingPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(serviceListingPanelLayout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(serviceListingPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                    .addComponent(navigationField, javax.swing.GroupLayout.PREFERRED_SIZE, 1426, Short.MAX_VALUE)
-                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGap(3, 3, 3)
+                .addComponent(myServicesScrollableTab, javax.swing.GroupLayout.DEFAULT_SIZE, 1464, Short.MAX_VALUE)
+                .addGap(3, 3, 3))
         );
         serviceListingPanelLayout.setVerticalGroup(
             serviceListingPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(serviceListingPanelLayout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(navigationField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 627, Short.MAX_VALUE)
-                .addContainerGap())
+                .addGap(0, 0, 0)
+                .addComponent(myServicesScrollableTab, javax.swing.GroupLayout.DEFAULT_SIZE, 652, Short.MAX_VALUE)
+                .addGap(9, 9, 9))
         );
 
         jTabbedPane1.addTab("My Services", serviceListingPanel);
+
+        jScrollPane1.setPreferredSize(new java.awt.Dimension(1380, 700));
 
         addServicePageBackground.setBackground(new java.awt.Color(255, 255, 255));
 
@@ -744,75 +396,86 @@ public class ServicesPage extends javax.swing.JFrame {
                 .addContainerGap(25, Short.MAX_VALUE))
         );
 
-        jLabel5.setText("Service Status");
+        serviceStatusLabel.setText("Service Status");
 
-        jTextField1.setText("title");
-        jTextField1.addActionListener(this::jTextField1ActionPerformed);
+        serviceTitleVal.addActionListener(this::serviceTitleValActionPerformed);
 
-        jLabel1.setText("Service Title");
+        serviceTitleLabel.setText("Service Title");
 
-        jTextField3.setText("jTextField3");
+        serviceImageLabel.setText("Service Image");
 
-        jLabel6.setText("Service Image");
+        serviceCategoryLabel.setText("Category");
 
-        jLabel2.setText("Category");
+        serviceDescriptionLabel.setText("Description");
 
-        jLabel4.setText("Description");
+        inactiveServiceFact.setText("Inactive Services Won't appear in Customer Search results.");
 
-        jLabel9.setText("Inactive Services Won't appear in Customer Search results.");
+        statusToggleButton.setText("jToggleButton1");
+        statusToggleButton.setBorder(null);
+        statusToggleButton.setBorderPainted(false);
+        statusToggleButton.setContentAreaFilled(false);
+        statusToggleButton.setFocusPainted(false);
+        statusToggleButton.setPreferredSize(new java.awt.Dimension(112, 35));
+        statusToggleButton.addActionListener(this::statusToggleButtonActionPerformed);
 
-        jToggleButton1.setText("jToggleButton1");
+        servicePriceLabel.setText("Price (NPR)");
 
-        jLabel3.setText("Price (NPR)");
+        dragAndDropArea.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
 
-        jPanel3.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        uploadImageIcon.setPreferredSize(new java.awt.Dimension(587, 152));
+        uploadImageIcon.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                uploadImageIconMouseClicked(evt);
+            }
+        });
 
-        jLabel10.setText("jLabel10");
-
-        javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
-        jPanel3.setLayout(jPanel3Layout);
-        jPanel3Layout.setHorizontalGroup(
-            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jLabel10, javax.swing.GroupLayout.DEFAULT_SIZE, 1108, Short.MAX_VALUE)
+        javax.swing.GroupLayout dragAndDropAreaLayout = new javax.swing.GroupLayout(dragAndDropArea);
+        dragAndDropArea.setLayout(dragAndDropAreaLayout);
+        dragAndDropAreaLayout.setHorizontalGroup(
+            dragAndDropAreaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(uploadImageIcon, javax.swing.GroupLayout.PREFERRED_SIZE, 587, javax.swing.GroupLayout.PREFERRED_SIZE)
         );
-        jPanel3Layout.setVerticalGroup(
-            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jLabel10, javax.swing.GroupLayout.DEFAULT_SIZE, 95, Short.MAX_VALUE)
-        );
-
-        jPanel2.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel2.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(204, 204, 204), 1, true));
-
-        jLabel7.setBackground(java.awt.Color.cyan);
-        jLabel7.setForeground(new java.awt.Color(51, 51, 255));
-        jLabel7.setText("  NPR");
-        jLabel7.setAlignmentX(0.5F);
-
-        jTextField2.setText("jTextField2");
-        jTextField2.setBorder(null);
-
-        javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
-        jPanel2.setLayout(jPanel2Layout);
-        jPanel2Layout.setHorizontalGroup(
-            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel2Layout.createSequentialGroup()
-                .addComponent(jLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 0, 0)
-                .addComponent(jTextField2))
-        );
-        jPanel2Layout.setVerticalGroup(
-            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jTextField2)
-            .addComponent(jLabel7, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+        dragAndDropAreaLayout.setVerticalGroup(
+            dragAndDropAreaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(dragAndDropAreaLayout.createSequentialGroup()
+                .addComponent(uploadImageIcon, javax.swing.GroupLayout.PREFERRED_SIZE, 152, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, Short.MAX_VALUE))
         );
 
-        jLabel8.setText("Active");
+        servicePriceField.setBackground(new java.awt.Color(255, 255, 255));
+        servicePriceField.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(204, 204, 204), 1, true));
 
-        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
-        jComboBox1.addActionListener(this::jComboBox1ActionPerformed);
+        nprLabel.setBackground(java.awt.Color.cyan);
+        nprLabel.setForeground(new java.awt.Color(51, 51, 255));
+        nprLabel.setText("  NPR");
+        nprLabel.setAlignmentX(0.5F);
 
-        jButton1.setText("Save");
-        jButton1.addActionListener(this::jButton1ActionPerformed);
+        servicePriceVal.setText("0");
+        servicePriceVal.setBorder(null);
+        servicePriceVal.addActionListener(this::servicePriceValActionPerformed);
+
+        javax.swing.GroupLayout servicePriceFieldLayout = new javax.swing.GroupLayout(servicePriceField);
+        servicePriceField.setLayout(servicePriceFieldLayout);
+        servicePriceFieldLayout.setHorizontalGroup(
+            servicePriceFieldLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(servicePriceFieldLayout.createSequentialGroup()
+                .addComponent(nprLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(servicePriceVal, javax.swing.GroupLayout.PREFERRED_SIZE, 64, javax.swing.GroupLayout.PREFERRED_SIZE))
+        );
+        servicePriceFieldLayout.setVerticalGroup(
+            servicePriceFieldLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(nprLabel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(servicePriceVal, javax.swing.GroupLayout.Alignment.TRAILING)
+        );
+
+        activeLabel.setText("Active");
+
+        serviceCategorySelectionMenu.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        serviceCategorySelectionMenu.addActionListener(this::serviceCategorySelectionMenuActionPerformed);
+
+        saveButton.setText("Save");
+        saveButton.addActionListener(this::saveButtonActionPerformed);
 
         javax.swing.GroupLayout addServicePageBackgroundLayout = new javax.swing.GroupLayout(addServicePageBackground);
         addServicePageBackground.setLayout(addServicePageBackgroundLayout);
@@ -820,31 +483,37 @@ public class ServicesPage extends javax.swing.JFrame {
             addServicePageBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(addServiceMetaField, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addGroup(addServicePageBackgroundLayout.createSequentialGroup()
-                .addGap(27, 27, 27)
-                .addGroup(addServicePageBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(jLabel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jLabel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jLabel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jLabel5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 179, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(65, 65, 65)
                 .addGroup(addServicePageBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(addServicePageBackgroundLayout.createSequentialGroup()
-                        .addGap(435, 435, 435)
-                        .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 180, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(addServicePageBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                        .addComponent(jComboBox1, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(jTextField1)
-                        .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(27, 27, 27)
+                        .addGroup(addServicePageBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(serviceCategoryLabel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(serviceTitleLabel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(servicePriceLabel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(serviceDescriptionLabel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(serviceStatusLabel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(serviceImageLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 179, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGroup(addServicePageBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(addServicePageBackgroundLayout.createSequentialGroup()
+                                .addGap(65, 65, 65)
+                                .addGroup(addServicePageBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addGroup(addServicePageBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                        .addComponent(serviceCategorySelectionMenu, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                        .addComponent(serviceTitleVal)
+                                        .addComponent(servicePriceField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                    .addGroup(addServicePageBackgroundLayout.createSequentialGroup()
+                                        .addComponent(statusToggleButton, javax.swing.GroupLayout.PREFERRED_SIZE, 112, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addComponent(activeLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 106, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                    .addComponent(inactiveServiceFact, javax.swing.GroupLayout.PREFERRED_SIZE, 408, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(serviceDescriptionVal, javax.swing.GroupLayout.PREFERRED_SIZE, 1108, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addGroup(addServicePageBackgroundLayout.createSequentialGroup()
+                                .addGap(177, 177, 177)
+                                .addComponent(dragAndDropArea, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
                     .addGroup(addServicePageBackgroundLayout.createSequentialGroup()
-                        .addComponent(jToggleButton1)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jLabel8, javax.swing.GroupLayout.PREFERRED_SIZE, 106, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(jLabel9, javax.swing.GroupLayout.PREFERRED_SIZE, 408, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jTextField3, javax.swing.GroupLayout.PREFERRED_SIZE, 1108, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(55, Short.MAX_VALUE))
+                        .addGap(583, 583, 583)
+                        .addComponent(saveButton, javax.swing.GroupLayout.PREFERRED_SIZE, 180, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(99, Short.MAX_VALUE))
         );
         addServicePageBackgroundLayout.setVerticalGroup(
             addServicePageBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -852,52 +521,52 @@ public class ServicesPage extends javax.swing.JFrame {
                 .addComponent(addServiceMetaField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(addServicePageBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(serviceTitleLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(serviceTitleVal, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(26, 26, 26)
                 .addGroup(addServicePageBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 55, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, 55, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(serviceCategoryLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 55, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(serviceCategorySelectionMenu, javax.swing.GroupLayout.PREFERRED_SIZE, 55, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(26, 26, 26)
                 .addGroup(addServicePageBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 55, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(servicePriceField, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(servicePriceLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 55, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(26, 26, 26)
                 .addGroup(addServicePageBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jTextField3, javax.swing.GroupLayout.PREFERRED_SIZE, 109, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 55, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(serviceDescriptionVal, javax.swing.GroupLayout.PREFERRED_SIZE, 109, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(serviceDescriptionLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 55, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(26, 26, 26)
                 .addGroup(addServicePageBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 55, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(serviceStatusLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 55, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(addServicePageBackgroundLayout.createSequentialGroup()
-                        .addGroup(addServicePageBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(jToggleButton1, javax.swing.GroupLayout.DEFAULT_SIZE, 40, Short.MAX_VALUE)
-                            .addComponent(jLabel8, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addGroup(addServicePageBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(activeLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(statusToggleButton, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(1, 1, 1)
-                        .addComponent(jLabel9)))
+                        .addComponent(inactiveServiceFact)))
                 .addGap(24, 24, 24)
                 .addGroup(addServicePageBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(addServicePageBackgroundLayout.createSequentialGroup()
-                        .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 55, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                    .addGroup(addServicePageBackgroundLayout.createSequentialGroup()
-                        .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 29, Short.MAX_VALUE)
-                        .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(19, 19, 19))))
+                    .addComponent(serviceImageLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 55, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(dragAndDropArea, javax.swing.GroupLayout.PREFERRED_SIZE, 155, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(saveButton, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(170, Short.MAX_VALUE))
         );
+
+        jScrollPane1.setViewportView(addServicePageBackground);
 
         javax.swing.GroupLayout addServicePanelLayout = new javax.swing.GroupLayout(addServicePanel);
         addServicePanel.setLayout(addServicePanelLayout);
         addServicePanelLayout.setHorizontalGroup(
             addServicePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(addServicePageBackground, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 1470, Short.MAX_VALUE)
         );
         addServicePanelLayout.setVerticalGroup(
             addServicePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(addServicePanelLayout.createSequentialGroup()
-                .addComponent(addServicePageBackground, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addContainerGap())
+                .addGap(0, 0, Short.MAX_VALUE)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 700, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, Short.MAX_VALUE))
         );
 
         jTabbedPane1.addTab("Add New Service", addServicePanel);
@@ -913,7 +582,7 @@ public class ServicesPage extends javax.swing.JFrame {
         pageBackgroundLayout.setHorizontalGroup(
             pageBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pageBackgroundLayout.createSequentialGroup()
-                .addContainerGap()
+                .addGap(0, 0, 0)
                 .addGroup(pageBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(pageBackgroundLayout.createSequentialGroup()
                         .addGap(7, 7, 7)
@@ -936,7 +605,7 @@ public class ServicesPage extends javax.swing.JFrame {
                 .addGap(0, 0, 0)
                 .addComponent(metaDescription)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jTabbedPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 756, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addComponent(jTabbedPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 700, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -952,7 +621,7 @@ public class ServicesPage extends javax.swing.JFrame {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addComponent(pageBackground, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 60, Short.MAX_VALUE))
+                .addGap(0, 97, Short.MAX_VALUE))
         );
 
         pack();
@@ -974,25 +643,124 @@ public class ServicesPage extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_menuButtonActionPerformed
 
-    private void StatusFilterMenuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_StatusFilterMenuActionPerformed
+    private void serviceTitleValActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_serviceTitleValActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_StatusFilterMenuActionPerformed
+    }//GEN-LAST:event_serviceTitleValActionPerformed
 
-    private void searchBar1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_searchBar1ActionPerformed
+    private void serviceCategorySelectionMenuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_serviceCategorySelectionMenuActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_searchBar1ActionPerformed
+    }//GEN-LAST:event_serviceCategorySelectionMenuActionPerformed
 
-    private void jTextField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField1ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField1ActionPerformed
+    private void saveButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_saveButtonActionPerformed
+        
+        String title = serviceTitleVal.getText().trim();
+        String description = serviceDescriptionVal.getText().trim();
+        String category = String.valueOf(
+                serviceCategorySelectionMenu.getSelectedItem()
+        );
+        String priceText = servicePriceVal.getText().trim();
 
-    private void jComboBox1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jComboBox1ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jComboBox1ActionPerformed
+        double price;
 
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        try {
+            price = Double.parseDouble(priceText);
+        } catch (NumberFormatException e) {
+            javax.swing.JOptionPane.showMessageDialog(
+                    this,
+                    "Please enter a valid service price.",
+                    "Invalid Price",
+                    javax.swing.JOptionPane.ERROR_MESSAGE
+            );
+            return;
+        }
+
+        String status = statusToggleButton.isSelected()
+                ? "Active"
+                : "Inactive";
+
+        boolean isNewService = editingService == null;
+
+        String imageFileName = null;
+
+        if (selectedImageFile != null) {
+            imageFileName = ImageUtils.saveImage(selectedImageFile);
+
+            if (imageFileName == null) {
+                javax.swing.JOptionPane.showMessageDialog(
+                    this,
+                    "Unable to save the selected image.",
+                    "Image Error",
+                    javax.swing.JOptionPane.ERROR_MESSAGE
+                );
+                return;
+            }
+        }
+
+        boolean success = pageController.saveService(
+                editingService,
+                currentProviderId,
+                title,
+                description,
+                category,
+                price,
+                imageFileName,
+                status,
+                serviceController
+            );
+
+        if (success) {
+            javax.swing.JOptionPane.showMessageDialog(
+                    this,
+                    isNewService
+                            ? "Service added successfully!"
+                            : "Service updated successfully!",
+                    "Success",
+                    javax.swing.JOptionPane.INFORMATION_MESSAGE
+            );
+
+            pageController.clearForm(
+                    serviceTitleVal,
+                    serviceDescriptionVal,
+                    servicePriceVal,
+                    serviceCategorySelectionMenu,
+                    statusToggleButton,
+                    inactiveServiceFact
+            );
+
+            editingService = null;
+            loadServices();
+            selectedImageFile = null;
+        }
+    }//GEN-LAST:event_saveButtonActionPerformed
+
+    private void statusToggleButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_statusToggleButtonActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jButton1ActionPerformed
+    }//GEN-LAST:event_statusToggleButtonActionPerformed
+
+    private void uploadImageIconMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_uploadImageIconMouseClicked
+       
+        javax.swing.JFileChooser fileChooser = new javax.swing.JFileChooser();
+
+        fileChooser.setDialogTitle("Select Service Image");
+
+        fileChooser.setFileFilter(new javax.swing.filechooser.FileNameExtensionFilter(
+                "Image Files (JPG, JPEG, PNG)", "jpg", "jpeg", "png"
+        ));
+
+        int result = fileChooser.showOpenDialog(this);
+
+        if (result == javax.swing.JFileChooser.APPROVE_OPTION) {
+            java.io.File selectedFile = fileChooser.getSelectedFile();
+            selectedImageFile = selectedFile;
+
+            uploadImageIcon.setIcon(null);
+            uploadImageIcon.setText(selectedFile.getName());
+        }
+    }//GEN-LAST:event_uploadImageIconMouseClicked
+
+    private void servicePriceValActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_servicePriceValActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_servicePriceValActionPerformed
 
     /**
      * @param args the command line arguments
@@ -1027,93 +795,49 @@ public class ServicesPage extends javax.swing.JFrame {
     private javax.swing.JMenuItem MyProfileButton;
     private javax.swing.JMenuItem MyServicesButton;
     private javax.swing.JMenuItem SettingsButton;
-    private javax.swing.JButton StatusFilterMenu;
     private javax.swing.JButton aboutButton;
+    private javax.swing.JLabel activeLabel;
     private javax.swing.JLabel addServiceDescription;
     private javax.swing.JPanel addServiceMetaField;
     private javax.swing.JPanel addServicePageBackground;
     private javax.swing.JPanel addServicePanel;
     private javax.swing.JLabel addServiceTitle;
-    private javax.swing.JButton deleteButton1;
-    private javax.swing.JButton deleteButton2;
-    private javax.swing.JButton deleteButton3;
-    private javax.swing.JButton deleteButton4;
-    private javax.swing.JButton deleteButton5;
-    private javax.swing.JButton editButton1;
-    private javax.swing.JButton editButton2;
-    private javax.swing.JButton editButton3;
-    private javax.swing.JButton editButton4;
-    private javax.swing.JButton editButton5;
+    private javax.swing.JPanel dragAndDropArea;
     private javax.swing.JButton homeButton;
-    private javax.swing.JButton jButton1;
-    private javax.swing.JComboBox<String> jComboBox1;
-    private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel10;
-    private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel3;
-    private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel5;
-    private javax.swing.JLabel jLabel6;
-    private javax.swing.JLabel jLabel7;
-    private javax.swing.JLabel jLabel8;
-    private javax.swing.JLabel jLabel9;
-    private javax.swing.JPanel jPanel2;
-    private javax.swing.JPanel jPanel3;
+    private javax.swing.JLabel inactiveServiceFact;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTabbedPane jTabbedPane1;
-    private javax.swing.JTextField jTextField1;
-    private javax.swing.JTextField jTextField2;
-    private javax.swing.JTextField jTextField3;
-    private javax.swing.JToggleButton jToggleButton1;
     private javax.swing.JButton menuButton;
     private javax.swing.JLabel metaDescription;
     private javax.swing.JLabel metaTitle;
+    private javax.swing.JScrollPane myServicesScrollableTab;
     private javax.swing.JPanel navigationBar;
     private javax.swing.JSeparator navigationBarSeparator;
-    private javax.swing.JPanel navigationField;
+    private javax.swing.JLabel nprLabel;
     private javax.swing.JPanel pageBackground;
     private javax.swing.JPopupMenu popupMenu;
-    private javax.swing.JLabel priceTag1;
-    private javax.swing.JLabel priceTag2;
-    private javax.swing.JLabel priceTag3;
-    private javax.swing.JLabel priceTag4;
-    private javax.swing.JLabel priceTag5;
     private javax.swing.JButton profileIcon;
+    private javax.swing.JButton saveButton;
     private java.awt.TextField searchBar;
-    private java.awt.TextField searchBar1;
     private javax.swing.JPanel searchField;
     private javax.swing.JLabel searchIcon;
-    private javax.swing.JLabel searchIcon1;
-    private javax.swing.JPanel searchServiceField;
-    private javax.swing.JPanel service1;
-    private javax.swing.JPanel service2;
-    private javax.swing.JPanel service3;
-    private javax.swing.JPanel service4;
-    private javax.swing.JPanel service5;
-    private javax.swing.JLabel serviceDescription1;
-    private javax.swing.JLabel serviceDescription2;
-    private javax.swing.JLabel serviceDescription3;
-    private javax.swing.JLabel serviceDescription4;
-    private javax.swing.JLabel serviceDescription5;
+    private javax.swing.JLabel serviceCategoryLabel;
+    private javax.swing.JComboBox<String> serviceCategorySelectionMenu;
+    private javax.swing.JLabel serviceDescriptionLabel;
+    private javax.swing.JTextField serviceDescriptionVal;
+    private javax.swing.JLabel serviceImageLabel;
+    private javax.swing.JPanel serviceListing;
     private javax.swing.JPanel serviceListingPanel;
     private javax.swing.JPanel servicePanel;
-    private javax.swing.JLabel servicePhoto1;
-    private javax.swing.JLabel servicePhoto2;
-    private javax.swing.JLabel servicePhoto3;
-    private javax.swing.JLabel servicePhoto4;
-    private javax.swing.JLabel servicePhoto5;
-    private javax.swing.JLabel serviceTitle1;
-    private javax.swing.JLabel serviceTitle2;
-    private javax.swing.JLabel serviceTitle3;
-    private javax.swing.JLabel serviceTitle4;
-    private javax.swing.JLabel serviceTitle5;
-    private javax.swing.JLabel servicesTitle;
+    private javax.swing.JPanel servicePriceField;
+    private javax.swing.JLabel servicePriceLabel;
+    private javax.swing.JTextField servicePriceVal;
+    private javax.swing.JLabel serviceStatusLabel;
+    private javax.swing.JLabel serviceTitleLabel;
+    private javax.swing.JTextField serviceTitleVal;
     private javax.swing.JLabel setyuLogo;
-    private javax.swing.JLabel statusDisplay1;
-    private javax.swing.JLabel statusDisplay2;
-    private javax.swing.JLabel statusDisplay3;
-    private javax.swing.JLabel statusDisplay4;
-    private javax.swing.JLabel statusDisplay5;
     private javax.swing.JPopupMenu statusPopupMenu;
+    private javax.swing.JToggleButton statusToggleButton;
+    private javax.swing.JLabel uploadImageIcon;
     // End of variables declaration//GEN-END:variables
 }

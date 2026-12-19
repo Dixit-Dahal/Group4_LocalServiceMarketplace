@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 54" width="100" height="54">
+  <defs>
+    <linearGradient id="greyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D1D6DA" />
+      <stop offset="100%" stop-color="#8C8F94" />
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="100" height="54" rx="27" fill="url(#greyGrad)" />
+  <circle cx="27" cy="27" r="19" fill="#FFFFFF" />
+</svg>
