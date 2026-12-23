@@ -10,4 +10,6 @@ import java.sql.*;
  */
 public interface DataConnection {
     Connection openConnection();
+    
+    void closeConnection (Connection connection);
 }

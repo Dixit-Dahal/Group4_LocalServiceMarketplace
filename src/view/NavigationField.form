@@ -100,7 +100,7 @@
         <Component class="javax.swing.JLabel" name="jLabel1">
           <Properties>
             <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-              <Image iconType="3" name="/view/Screenshot 2026-12-09 at 9.49.11&#x202f;AM.png"/>
+              <Image iconType="3" name="/view/setyuLogo.png"/>
             </Property>
           </Properties>
         </Component>

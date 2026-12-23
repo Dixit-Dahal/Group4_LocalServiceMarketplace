@@ -168,7 +168,7 @@ public class login extends javax.swing.JFrame {
 
         getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(580, 210, 400, 490));
 
-        jLabel8.setIcon(new javax.swing.ImageIcon(getClass().getResource("/view/e40aa5e4-cae0-4cdf-b498-3b0a17d8c5fe.JPG"))); // NOI18N
+        jLabel8.setIcon(new javax.swing.ImageIcon(getClass().getResource("/view/loginBackground.JPG"))); // NOI18N
         getContentPane().add(jLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1550, 1058));
 
         pack();

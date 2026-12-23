@@ -252,7 +252,7 @@
     <Component class="javax.swing.JLabel" name="jLabel8">
       <Properties>
         <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-          <Image iconType="3" name="/view/e40aa5e4-cae0-4cdf-b498-3b0a17d8c5fe.JPG"/>
+          <Image iconType="3" name="/view/loginBackground.JPG"/>
         </Property>
       </Properties>
       <Constraints>

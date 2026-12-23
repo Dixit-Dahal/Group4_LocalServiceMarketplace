@@ -36,6 +36,18 @@ public class MySQLConnection implements DataConnection{
         return null;
     }
     
+    @Override
+    public void closeConnection(Connection connection) {
+        try{
+            if (connection != null && !connection.isClosed()) {
+            connection.close();
+            System.out.println("Database connection closed.");
+            }
+        }catch(Exception e){
+                    System.out.println(e);
+                }
+   }
+    
     public static void main(String[] args) {
     MySQLConnection db = new MySQLConnection();
     db.openConnection();
