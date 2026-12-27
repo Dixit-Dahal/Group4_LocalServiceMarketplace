@@ -8,6 +8,7 @@ import model.ProductData;
 import controller.ProductController;
 import java.util.List;
 import utils.ImageUtils;
+import utils.RatingUtils;
 
 
 /**
@@ -25,20 +26,6 @@ public class ProductPage extends javax.swing.JFrame {
         initComponents();
     }
     
-    private String generateStars(Double rating) {
-        int filledStars = (int) Math.round(rating);
-        StringBuilder stars = new StringBuilder();
-
-        for (int i = 0; i < 5; i++) {
-            if (i < filledStars) {
-                stars.append("\u2605"); // Filled star
-            } else {
-                stars.append("\u2606"); // Empty star
-            }
-        }
-
-        return stars.toString();
-    }
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -99,7 +86,7 @@ public class ProductPage extends javax.swing.JFrame {
         priceVal = new javax.swing.JLabel();
         ratingsLabel = new javax.swing.JLabel();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setBackground(new java.awt.Color(248, 249, 253));
         setForeground(new java.awt.Color(248, 249, 253));
 
@@ -480,7 +467,7 @@ public class ProductPage extends javax.swing.JFrame {
             .addGroup(pageBackgroundLayout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(pageBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(navigationBar, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
+                    .addComponent(navigationBar, javax.swing.GroupLayout.PREFERRED_SIZE, 1428, Short.MAX_VALUE)
                     .addGroup(pageBackgroundLayout.createSequentialGroup()
                         .addGap(7, 7, 7)
                         .addGroup(pageBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -617,15 +604,23 @@ public class ProductPage extends javax.swing.JFrame {
 
         priceVal.setText(String.valueOf(product.getPrice()));
 
-        ratingsVal.setText(generateStars(product.getRating()));
+        ratingsVal.setText(RatingUtils.generateStars(product.getRating()));
         ratingsVal.setForeground(new java.awt.Color(245, 184, 0));
         
         productImage.setText("");
 
-        productImage.setIcon(
-            ImageUtils.scaleImage(
-                product.getImagePath(), 608, 337)
-        );
+        if (product.getImagePath() != null
+                && !product.getImagePath().isBlank()) {
+
+            productImage.setIcon(
+                    ImageUtils.scaleImage(
+                            product.getImagePath(), 608, 337)
+            );
+
+        } else {
+            productImage.setIcon(null);
+            productImage.setText("Image not available");
+        }
     }
     
     public void setRelatedProducts(List<ProductData> relatedProducts) {
@@ -668,33 +663,34 @@ public class ProductPage extends javax.swing.JFrame {
             
             images[i].setText("");
 
-            images[i].setIcon(
-            ImageUtils.scaleImage(
-            relatedProducts.get(i).getImagePath(),
-            200,
-            134
-    )
-);
-
             if (relatedProducts.get(i).getRating() != null) {
-                ratings[i].setText(generateStars(relatedProducts.get(i).getRating()));
+                ratings[i].setText(RatingUtils.generateStars(relatedProducts.get(i).getRating()));
                 
                 ratings[i].setForeground(new java.awt.Color(245, 184, 0));
             } else {
                 ratings[i].setText("Not rated yet");
             }
             
-            int imageWidth = images[i].getWidth();
-            int imageHeight = images[i].getHeight();
+            String imagePath = product.getImagePath();
 
-            images[i].setText("");
-            images[i].setIcon(
-                ImageUtils.scaleImage(
-                    relatedProducts.get(i).getImagePath(),
-                    imageWidth,
-                    imageHeight
-                )
-            );
+            if (imagePath != null && !imagePath.isBlank()) {
+
+                int imageWidth = images[i].getWidth();
+                int imageHeight = images[i].getHeight();
+
+                images[i].setText("");
+                images[i].setIcon(
+                        ImageUtils.scaleImage(
+                                imagePath,
+                                imageWidth,
+                                imageHeight
+                        )
+                );
+
+            } else {
+                images[i].setIcon(null);
+                images[i].setText("Image not available");
+            }
         }
     }
     

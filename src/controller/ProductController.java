@@ -4,7 +4,8 @@
  */
 package controller;
 
-import DAO.ProductDAO;
+import DAO.ServiceDAO;
+import model.ServiceData;
 import model.ProductData;
 import view.ProductPage;
 import java.util.ArrayList;
@@ -16,91 +17,122 @@ import java.math.BigDecimal;
  * @author asus
  */
 public class ProductController {
-    private final ProductDAO productDAO = new ProductDAO();
+    private final ServiceDAO serviceDAO = new ServiceDAO();
     private final ProductPage productPage;
-    
-    
-    public ProductController(ProductPage productPage){
+
+    public ProductController(ProductPage productPage) {
         this.productPage = productPage;
     }
-    // Retrieves product information using its unique ID.
-    public ProductData getProductDetails(int productId) {
 
-        // Prevent invalid product IDs.
-        if (productId <= 0) {
-            System.out.println("Invalid product ID.");
+    // Retrieves a service using its unique ID.
+    public ProductData getProductDetails(int serviceId) {
+
+        if (serviceId <= 0) {
+            System.out.println("Invalid service ID.");
             return null;
         }
 
-        // Retrieve product information from the DAO.
-        ProductData product = productDAO.getProductById(productId);
+        ServiceData service = serviceDAO.getActiveServiceById(serviceId);
 
-        // Check whether the requested product exists.
-        if (product == null) {
-            System.out.println("Product not found.");
+        if (service == null) {
+            System.out.println("Service not found.");
             return null;
         }
 
-        return product;
+        return convertToProductData(service);
     }
-    
-    // Retrieves and displays a product on the Product Page.
-    public void loadProduct(int productId){
-        
-        ProductData product = getProductDetails(productId);
-        
-        if (product != null){
+
+    // Loads the selected service and related services.
+    public void loadProduct(int serviceId) {
+
+        ProductData product = getProductDetails(serviceId);
+
+        if (product != null) {
             productPage.setProductDetails(product);
-            List<ProductData> relatedProducts = getRelatedProducts();
+
+            List<ProductData> relatedProducts =
+                    getRelatedProducts(serviceId);
 
             productPage.setRelatedProducts(relatedProducts);
         }
     }
-    
-    
-    // Temporary method to generate related products.
-    // This will be replaced with database retrieval in Sprint 3.
-    public List<ProductData> getRelatedProducts() {
-        
+
+    // Retrieves other active services as related products.
+    public List<ProductData> getRelatedProducts(int currentServiceId) {
+
         List<ProductData> relatedProducts = new ArrayList<>();
-        ProductData product1 = new ProductData();
 
-        product1.setProductId(2);
-        product1.setTitle("Electrical Repair");
-        product1.setDescription("Electrical installation and household repair services.");
-        product1.setImagePath("products/electrical.jpg");
-        product1.setPrice(new BigDecimal("2000.00"));
-        product1.setRating(4.2);
+        ServiceData currentService =
+                serviceDAO.getActiveServiceById(currentServiceId);
 
-        ProductData product2 = new ProductData();
-        product2.setProductId(3);
-        product2.setTitle("Home Cleaning");
-        product2.setDescription("Complete residential cleaning services.");
-        product2.setImagePath("products/cleaning.jpg");
-        product2.setPrice(new BigDecimal("1200.00"));
-        product2.setRating(4.8);
+        if (currentService == null) {
+            return relatedProducts;
+        }
 
-        ProductData product3 = new ProductData();
-        product3.setProductId(4);
-        product3.setTitle("Painting Service");
-        product3.setDescription("Professional interior and exterior painting.");
-        product3.setImagePath("products/painting.jpg");
-        product3.setPrice(new BigDecimal("3000.00"));
-        product3.setRating(4.5);
+        Integer currentCategoryId = currentService.getCategoryId();
 
-        ProductData product4 = new ProductData();
-        product4.setProductId(5);
-        product4.setTitle("Carpentry Service");
-        product4.setDescription("Furniture repair and custom carpentry services.");
-        product4.setImagePath("products/carpentry.jpg");
-        product4.setPrice(new BigDecimal("2500.00"));
-        product4.setRating(4.3);
+        List<ServiceData> allServices =
+                serviceDAO.getAllActiveServices();
 
-        relatedProducts.add(product1);
-        relatedProducts.add(product2);
-        relatedProducts.add(product3);
-        relatedProducts.add(product4);
+        // First pass: services from the same category
+        if (currentCategoryId != null) {
+            for (ServiceData service : allServices) {
+
+                if (service.getServiceId() == currentServiceId) {
+                    continue;
+                }
+
+                if (currentCategoryId.equals(service.getCategoryId())) {
+                    relatedProducts.add(convertToProductData(service));
+                }
+
+                if (relatedProducts.size() == 4) {
+                    return relatedProducts;
+                }
+            }
+        }
+
+        // Second pass: fill remaining slots from other categories
+        for (ServiceData service : allServices) {
+
+            if (service.getServiceId() == currentServiceId) {
+                continue;
+            }
+
+            if (currentCategoryId != null
+                    && currentCategoryId.equals(service.getCategoryId())) {
+                continue;
+            }
+
+            relatedProducts.add(convertToProductData(service));
+
+            if (relatedProducts.size() == 4) {
+                break;
+            }
+        }
 
         return relatedProducts;
+    }
+
+    // Converts the service model into the existing ProductPage model.
+    private ProductData convertToProductData(ServiceData service) {
+
+        ProductData product = new ProductData();
+
+        product.setProductId(service.getServiceId());
+        product.setTitle(service.getServiceTitle());
+        product.setDescription(service.getServiceDescription());
+        
+        product.setImagePath(
+                service.getServiceImage() == null
+                        || service.getServiceImage().isBlank()
+                        ? null
+                        : "images/" + service.getServiceImage()
+            );
+        
+        product.setPrice(BigDecimal.valueOf(service.getServicePrice()));
+        product.setRating(service.getAverageRating());
+
+        return product;
     }
 }

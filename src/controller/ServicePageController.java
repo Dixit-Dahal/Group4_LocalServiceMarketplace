@@ -14,7 +14,6 @@ import javax.swing.JToggleButton;
 
 import java.awt.datatransfer.DataFlavor;
 import java.io.File;
-import java.util.List;
 import java.util.function.Consumer;
 import java.awt.Component;
 import java.awt.Container;
@@ -24,12 +23,36 @@ import java.awt.dnd.DropTargetAdapter;
 import java.awt.dnd.DropTargetDropEvent;
 import java.awt.dnd.DropTargetListener;
 
+import model.CategoryData;
+import java.util.List;
+
 
 /**
  *
  * @author asus
  */
 public class ServicePageController {
+    
+    private final CategoryController categoryController =
+            new CategoryController();
+    
+    // Populate the Category Dropdown
+    public void loadCategories(
+            JComboBox<String> categoryMenu,
+            CategoryController categoryController) {
+
+        List<CategoryData> categories =
+                categoryController.getAllParentCategories();
+
+        categoryMenu.removeAllItems();
+
+        for (CategoryData category : categories) {
+            categoryMenu.addItem(category.getCategoryName());
+        }
+
+        categoryMenu.setSelectedIndex(-1);
+    }
+    
     
     // Clears the form after successful listing of a Service
     public void clearForm(
@@ -175,6 +198,16 @@ public class ServicePageController {
                     status
             );
         }
+
+        CategoryData selectedCategory =
+                categoryController.getCategoryByName(category);
+
+        if (selectedCategory == null) {
+            System.out.println("Selected category not found.");
+            return false;
+        }
+
+        service.setCategoryId(selectedCategory.getCategoryId());
 
         if (editingService == null) {
             return serviceController.addService(service);

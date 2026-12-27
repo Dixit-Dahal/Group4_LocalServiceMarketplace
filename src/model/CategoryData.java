@@ -64,4 +64,9 @@ public class CategoryData {
     public void setParentCategoryId(Integer parentCategoryId) {
         this.parentCategoryId = parentCategoryId;
     }
+    
+    @Override
+    public String toString() {
+        return categoryName;
+    }
 }

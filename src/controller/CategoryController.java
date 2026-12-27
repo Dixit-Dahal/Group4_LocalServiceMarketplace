@@ -17,4 +17,20 @@ public class CategoryController {
     public List<CategoryData> getAllParentCategories() {
         return categoryDAO.getAllParentCategories();
     }
+    
+    public CategoryData getCategoryByName(String categoryName) {
+        return categoryDAO.getCategoryByName(categoryName);
+    }
+    
+    public List<CategoryData> getCategoriesWithActiveServices() {
+        return categoryDAO.getCategoriesWithActiveServices();
+    }
+
+    public List<CategoryData> getSubcategoriesWithActiveServices(
+        int parentCategoryId) {
+
+    return categoryDAO.getSubcategoriesWithActiveServices(
+            parentCategoryId
+        );
+    }
 }

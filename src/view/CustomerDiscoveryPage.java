@@ -3,9 +3,11 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package view;
-import javax.swing.ImageIcon;
-import java.awt.Image;
-import java.net.URL;
+
+import controller.CustomerDiscoveryController;
+
+import controller.CustomerDiscoveryPageController;
+
 
 /**
  *
@@ -13,72 +15,37 @@ import java.net.URL;
  */
 public class CustomerDiscoveryPage extends javax.swing.JFrame {
     
+    private final CustomerDiscoveryController discoveryController =
+            new CustomerDiscoveryController();
+    private final CustomerDiscoveryPageController pageController =
+        new CustomerDiscoveryPageController();
+    
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(CustomerDiscoveryPage.class.getName());
 
     /**
      * Creates new form CustomerDiscoveryPage
      */
     public CustomerDiscoveryPage() {
-    initComponents();
+        initComponents();
 
-    setSize(1440, 1024);
-    setResizable(false);
-    setLocationRelativeTo(null);
-
-    setBestDealsCardSizes();
-    loadBestDealsImages();
-
-    setBestDealsCardSizes();
-}
-
-private void loadBestDealsImages() {
-
-    loadImage(serviceImageLabel1, "/images/home_cleaning.jpg");
-    loadImage(serviceImageLabel2, "/images/laptop_repair.jpg");
-    loadImage(serviceImageLabel3, "/images/electrical_repair.jpg");
-    loadImage(serviceImageLabel4, "/images/computer_tutoring.jpg");
+//      setSize(1440, 1024);
+//      setResizable(false);
+//      setLocationRelativeTo(null);
+//
     
-    loadImage(topImageLabel1, "/images/laptop_repair.jpg");
-    loadImage(topImageLabel2, "/images/computer_tutoring.jpg");
-    loadImage(topImageLabel3, "/images/home_cleaning.jpg");
-    loadImage(topImageLabel4, "/images/electrical_repair.jpg");
+        pageController.loadServices(
+            bestDealsCardsPanel,
+            topRatedCardsPanel
+        );
 
-}
-
-private void loadImage(javax.swing.JLabel label, String imagePath) {
-
-    URL imageURL = getClass().getResource(imagePath);
-
-    if (imageURL == null) {
-        System.out.println("Image not found: " + imagePath);
-        return;
+        pageController.loadCategorySections(
+            categorySectionsPanel, 
+            mainPanel
+        );
     }
 
-    ImageIcon originalIcon = new ImageIcon(imageURL);
 
-    Image originalImage = originalIcon.getImage();
-
-    Image resizedImage = originalImage.getScaledInstance(
-        260, 110, Image.SCALE_SMOOTH
-    );
-
-    label.setIcon(new ImageIcon(resizedImage));
-    label.setText("");
-}
     
-private void setBestDealsCardSizes() {
-
-    java.awt.Dimension cardSize =
-            new java.awt.Dimension(290, 280);
-
-    serviceCard1.setPreferredSize(cardSize);
-    serviceCard2.setPreferredSize(cardSize);
-    serviceCard3.setPreferredSize(cardSize);
-    serviceCard4.setPreferredSize(cardSize);
-
-    bestDealsCardsPanel.revalidate();
-    bestDealsCardsPanel.repaint();
-}
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -88,156 +55,40 @@ private void setBestDealsCardSizes() {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        jScrollPane3 = new javax.swing.JScrollPane();
         mainPanel = new javax.swing.JPanel();
-        headerPanel = new javax.swing.JPanel();
-        logoLabel = new javax.swing.JLabel();
-        searchIconLabel = new javax.swing.JLabel();
-        searchField = new javax.swing.JTextField();
-        aboutButton = new javax.swing.JButton();
-        homeButton = new javax.swing.JButton();
-        menuButton = new javax.swing.JButton();
-        profileButton = new javax.swing.JButton();
         bestDealsPanel = new javax.swing.JPanel();
         viewAllBestDeals = new javax.swing.JButton();
         bestDealsTitle = new javax.swing.JLabel();
+        jScrollPane1 = new javax.swing.JScrollPane();
         bestDealsCardsPanel = new javax.swing.JPanel();
-        serviceCard1 = new javax.swing.JPanel();
-        serviceImageLabel1 = new javax.swing.JLabel();
-        serviceNameLabel1 = new javax.swing.JLabel();
-        ratingLabel1 = new javax.swing.JLabel();
-        priceLabel1 = new javax.swing.JLabel();
-        viewDetailsButton1 = new javax.swing.JButton();
-        serviceCard2 = new javax.swing.JPanel();
-        serviceImageLabel2 = new javax.swing.JLabel();
-        serviceNameLabel2 = new javax.swing.JLabel();
-        ratingLabel2 = new javax.swing.JLabel();
-        priceLabel2 = new javax.swing.JLabel();
-        viewDetailsButton2 = new javax.swing.JButton();
-        serviceCard3 = new javax.swing.JPanel();
-        serviceImageLabel3 = new javax.swing.JLabel();
-        serviceNameLabel3 = new javax.swing.JLabel();
-        ratingLabel3 = new javax.swing.JLabel();
-        priceLabel3 = new javax.swing.JLabel();
-        viewDetailsButton3 = new javax.swing.JButton();
-        serviceCard4 = new javax.swing.JPanel();
-        serviceImageLabel4 = new javax.swing.JLabel();
-        serviceNameLabel4 = new javax.swing.JLabel();
-        ratingLabel4 = new javax.swing.JLabel();
-        priceLabel4 = new javax.swing.JLabel();
-        viewDetailsButton4 = new javax.swing.JButton();
         topRatedPanel = new javax.swing.JPanel();
         viewAllTopRated = new javax.swing.JButton();
         topRatedTitle = new javax.swing.JLabel();
+        jScrollPane2 = new javax.swing.JScrollPane();
         topRatedCardsPanel = new javax.swing.JPanel();
-        topRatedCard1 = new javax.swing.JPanel();
-        topNameLabel1 = new javax.swing.JLabel();
-        topRatingLabel1 = new javax.swing.JLabel();
-        topPriceLabel1 = new javax.swing.JLabel();
-        topViewDetailsButton1 = new javax.swing.JButton();
-        topImageLabel1 = new javax.swing.JLabel();
-        topRatedCard2 = new javax.swing.JPanel();
-        topNameLabel2 = new javax.swing.JLabel();
-        topRatingLabel2 = new javax.swing.JLabel();
-        topPriceLabel2 = new javax.swing.JLabel();
-        topViewDetailsButton2 = new javax.swing.JButton();
-        topImageLabel2 = new javax.swing.JLabel();
-        topRatedCard3 = new javax.swing.JPanel();
-        topNameLabel3 = new javax.swing.JLabel();
-        topRatingLabel3 = new javax.swing.JLabel();
-        topPriceLabel3 = new javax.swing.JLabel();
-        topViewDetailsButton3 = new javax.swing.JButton();
-        topImageLabel3 = new javax.swing.JLabel();
-        topRatedCard4 = new javax.swing.JPanel();
-        topNameLabel4 = new javax.swing.JLabel();
-        topRatingLabel4 = new javax.swing.JLabel();
-        topPriceLabel4 = new javax.swing.JLabel();
-        topViewDetailsButton4 = new javax.swing.JButton();
-        topImageLabel4 = new javax.swing.JLabel();
+        navigationBar = new javax.swing.JPanel();
+        searchField = new javax.swing.JPanel();
+        searchIcon = new javax.swing.JLabel();
+        searchBar = new java.awt.TextField();
+        setyuLogo = new javax.swing.JLabel();
+        homeButton = new javax.swing.JButton();
+        profileIcon = new javax.swing.JButton();
+        aboutButton = new javax.swing.JButton();
+        menuButton = new javax.swing.JButton();
+        navigationBarSeparator = new javax.swing.JSeparator();
+        categorySectionsPanel = new javax.swing.JPanel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setBackground(new java.awt.Color(248, 250, 252));
-        setResizable(false);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        jScrollPane3.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 0, 0));
+        jScrollPane3.setPreferredSize(new java.awt.Dimension(1640, 900));
 
         mainPanel.setBackground(new java.awt.Color(248, 250, 252));
         mainPanel.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(230, 234, 240), 2, true));
         mainPanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-
-        headerPanel.setBackground(new java.awt.Color(239, 248, 255));
-        headerPanel.setMinimumSize(new java.awt.Dimension(1420, 76));
-        headerPanel.setPreferredSize(new java.awt.Dimension(100, 80));
-        headerPanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-
-        logoLabel.setBackground(new java.awt.Color(255, 255, 255));
-        logoLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        logoLabel.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/SetyuLogo.png"))); // NOI18N
-        headerPanel.add(logoLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 220, 100));
-
-        searchIconLabel.setBackground(new java.awt.Color(255, 255, 255));
-        searchIconLabel.setFont(new java.awt.Font("SansSerif", 1, 20)); // NOI18N
-        searchIconLabel.setForeground(new java.awt.Color(100, 116, 139));
-        searchIconLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        searchIconLabel.setText("🔍");
-        searchIconLabel.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(204, 204, 204)));
-        searchIconLabel.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        searchIconLabel.setOpaque(true);
-        headerPanel.add(searchIconLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(261, 20, 60, 60));
-
-        searchField.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
-        searchField.setForeground(new java.awt.Color(100, 100, 100));
-        searchField.setText("Search Local Services");
-        searchField.addActionListener(this::searchFieldActionPerformed);
-        headerPanel.add(searchField, new org.netbeans.lib.awtextra.AbsoluteConstraints(320, 20, 520, 60));
-
-        aboutButton.setBackground(new java.awt.Color(239, 248, 253));
-        aboutButton.setFont(new java.awt.Font("Segoe UI", 0, 20)); // NOI18N
-        aboutButton.setForeground(new java.awt.Color(24, 59, 99));
-        aboutButton.setText("About");
-        aboutButton.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
-        aboutButton.setBorderPainted(false);
-        aboutButton.setContentAreaFilled(false);
-        aboutButton.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        aboutButton.setFocusPainted(false);
-        aboutButton.addActionListener(this::aboutButtonActionPerformed);
-        headerPanel.add(aboutButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(940, 40, -1, -1));
-
-        homeButton.setBackground(new java.awt.Color(239, 248, 253));
-        homeButton.setFont(new java.awt.Font("Segoe UI", 0, 20)); // NOI18N
-        homeButton.setForeground(new java.awt.Color(24, 59, 99));
-        homeButton.setText("Menu");
-        homeButton.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
-        homeButton.setBorderPainted(false);
-        homeButton.setContentAreaFilled(false);
-        homeButton.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        homeButton.setFocusPainted(false);
-        homeButton.addActionListener(this::homeButtonActionPerformed);
-        headerPanel.add(homeButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(1200, 40, -1, -1));
-
-        menuButton.setBackground(new java.awt.Color(239, 248, 253));
-        menuButton.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
-        menuButton.setForeground(new java.awt.Color(25, 105, 180));
-        menuButton.setText("Home");
-        menuButton.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
-        menuButton.setBorderPainted(false);
-        menuButton.setContentAreaFilled(false);
-        menuButton.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        menuButton.setFocusPainted(false);
-        menuButton.addActionListener(this::menuButtonActionPerformed);
-        headerPanel.add(menuButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(1070, 40, -1, -1));
-
-        profileButton.setBackground(new java.awt.Color(239, 248, 253));
-        profileButton.setFont(new java.awt.Font("Segoe UI", 0, 20)); // NOI18N
-        profileButton.setForeground(new java.awt.Color(24, 59, 99));
-        profileButton.setText("Profile");
-        profileButton.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
-        profileButton.setBorderPainted(false);
-        profileButton.setContentAreaFilled(false);
-        profileButton.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        profileButton.setFocusPainted(false);
-        profileButton.addActionListener(this::profileButtonActionPerformed);
-        headerPanel.add(profileButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(1330, 40, -1, -1));
-
-        mainPanel.add(headerPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1440, 100));
 
         bestDealsPanel.setBackground(new java.awt.Color(248, 250, 252));
         bestDealsPanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -256,150 +107,14 @@ private void setBestDealsCardSizes() {
         bestDealsTitle.setText("Best Deals");
         bestDealsPanel.add(bestDealsTitle, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 10, 300, 35));
 
+        jScrollPane1.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 0, 0));
+        jScrollPane1.setVerticalScrollBarPolicy(javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_NEVER);
+
         bestDealsCardsPanel.setBackground(new java.awt.Color(248, 250, 252));
         bestDealsCardsPanel.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.CENTER, 25, 5));
+        jScrollPane1.setViewportView(bestDealsCardsPanel);
 
-        serviceCard1.setBackground(new java.awt.Color(255, 255, 255));
-        serviceCard1.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(230, 234, 240), 2, true));
-        serviceCard1.setPreferredSize(new java.awt.Dimension(290, 280));
-        serviceCard1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-
-        serviceImageLabel1.setBackground(new java.awt.Color(245, 245, 245));
-        serviceImageLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/home_cleaning.jpg"))); // NOI18N
-        serviceImageLabel1.setOpaque(true);
-        serviceCard1.add(serviceImageLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 15, 260, 110));
-
-        serviceNameLabel1.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
-        serviceNameLabel1.setForeground(new java.awt.Color(34, 34, 34));
-        serviceNameLabel1.setText("Home Cleaning");
-        serviceCard1.add(serviceNameLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 135, 260, 25));
-
-        ratingLabel1.setFont(new java.awt.Font("SansSerif", 0, 13)); // NOI18N
-        ratingLabel1.setForeground(new java.awt.Color(214, 158, 32));
-        ratingLabel1.setText("★ 4.5 (24 reviews)");
-        serviceCard1.add(ratingLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 165, 260, 22));
-
-        priceLabel1.setBackground(new java.awt.Color(34, 34, 34));
-        priceLabel1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        priceLabel1.setText("Rs. 1,500");
-        serviceCard1.add(priceLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 195, 260, 28));
-
-        viewDetailsButton1.setBackground(new java.awt.Color(40, 120, 208));
-        viewDetailsButton1.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
-        viewDetailsButton1.setForeground(new java.awt.Color(255, 255, 255));
-        viewDetailsButton1.setText("View Details");
-        viewDetailsButton1.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        viewDetailsButton1.setFocusable(false);
-        serviceCard1.add(viewDetailsButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 235, 260, 32));
-
-        bestDealsCardsPanel.add(serviceCard1);
-
-        serviceCard2.setBackground(new java.awt.Color(255, 255, 255));
-        serviceCard2.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(230, 234, 240), 2, true));
-        serviceCard2.setPreferredSize(new java.awt.Dimension(290, 280));
-        serviceCard2.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-
-        serviceImageLabel2.setBackground(new java.awt.Color(245, 245, 245));
-        serviceImageLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/laptop_repair.jpg"))); // NOI18N
-        serviceImageLabel2.setOpaque(true);
-        serviceCard2.add(serviceImageLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 15, 260, 110));
-
-        serviceNameLabel2.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
-        serviceNameLabel2.setForeground(new java.awt.Color(34, 34, 34));
-        serviceNameLabel2.setText("Laptop Repair");
-        serviceCard2.add(serviceNameLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 135, 260, 25));
-
-        ratingLabel2.setFont(new java.awt.Font("SansSerif", 0, 13)); // NOI18N
-        ratingLabel2.setForeground(new java.awt.Color(214, 158, 32));
-        ratingLabel2.setText("★ 4.8 (18 reviews)");
-        serviceCard2.add(ratingLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 165, 260, 22));
-
-        priceLabel2.setBackground(new java.awt.Color(34, 34, 34));
-        priceLabel2.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        priceLabel2.setText("Rs. 2,000");
-        serviceCard2.add(priceLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 195, 260, 28));
-
-        viewDetailsButton2.setBackground(new java.awt.Color(40, 120, 208));
-        viewDetailsButton2.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
-        viewDetailsButton2.setForeground(new java.awt.Color(255, 255, 255));
-        viewDetailsButton2.setText("View Details");
-        viewDetailsButton2.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        viewDetailsButton2.setFocusable(false);
-        serviceCard2.add(viewDetailsButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 235, 260, 32));
-
-        bestDealsCardsPanel.add(serviceCard2);
-
-        serviceCard3.setBackground(new java.awt.Color(255, 255, 255));
-        serviceCard3.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(230, 234, 240), 2, true));
-        serviceCard3.setPreferredSize(new java.awt.Dimension(290, 280));
-        serviceCard3.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-
-        serviceImageLabel3.setBackground(new java.awt.Color(245, 245, 245));
-        serviceImageLabel3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/electrical_repair.jpg"))); // NOI18N
-        serviceImageLabel3.setOpaque(true);
-        serviceCard3.add(serviceImageLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 15, 260, 110));
-
-        serviceNameLabel3.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
-        serviceNameLabel3.setForeground(new java.awt.Color(34, 34, 34));
-        serviceNameLabel3.setText("Electrical Repair");
-        serviceCard3.add(serviceNameLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 135, 260, 25));
-
-        ratingLabel3.setFont(new java.awt.Font("SansSerif", 0, 13)); // NOI18N
-        ratingLabel3.setForeground(new java.awt.Color(214, 158, 32));
-        ratingLabel3.setText("★ 4.2 (12 reviews)");
-        serviceCard3.add(ratingLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 165, 260, 22));
-
-        priceLabel3.setBackground(new java.awt.Color(34, 34, 34));
-        priceLabel3.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        priceLabel3.setText("Rs. 1,000");
-        serviceCard3.add(priceLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 195, 260, 28));
-
-        viewDetailsButton3.setBackground(new java.awt.Color(40, 120, 208));
-        viewDetailsButton3.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
-        viewDetailsButton3.setForeground(new java.awt.Color(255, 255, 255));
-        viewDetailsButton3.setText("View Details");
-        viewDetailsButton3.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        viewDetailsButton3.setFocusable(false);
-        serviceCard3.add(viewDetailsButton3, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 235, 260, 32));
-
-        bestDealsCardsPanel.add(serviceCard3);
-
-        serviceCard4.setBackground(new java.awt.Color(255, 255, 255));
-        serviceCard4.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(230, 234, 240), 2, true));
-        serviceCard4.setPreferredSize(new java.awt.Dimension(290, 280));
-        serviceCard4.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-
-        serviceImageLabel4.setBackground(new java.awt.Color(245, 245, 245));
-        serviceImageLabel4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/computer_tutoring.jpg"))); // NOI18N
-        serviceImageLabel4.setOpaque(true);
-        serviceCard4.add(serviceImageLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 15, 260, 110));
-
-        serviceNameLabel4.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
-        serviceNameLabel4.setForeground(new java.awt.Color(34, 34, 34));
-        serviceNameLabel4.setText("Computer Tutoring");
-        serviceCard4.add(serviceNameLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 135, 260, 25));
-
-        ratingLabel4.setFont(new java.awt.Font("SansSerif", 0, 13)); // NOI18N
-        ratingLabel4.setForeground(new java.awt.Color(214, 158, 32));
-        ratingLabel4.setText("★ 4.7 (32 reviews)");
-        serviceCard4.add(ratingLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 165, 260, 22));
-
-        priceLabel4.setBackground(new java.awt.Color(34, 34, 34));
-        priceLabel4.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        priceLabel4.setText("Rs. 800");
-        serviceCard4.add(priceLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 195, 260, 28));
-
-        viewDetailsButton4.setBackground(new java.awt.Color(40, 120, 208));
-        viewDetailsButton4.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
-        viewDetailsButton4.setForeground(new java.awt.Color(255, 255, 255));
-        viewDetailsButton4.setText("View Details");
-        viewDetailsButton4.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        viewDetailsButton4.setFocusable(false);
-        serviceCard4.add(viewDetailsButton4, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 235, 260, 32));
-
-        bestDealsCardsPanel.add(serviceCard4);
-
-        bestDealsPanel.add(bestDealsCardsPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 65, 1360, 290));
+        bestDealsPanel.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 70, 1260, 300));
 
         mainPanel.add(bestDealsPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 125, 1360, 370));
 
@@ -420,186 +135,148 @@ private void setBestDealsCardSizes() {
         topRatedTitle.setText("Top Rated");
         topRatedPanel.add(topRatedTitle, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 10, 300, 35));
 
+        jScrollPane2.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 0, 0));
+        jScrollPane2.setVerticalScrollBarPolicy(javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_NEVER);
+
         topRatedCardsPanel.setBackground(new java.awt.Color(248, 250, 252));
         topRatedCardsPanel.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.CENTER, 25, 5));
+        jScrollPane2.setViewportView(topRatedCardsPanel);
 
-        topRatedCard1.setBackground(new java.awt.Color(255, 255, 255));
-        topRatedCard1.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(230, 234, 240), 2, true));
-        topRatedCard1.setPreferredSize(new java.awt.Dimension(290, 280));
-        topRatedCard1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-
-        topNameLabel1.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
-        topNameLabel1.setForeground(new java.awt.Color(34, 34, 34));
-        topNameLabel1.setText("Laptop Repair");
-        topRatedCard1.add(topNameLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 135, 260, 25));
-
-        topRatingLabel1.setFont(new java.awt.Font("SansSerif", 0, 13)); // NOI18N
-        topRatingLabel1.setForeground(new java.awt.Color(214, 158, 32));
-        topRatingLabel1.setText("★ 4.8 (18 reviews)");
-        topRatedCard1.add(topRatingLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 165, 260, 22));
-
-        topPriceLabel1.setBackground(new java.awt.Color(34, 34, 34));
-        topPriceLabel1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        topPriceLabel1.setText("Rs. 2,000");
-        topRatedCard1.add(topPriceLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 195, 260, 28));
-
-        topViewDetailsButton1.setBackground(new java.awt.Color(40, 120, 208));
-        topViewDetailsButton1.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
-        topViewDetailsButton1.setForeground(new java.awt.Color(255, 255, 255));
-        topViewDetailsButton1.setText("View Details");
-        topViewDetailsButton1.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        topViewDetailsButton1.setFocusable(false);
-        topRatedCard1.add(topViewDetailsButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 235, 260, 32));
-
-        topImageLabel1.setBackground(new java.awt.Color(245, 245, 245));
-        topImageLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/laptop_repair.jpg"))); // NOI18N
-        topImageLabel1.setOpaque(true);
-        topRatedCard1.add(topImageLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 15, 260, 110));
-
-        topRatedCardsPanel.add(topRatedCard1);
-
-        topRatedCard2.setBackground(new java.awt.Color(255, 255, 255));
-        topRatedCard2.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(230, 234, 240), 2, true));
-        topRatedCard2.setPreferredSize(new java.awt.Dimension(290, 280));
-        topRatedCard2.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-
-        topNameLabel2.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
-        topNameLabel2.setForeground(new java.awt.Color(34, 34, 34));
-        topNameLabel2.setText("Computer Tutoring");
-        topRatedCard2.add(topNameLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 135, 260, 25));
-
-        topRatingLabel2.setFont(new java.awt.Font("SansSerif", 0, 13)); // NOI18N
-        topRatingLabel2.setForeground(new java.awt.Color(214, 158, 32));
-        topRatingLabel2.setText("★ 4.7 (32 reviews)");
-        topRatedCard2.add(topRatingLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 165, 260, 22));
-
-        topPriceLabel2.setBackground(new java.awt.Color(34, 34, 34));
-        topPriceLabel2.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        topPriceLabel2.setText("Rs. 800");
-        topRatedCard2.add(topPriceLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 195, 260, 28));
-
-        topViewDetailsButton2.setBackground(new java.awt.Color(40, 120, 208));
-        topViewDetailsButton2.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
-        topViewDetailsButton2.setForeground(new java.awt.Color(255, 255, 255));
-        topViewDetailsButton2.setText("View Details");
-        topViewDetailsButton2.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        topViewDetailsButton2.setFocusable(false);
-        topRatedCard2.add(topViewDetailsButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 235, 260, 32));
-
-        topImageLabel2.setBackground(new java.awt.Color(245, 245, 245));
-        topImageLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/computer_tutoring.jpg"))); // NOI18N
-        topImageLabel2.setOpaque(true);
-        topRatedCard2.add(topImageLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 15, 260, 110));
-
-        topRatedCardsPanel.add(topRatedCard2);
-
-        topRatedCard3.setBackground(new java.awt.Color(255, 255, 255));
-        topRatedCard3.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(230, 234, 240), 2, true));
-        topRatedCard3.setPreferredSize(new java.awt.Dimension(290, 280));
-        topRatedCard3.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-
-        topNameLabel3.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
-        topNameLabel3.setForeground(new java.awt.Color(34, 34, 34));
-        topNameLabel3.setText("Home Cleaning");
-        topRatedCard3.add(topNameLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 135, 260, 25));
-
-        topRatingLabel3.setFont(new java.awt.Font("SansSerif", 0, 13)); // NOI18N
-        topRatingLabel3.setForeground(new java.awt.Color(214, 158, 32));
-        topRatingLabel3.setText("★ 4.5 (24 reviews)");
-        topRatedCard3.add(topRatingLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 165, 260, 22));
-
-        topPriceLabel3.setBackground(new java.awt.Color(34, 34, 34));
-        topPriceLabel3.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        topPriceLabel3.setText("Rs. 1,500");
-        topRatedCard3.add(topPriceLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 195, 260, 28));
-
-        topViewDetailsButton3.setBackground(new java.awt.Color(40, 120, 208));
-        topViewDetailsButton3.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
-        topViewDetailsButton3.setForeground(new java.awt.Color(255, 255, 255));
-        topViewDetailsButton3.setText("View Details");
-        topViewDetailsButton3.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        topViewDetailsButton3.setFocusable(false);
-        topRatedCard3.add(topViewDetailsButton3, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 235, 260, 32));
-
-        topImageLabel3.setBackground(new java.awt.Color(245, 245, 245));
-        topImageLabel3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/home_cleaning.jpg"))); // NOI18N
-        topImageLabel3.setOpaque(true);
-        topRatedCard3.add(topImageLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 15, 260, 110));
-
-        topRatedCardsPanel.add(topRatedCard3);
-
-        topRatedCard4.setBackground(new java.awt.Color(255, 255, 255));
-        topRatedCard4.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(230, 234, 240), 2, true));
-        topRatedCard4.setPreferredSize(new java.awt.Dimension(290, 280));
-        topRatedCard4.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-
-        topNameLabel4.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
-        topNameLabel4.setForeground(new java.awt.Color(34, 34, 34));
-        topNameLabel4.setText("Electrical Repair");
-        topRatedCard4.add(topNameLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 135, 260, 25));
-
-        topRatingLabel4.setFont(new java.awt.Font("SansSerif", 0, 13)); // NOI18N
-        topRatingLabel4.setForeground(new java.awt.Color(214, 158, 32));
-        topRatingLabel4.setText("★ 4.2 (12 reviews)");
-        topRatedCard4.add(topRatingLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 165, 260, 22));
-
-        topPriceLabel4.setBackground(new java.awt.Color(34, 34, 34));
-        topPriceLabel4.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        topPriceLabel4.setText("Rs. 1,000");
-        topRatedCard4.add(topPriceLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 195, 260, 28));
-
-        topViewDetailsButton4.setBackground(new java.awt.Color(40, 120, 208));
-        topViewDetailsButton4.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
-        topViewDetailsButton4.setForeground(new java.awt.Color(255, 255, 255));
-        topViewDetailsButton4.setText("View Details");
-        topViewDetailsButton4.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        topViewDetailsButton4.setFocusable(false);
-        topRatedCard4.add(topViewDetailsButton4, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 235, 260, 32));
-
-        topImageLabel4.setBackground(new java.awt.Color(245, 245, 245));
-        topImageLabel4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/electrical_repair.jpg"))); // NOI18N
-        topImageLabel4.setOpaque(true);
-        topRatedCard4.add(topImageLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 15, 260, 110));
-
-        topRatedCardsPanel.add(topRatedCard4);
-
-        topRatedPanel.add(topRatedCardsPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 65, 1360, 290));
+        topRatedPanel.add(jScrollPane2, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 60, 1240, 300));
 
         mainPanel.add(topRatedPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 530, 1360, 370));
 
-        getContentPane().add(mainPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1440, 1024));
+        navigationBar.setBackground(new java.awt.Color(248, 249, 253));
+
+        searchField.setBackground(new java.awt.Color(255, 255, 255));
+        searchField.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 1, true));
+
+        searchIcon.setIcon(new com.formdev.flatlaf.extras.FlatSVGIcon("view\\icons\\searchIcon.svg", 49, 54));
+        searchIcon.setText("icon");
+
+        searchBar.setFont(new java.awt.Font("Dialog", 0, 14)); // NOI18N
+        searchBar.setText("Search");
+        searchBar.addActionListener(this::searchBarActionPerformed);
+
+        javax.swing.GroupLayout searchFieldLayout = new javax.swing.GroupLayout(searchField);
+        searchField.setLayout(searchFieldLayout);
+        searchFieldLayout.setHorizontalGroup(
+            searchFieldLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(searchFieldLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(searchIcon, javax.swing.GroupLayout.PREFERRED_SIZE, 49, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(searchBar, javax.swing.GroupLayout.PREFERRED_SIZE, 785, javax.swing.GroupLayout.PREFERRED_SIZE))
+        );
+        searchFieldLayout.setVerticalGroup(
+            searchFieldLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(searchBar, javax.swing.GroupLayout.PREFERRED_SIZE, 54, javax.swing.GroupLayout.PREFERRED_SIZE)
+            .addComponent(searchIcon, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+        );
+
+        setyuLogo.setFont(new java.awt.Font("Copperplate Gothic Bold", 0, 24)); // NOI18N
+        setyuLogo.setIcon(new com.formdev.flatlaf.extras.FlatSVGIcon("view\\icons\\setyuLogo.svg", 120, 56));
+        setyuLogo.setText("Setyu");
+        setyuLogo.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+
+        homeButton.setFont(new java.awt.Font("Cascadia Mono", 0, 14)); // NOI18N
+        homeButton.setText("Home");
+
+        profileIcon.setText("profile");
+        profileIcon.addActionListener(this::profileIconActionPerformed);
+
+        aboutButton.setFont(new java.awt.Font("Cascadia Mono", 0, 14)); // NOI18N
+        aboutButton.setText("About");
+        aboutButton.addActionListener(this::aboutButtonActionPerformed);
+
+        menuButton.setFont(new java.awt.Font("Cascadia Mono", 0, 14)); // NOI18N
+        menuButton.setText("Menu");
+        menuButton.addActionListener(this::menuButtonActionPerformed);
+
+        javax.swing.GroupLayout navigationBarLayout = new javax.swing.GroupLayout(navigationBar);
+        navigationBar.setLayout(navigationBarLayout);
+        navigationBarLayout.setHorizontalGroup(
+            navigationBarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(navigationBarLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(navigationBarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(navigationBarSeparator)
+                    .addGroup(navigationBarLayout.createSequentialGroup()
+                        .addComponent(setyuLogo, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(searchField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(aboutButton, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(homeButton, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(menuButton, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(30, 30, 30)
+                        .addComponent(profileIcon, javax.swing.GroupLayout.PREFERRED_SIZE, 69, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(26, 26, 26))))
+        );
+        navigationBarLayout.setVerticalGroup(
+            navigationBarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(navigationBarLayout.createSequentialGroup()
+                .addGroup(navigationBarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addGroup(navigationBarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(homeButton, javax.swing.GroupLayout.PREFERRED_SIZE, 56, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(aboutButton, javax.swing.GroupLayout.PREFERRED_SIZE, 56, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(menuButton, javax.swing.GroupLayout.PREFERRED_SIZE, 56, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(profileIcon, javax.swing.GroupLayout.PREFERRED_SIZE, 56, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(navigationBarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                        .addGroup(navigationBarLayout.createSequentialGroup()
+                            .addContainerGap()
+                            .addComponent(searchField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGroup(javax.swing.GroupLayout.Alignment.LEADING, navigationBarLayout.createSequentialGroup()
+                            .addGap(14, 14, 14)
+                            .addComponent(setyuLogo, javax.swing.GroupLayout.PREFERRED_SIZE, 56, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 16, Short.MAX_VALUE)
+                .addComponent(navigationBarSeparator, javax.swing.GroupLayout.PREFERRED_SIZE, 10, javax.swing.GroupLayout.PREFERRED_SIZE))
+        );
+
+        mainPanel.add(navigationBar, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, -1));
+
+        categorySectionsPanel.setBackground(new java.awt.Color(248, 250, 252));
+        categorySectionsPanel.setPreferredSize(new java.awt.Dimension(1360, 500));
+        categorySectionsPanel.setLayout(new javax.swing.BoxLayout(categorySectionsPanel, javax.swing.BoxLayout.Y_AXIS));
+        mainPanel.add(categorySectionsPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 930, -1, -1));
+
+        jScrollPane3.setViewportView(mainPanel);
+
+        getContentPane().add(jScrollPane3, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, -1));
 
         pack();
         setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
 
-    private void searchFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_searchFieldActionPerformed
+    private void viewAllTopRatedActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_viewAllTopRatedActionPerformed
+       
+        new ServiceListingPage("Top Rated", 0).setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_viewAllTopRatedActionPerformed
+
+    private void viewAllBestDealsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_viewAllBestDealsActionPerformed
+        
+        new ServiceListingPage("Best Deals", 0).setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_viewAllBestDealsActionPerformed
+
+    private void searchBarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_searchBarActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_searchFieldActionPerformed
+    }//GEN-LAST:event_searchBarActionPerformed
+
+    private void profileIconActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_profileIconActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_profileIconActionPerformed
 
     private void aboutButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_aboutButtonActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_aboutButtonActionPerformed
 
-    private void homeButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_homeButtonActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_homeButtonActionPerformed
-
     private void menuButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_menuButtonActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_menuButtonActionPerformed
-
-    private void profileButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_profileButtonActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_profileButtonActionPerformed
-
-    private void viewAllTopRatedActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_viewAllTopRatedActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_viewAllTopRatedActionPerformed
-
-    private void viewAllBestDealsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_viewAllBestDealsActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_viewAllBestDealsActionPerformed
 
     /**
      * @param args the command line arguments
@@ -631,66 +308,24 @@ private void setBestDealsCardSizes() {
     private javax.swing.JPanel bestDealsCardsPanel;
     private javax.swing.JPanel bestDealsPanel;
     private javax.swing.JLabel bestDealsTitle;
-    private javax.swing.JPanel headerPanel;
+    private javax.swing.JPanel categorySectionsPanel;
     private javax.swing.JButton homeButton;
-    private javax.swing.JLabel logoLabel;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JScrollPane jScrollPane3;
     private javax.swing.JPanel mainPanel;
     private javax.swing.JButton menuButton;
-    private javax.swing.JLabel priceLabel1;
-    private javax.swing.JLabel priceLabel2;
-    private javax.swing.JLabel priceLabel3;
-    private javax.swing.JLabel priceLabel4;
-    private javax.swing.JButton profileButton;
-    private javax.swing.JLabel ratingLabel1;
-    private javax.swing.JLabel ratingLabel2;
-    private javax.swing.JLabel ratingLabel3;
-    private javax.swing.JLabel ratingLabel4;
-    private javax.swing.JTextField searchField;
-    private javax.swing.JLabel searchIconLabel;
-    private javax.swing.JPanel serviceCard1;
-    private javax.swing.JPanel serviceCard2;
-    private javax.swing.JPanel serviceCard3;
-    private javax.swing.JPanel serviceCard4;
-    private javax.swing.JLabel serviceImageLabel1;
-    private javax.swing.JLabel serviceImageLabel2;
-    private javax.swing.JLabel serviceImageLabel3;
-    private javax.swing.JLabel serviceImageLabel4;
-    private javax.swing.JLabel serviceNameLabel1;
-    private javax.swing.JLabel serviceNameLabel2;
-    private javax.swing.JLabel serviceNameLabel3;
-    private javax.swing.JLabel serviceNameLabel4;
-    private javax.swing.JLabel topImageLabel1;
-    private javax.swing.JLabel topImageLabel2;
-    private javax.swing.JLabel topImageLabel3;
-    private javax.swing.JLabel topImageLabel4;
-    private javax.swing.JLabel topNameLabel1;
-    private javax.swing.JLabel topNameLabel2;
-    private javax.swing.JLabel topNameLabel3;
-    private javax.swing.JLabel topNameLabel4;
-    private javax.swing.JLabel topPriceLabel1;
-    private javax.swing.JLabel topPriceLabel2;
-    private javax.swing.JLabel topPriceLabel3;
-    private javax.swing.JLabel topPriceLabel4;
-    private javax.swing.JPanel topRatedCard1;
-    private javax.swing.JPanel topRatedCard2;
-    private javax.swing.JPanel topRatedCard3;
-    private javax.swing.JPanel topRatedCard4;
+    private javax.swing.JPanel navigationBar;
+    private javax.swing.JSeparator navigationBarSeparator;
+    private javax.swing.JButton profileIcon;
+    private java.awt.TextField searchBar;
+    private javax.swing.JPanel searchField;
+    private javax.swing.JLabel searchIcon;
+    private javax.swing.JLabel setyuLogo;
     private javax.swing.JPanel topRatedCardsPanel;
     private javax.swing.JPanel topRatedPanel;
     private javax.swing.JLabel topRatedTitle;
-    private javax.swing.JLabel topRatingLabel1;
-    private javax.swing.JLabel topRatingLabel2;
-    private javax.swing.JLabel topRatingLabel3;
-    private javax.swing.JLabel topRatingLabel4;
-    private javax.swing.JButton topViewDetailsButton1;
-    private javax.swing.JButton topViewDetailsButton2;
-    private javax.swing.JButton topViewDetailsButton3;
-    private javax.swing.JButton topViewDetailsButton4;
     private javax.swing.JButton viewAllBestDeals;
     private javax.swing.JButton viewAllTopRated;
-    private javax.swing.JButton viewDetailsButton1;
-    private javax.swing.JButton viewDetailsButton2;
-    private javax.swing.JButton viewDetailsButton3;
-    private javax.swing.JButton viewDetailsButton4;
     // End of variables declaration//GEN-END:variables
 }

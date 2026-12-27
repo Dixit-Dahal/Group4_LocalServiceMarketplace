@@ -133,4 +133,18 @@ public class ServiceController {
 
         return serviceDAO.searchServices(providerId, keyword, status);
     }
+    
+    public List<ServiceData> getAllActiveServices() {
+        return serviceDAO.getAllActiveServices();
+    }
+    
+    public List<ServiceData> getActiveServicesByCategory(int categoryId) {
+
+        if (categoryId <= 0) {
+            System.out.println("Invalid category ID.");
+            return java.util.Collections.emptyList();
+        }
+
+        return serviceDAO.getActiveServicesByCategory(categoryId);
+    }
 }

@@ -10,14 +10,18 @@ package model;
  * @author asus
  */
 public class ServiceData {
+    
     private int serviceId;
     private int providerId;
+    private Integer categoryId;
     private String serviceTitle;
     private String serviceDescription;
     private String serviceCategory;
     private double servicePrice;
     private String serviceImage;
     private String status;
+    private double averageRating;
+    private int reviewCount;
 
     // Constructor for creating a new service
     public ServiceData(int providerId, String serviceTitle,
@@ -58,6 +62,10 @@ public class ServiceData {
         return providerId;
     }
 
+    public Integer getCategoryId() {
+        return categoryId;
+    }
+
     public String getServiceTitle() {
         return serviceTitle;
     }
@@ -81,9 +89,25 @@ public class ServiceData {
     public String getStatus() {
         return status;
     }
+    
+    public double getAverageRating() {
+        return averageRating;
+    }
 
+    public int getReviewCount() {
+        return reviewCount;
+    }
+    
     public void setServiceId(int serviceId) {
         this.serviceId = serviceId;
+    }
+
+    public void setProviderId(int providerId) {
+        this.providerId = providerId;
+    }
+
+    public void setCategoryId(Integer categoryId) {
+        this.categoryId = categoryId;
     }
 
     public void setServiceTitle(String serviceTitle) {
@@ -108,5 +132,14 @@ public class ServiceData {
 
     public void setStatus(String status) {
         this.status = status;
+    }
+    
+
+    public void setAverageRating(double averageRating) {
+        this.averageRating = averageRating;
+    }
+
+    public void setReviewCount(int reviewCount) {
+        this.reviewCount = reviewCount;
     }
 }

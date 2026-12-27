@@ -6,6 +6,7 @@ package view;
 
 import controller.ServicePageController;
 import controller.ServiceController;
+import controller.CategoryController;
 
 import model.ServiceData;
 
@@ -25,6 +26,9 @@ public class ServicesPage extends javax.swing.JFrame {
     private ServiceData editingService = null;
     private File selectedImageFile = null;
     
+    private final CategoryController categoryController =
+        new CategoryController();
+    
     private final ServicePageController pageController =
         new ServicePageController();
     
@@ -42,6 +46,10 @@ public class ServicesPage extends javax.swing.JFrame {
     public ServicesPage() {
         initComponents();
         
+        pageController.loadCategories(
+        serviceCategorySelectionMenu,
+        categoryController
+        );
         System.out.println("Icon width: " + uploadImageIcon.getPreferredSize().width);
         System.out.println("Icon height: " + uploadImageIcon.getPreferredSize().height);
         uploadImageIcon.setIcon(

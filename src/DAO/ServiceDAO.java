@@ -21,6 +21,7 @@ import java.util.List;
  *
  * @author asus
  */
+
 public class ServiceDAO {
     private final DatabaseConnection dbConnection;
 
@@ -28,12 +29,15 @@ public class ServiceDAO {
         this.dbConnection = new MySQLConnection();
     }
 
-    public boolean addService(ServiceData service) {
+    
+    // Add Services SQL statements
+  public boolean addService(ServiceData service) {
 
         String sql = "INSERT INTO services "
                 + "(provider_id, service_title, service_description, "
-                + "service_category, service_price, service_image, status) "
-                + "VALUES (?, ?, ?, ?, ?, ?, ?)";
+                + "service_category, category_id, service_price, "
+                + "service_image, status) "
+                + "VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
 
         Connection connection = dbConnection.openConnection();
 
@@ -50,10 +54,17 @@ public class ServiceDAO {
             statement.setString(2, service.getServiceTitle());
             statement.setString(3, service.getServiceDescription());
             statement.setString(4, service.getServiceCategory());
-            statement.setBigDecimal(5,
+
+            if (service.getCategoryId() != null) {
+                statement.setInt(5, service.getCategoryId());
+            } else {
+                statement.setNull(5, java.sql.Types.INTEGER);
+            }
+
+            statement.setBigDecimal(6,
                     BigDecimal.valueOf(service.getServicePrice()));
-            statement.setString(6, service.getServiceImage());
-            statement.setString(7, service.getStatus());
+            statement.setString(7, service.getServiceImage());
+            statement.setString(8, service.getStatus());
 
             int rowsInserted = statement.executeUpdate();
 
@@ -82,6 +93,8 @@ public class ServiceDAO {
         return false;
     }
     
+  
+  // Retrieve Services provided by a specific Provider
     public List<ServiceData> getServicesByProvider(int providerId) {
 
         List<ServiceData> services = new ArrayList<>();
@@ -104,19 +117,7 @@ public class ServiceDAO {
             try (ResultSet resultSet = statement.executeQuery()) {
 
                 while (resultSet.next()) {
-
-                    ServiceData service = new ServiceData(
-                            resultSet.getInt("service_id"),
-                            resultSet.getInt("provider_id"),
-                            resultSet.getString("service_title"),
-                            resultSet.getString("service_description"),
-                            resultSet.getString("service_category"),
-                            resultSet.getDouble("service_price"),
-                            resultSet.getString("service_image"),
-                            resultSet.getString("status")
-                    );
-
-                    services.add(service);
+                    services.add(mapService(resultSet));
                 }
             }
 
@@ -128,14 +129,16 @@ public class ServiceDAO {
         }
 
         return services;
-    }
+    }    
     
+    // Update existing Services
     public boolean updateService(ServiceData service) {
 
         String sql = "UPDATE services SET "
                    + "service_title = ?, "
                    + "service_description = ?, "
                    + "service_category = ?, "
+                   + "category_id = ?, "
                    + "service_price = ?, "
                    + "service_image = ?, "
                    + "status = ? "
@@ -153,12 +156,19 @@ public class ServiceDAO {
             statement.setString(1, service.getServiceTitle());
             statement.setString(2, service.getServiceDescription());
             statement.setString(3, service.getServiceCategory());
-            statement.setBigDecimal(4,
+
+            if (service.getCategoryId() != null) {
+                statement.setInt(4, service.getCategoryId());
+            } else {
+                statement.setNull(4, java.sql.Types.INTEGER);
+            }
+
+            statement.setBigDecimal(5,
                     BigDecimal.valueOf(service.getServicePrice()));
-            statement.setString(5, service.getServiceImage());
-            statement.setString(6, service.getStatus());
-            statement.setInt(7, service.getServiceId());
-            statement.setInt(8, service.getProviderId());
+            statement.setString(6, service.getServiceImage());
+            statement.setString(7, service.getStatus());
+            statement.setInt(8, service.getServiceId());
+            statement.setInt(9, service.getProviderId());
 
             int rowsUpdated = statement.executeUpdate();
 
@@ -177,6 +187,8 @@ public class ServiceDAO {
         return false;
     }
     
+    
+    // Delete existing Services
     public boolean deleteService(int serviceId, int providerId) {
 
         String sql = "DELETE FROM services "
@@ -211,6 +223,7 @@ public class ServiceDAO {
         return false;
     }
     
+    // Search Existing Services
     public List<ServiceData> searchServices(int providerId, String keyword, String status) {
 
         List<ServiceData> services = new ArrayList<>();
@@ -231,7 +244,6 @@ public class ServiceDAO {
             return services;
         }
 
-        // Handle empty search and default status.
         if (keyword == null) {
             keyword = "";
         }
@@ -264,6 +276,10 @@ public class ServiceDAO {
                             resultSet.getString("status")
                     );
 
+                    service.setCategoryId(
+                            (Integer) resultSet.getObject("category_id")
+                    );
+
                     services.add(service);
                 }
             }
@@ -277,5 +293,229 @@ public class ServiceDAO {
         }
 
         return services;
+    }    
+    
+    // Retrieve active services from all providers (Newer listings first)
+    public List<ServiceData> getAllActiveServices() {
+
+        List<ServiceData> services = new ArrayList<>();
+
+        String sql = "SELECT s.*, "
+           + "COALESCE(r.average_rating, 0) AS average_rating, "
+           + "COALESCE(r.review_count, 0) AS review_count "
+           + "FROM services s "
+           + "LEFT JOIN ( "
+           + "    SELECT service_id, "
+           + "    AVG(rating) AS average_rating, "
+           + "    COUNT(*) AS review_count "
+           + "    FROM reviews "
+           + "    GROUP BY service_id "
+           + ") r ON s.service_id = r.service_id "
+           + "WHERE s.status = 'Active' "
+           + "ORDER BY s.created_at DESC";
+
+        Connection connection = dbConnection.openConnection();
+
+        if (connection == null) {
+            System.out.println("Database connection failed.");
+            return services;
+        }
+
+        try (PreparedStatement statement = connection.prepareStatement(sql);
+             ResultSet resultSet = statement.executeQuery()) {
+
+            while (resultSet.next()) {
+
+                ServiceData service = new ServiceData(
+                        resultSet.getInt("service_id"),
+                        resultSet.getInt("provider_id"),
+                        resultSet.getString("service_title"),
+                        resultSet.getString("service_description"),
+                        resultSet.getString("service_category"),
+                        resultSet.getDouble("service_price"),
+                        resultSet.getString("service_image"),
+                        resultSet.getString("status")
+                );
+
+                service.setCategoryId(
+                        (Integer) resultSet.getObject("category_id")
+                );
+                
+                service.setAverageRating(
+                        resultSet.getDouble("average_rating")
+                );
+
+                service.setReviewCount(
+                        resultSet.getInt("review_count")
+                );
+
+                services.add(service);
+            }
+
+        } catch (SQLException e) {
+            System.out.println(
+                    "Error retrieving active services: " + e.getMessage());
+
+        } finally {
+            dbConnection.closeConnection(connection);
+        }
+
+        return services;
+    }
+    
+    
+    // Retrieve Active Services assigned to a specific Category
+    public List<ServiceData> getActiveServicesByCategory(int categoryId) {
+
+        List<ServiceData> services = new ArrayList<>();
+
+        String sql = "SELECT * FROM services "
+                   + "WHERE category_id = ? "
+                   + "AND status = 'Active' "
+                   + "ORDER BY created_at DESC";
+
+        Connection connection = dbConnection.openConnection();
+
+        if (connection == null) {
+            System.out.println("Database connection failed.");
+            return services;
+        }
+
+        try (PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setInt(1, categoryId);
+
+            try (ResultSet resultSet = statement.executeQuery()) {
+
+                while (resultSet.next()) {
+
+                    ServiceData service = new ServiceData(
+                            resultSet.getInt("service_id"),
+                            resultSet.getInt("provider_id"),
+                            resultSet.getString("service_title"),
+                            resultSet.getString("service_description"),
+                            resultSet.getString("service_category"),
+                            resultSet.getDouble("service_price"),
+                            resultSet.getString("service_image"),
+                            resultSet.getString("status")
+                    );
+
+                    service.setCategoryId(
+                            (Integer) resultSet.getObject("category_id")
+                    );
+
+                    services.add(service);
+                }
+            }
+
+        } catch (SQLException e) {
+            System.out.println(
+                    "Error retrieving category services: " + e.getMessage());
+
+        } finally {
+            dbConnection.closeConnection(connection);
+        }
+
+        return services;
+    }
+    
+    // Retrieve a single active service using its ID
+    public ServiceData getActiveServiceById(int serviceId) {
+
+        String sql = "SELECT s.*, "
+                   + "COALESCE(r.average_rating, 0) AS average_rating, "
+                   + "COALESCE(r.review_count, 0) AS review_count "
+                   + "FROM services s "
+                   + "LEFT JOIN ( "
+                   + "    SELECT service_id, "
+                   + "    AVG(rating) AS average_rating, "
+                   + "    COUNT(*) AS review_count "
+                   + "    FROM reviews "
+                   + "    GROUP BY service_id "
+                   + ") r ON s.service_id = r.service_id "
+                   + "WHERE s.service_id = ? "
+                   + "AND s.status = 'Active'";
+
+        Connection connection = dbConnection.openConnection();
+
+        if (connection == null) {
+            System.out.println("Database connection failed.");
+            return null;
+        }
+
+        try (PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setInt(1, serviceId);
+
+            try (ResultSet resultSet = statement.executeQuery()) {
+
+                if (resultSet.next()) {
+
+                    ServiceData service = new ServiceData(
+                            resultSet.getInt("service_id"),
+                            resultSet.getInt("provider_id"),
+                            resultSet.getString("service_title"),
+                            resultSet.getString("service_description"),
+                            resultSet.getString("service_category"),
+                            resultSet.getDouble("service_price"),
+                            resultSet.getString("service_image"),
+                            resultSet.getString("status")
+                    );
+
+                    service.setCategoryId(
+                            (Integer) resultSet.getObject("category_id")
+                    );
+
+                    service.setAverageRating(
+                            resultSet.getDouble("average_rating")
+                    );
+
+                    service.setReviewCount(
+                            resultSet.getInt("review_count")
+                    );
+
+                    return service;
+                }
+
+            }
+
+        } catch (SQLException e) {
+            System.out.println(
+                    "Error retrieving service: " + e.getMessage());
+
+        } finally {
+            dbConnection.closeConnection(connection);
+        }
+
+        return null;
+    }
+    
+        private ServiceData mapService(ResultSet resultSet)
+            throws SQLException {
+
+        ServiceData service = new ServiceData(
+                resultSet.getInt("service_id"),
+                resultSet.getInt("provider_id"),
+                resultSet.getString("service_title"),
+                resultSet.getString("service_description"),
+                resultSet.getString("service_category"),
+                resultSet.getDouble("service_price"),
+                resultSet.getString("service_image"),
+                resultSet.getString("status")
+        );
+
+        service.setCategoryId(
+                (Integer) resultSet.getObject("category_id")
+        );
+
+        service.setAverageRating(
+                resultSet.getDouble("average_rating")
+        );
+
+        service.setReviewCount(
+                resultSet.getInt("review_count")
+        );
+
+        return service;
     }
 }
