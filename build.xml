@@ -10,6 +10,13 @@
 <project name="Group4_LocalServiceMarketplace" default="default" basedir=".">
     <description>Builds, tests, and runs the project Group4_LocalServiceMarketplace.</description>
     <import file="nbproject/build-impl.xml"/>
+    <!-- OneDrive can make generated directories read-only. Clean their contents. -->
+    <target name="-do-clean" depends="init">
+        <delete includeemptydirs="false">
+            <fileset dir="${build.dir}" erroronmissingdir="false" followsymlinks="false"/>
+            <fileset dir="${dist.dir}" erroronmissingdir="false" followsymlinks="false"/>
+        </delete>
+    </target>
     <!--
 
     There exist several targets which are by default empty and which can be 
