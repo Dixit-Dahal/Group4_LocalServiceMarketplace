@@ -152,9 +152,9 @@ public class Register extends JFrame {
         char[] password = jPasswordField2.getPassword();
         char[] repeat = jPasswordField4.getPassword();
         try {
-            if (name.isEmpty() || name.length() > 120) message("Enter your full name.");
+            if (name.length() > 120 || name.contains("<") || !name.matches(".*\\p{L}.*")) message("Enter your full name.");
             else if (!email.matches("[^\\s@]+@[^\\s@]+\\.[^\\s@]+") || email.length()>254) message("Enter a valid email.");
-            else if (password.length < 8 || password.length > 256) message("Use 8 to 256 characters.");
+            else if (password.length < 8 || password.length > 256 || java.nio.CharBuffer.wrap(password).chars().allMatch(Character::isWhitespace)) message("Use 8 to 256 characters, including a non-space character.");
             else if (!java.util.Arrays.equals(password, repeat)) message("Passwords do not match.");
             else if (!chkTerms.isSelected()) message("Please accept the terms and privacy policy.");
             else return true;
