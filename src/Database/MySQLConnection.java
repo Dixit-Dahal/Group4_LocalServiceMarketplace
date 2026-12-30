@@ -1,50 +1,40 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package Database;
-import java.sql.*;
 
-/**
- *
- * @author asus
- */
-public class MySQLConnection implements DatabaseConnection{
+import java.sql.Connection;
+import java.sql.DriverManager;
+
+public class MySQLConnection implements DatabaseConnection {
+
     @Override
     public Connection openConnection() {
-        try{
-            String Database = "LocalServiceMarketplace";
+        try {
+            String database = "LocalServiceMarketplace";
             String username = "root";
-            String password = "staticintFunc1(SQL)";
-            
-            Connection connection;
-            connection = DriverManager.getConnection(
-                    "jdbc:mysql://localhost:3306/" + Database, username, password
+            String password = "password";
+
+            Connection connection = DriverManager.getConnection(
+                    "jdbc:mysql://localhost:3306/" + database,
+                    username,
+                    password
             );
-            if (connection == null){
-                System.out.println("Not Connected");
-            }
-            
-            else{
-                System.out.println("Connection Successful");
-            }
-            
+
             return connection;
-        } catch(Exception e){
+
+        } catch (Exception e) {
             System.out.println(e);
         }
+
         return null;
     }
 
     @Override
     public void closeConnection(Connection connection) {
-        try{
+        try {
             if (connection != null && !connection.isClosed()) {
-            connection.close();
-            System.out.println("Database connection closed.");
+                connection.close();
             }
-        }catch(Exception e){
-                    System.out.println(e);
-                }
-   }
+        } catch (Exception e) {
+            System.out.println(e);
+        }
+    }
 }
