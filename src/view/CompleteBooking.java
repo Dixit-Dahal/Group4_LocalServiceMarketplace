@@ -3,6 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package view;
+import controller.RequestActions;
 import javax.swing.*;
 import java.awt.*;
 import DAO.BookingDao.Job;
@@ -17,7 +18,7 @@ public class CompleteBooking extends javax.swing.JFrame {
     /**
      * Creates new form CompleteBooking
      */
-    private final DAO.BookingDao bookings=new DAO.BookingDao();
+    private final controller.BookingController bookings;
     private final int actor;
     private static final Color NAVY=new Color(18,43,86), TEAL=new Color(0,118,110),
         PALE=new Color(222,247,241), PAPER=new Color(243,246,250), MUTED=new Color(80,98,121);
@@ -30,6 +31,7 @@ public class CompleteBooking extends javax.swing.JFrame {
     public CompleteBooking(){this(0);}
     public CompleteBooking(int providerId){
         actor=providerId;
+        bookings=new controller.BookingController(providerId);
         initComponents();
         setTitle("Setyu  |  Provider Portal  |  Complete Booking");
         profession.putClientProperty("html.disable",true);
@@ -144,11 +146,10 @@ public class CompleteBooking extends javax.swing.JFrame {
         unavailable=false;
         jobs=java.util.List.of();
         if(actor>0)try{
-            jobs=bookings.list(actor,true);
-            String name=bookings.providerName(actor);
-            identity.setText(name+"  \u25bc");
-            var skills=DAO.MarketDao.entries(actor,DAO.MarketDao.Kind.Skill);
-            profession.setText(skills.isEmpty()?"Service provider":skills.getFirst().title());
+            var portal = bookings.load();
+            jobs = portal.jobs();
+            identity.setText(portal.name()+"  \u25bc");
+            profession.setText(portal.profession());
         }catch(java.sql.SQLException | IllegalArgumentException ex){
             unavailable=true;
             jobs=java.util.List.of();
@@ -180,16 +181,15 @@ public class CompleteBooking extends javax.swing.JFrame {
     }
     private void display(){
         var j=current();
-        boolean own=j!=null && actor>0 && actor==j.providerId();
-        boolean assigned=own && "Assigned".equals(j.status());
-        boolean confirmed=own && "Confirmed".equals(j.status());
-        var today=java.time.LocalDate.now();
-        boolean eligible=own && j.date()!=null && (assigned && !j.date().isBefore(today) || confirmed && !j.date().isAfter(today));
+        var state = bookings.controls(j);
+        boolean own = state.owned();
+        boolean assigned = state.assigned();
+        boolean eligible = state.enabled();
         primary.setText(assigned?"Confirm":"Mark Complete");
         primary.setEnabled(eligible);
         primary.setBackground(eligible?TEAL:PAPER);
         cancel.setText(assigned?"Decline":"Cancel booking");
-        cancel.setEnabled((assigned||confirmed) && j.paid()==null);
+        cancel.setEnabled(state.canCancel());
         details.setEnabled(own);
         hint.setText(!own?"Select an assigned booking to see actions.":"BK-"+j.id()+"   /   "+switch(j.status()){
             case "Assigned" -> eligible?"Confirm this assignment or decline it.":"Expired assignment. You can decline it.";
@@ -201,14 +201,13 @@ public class CompleteBooking extends javax.swing.JFrame {
     private void transition(boolean cancelling){
         var job=current();
         if(job==null)return;
-        var action=cancelling?DAO.BookingDao.Action.CANCEL:"Assigned".equals(job.status())?
-            DAO.BookingDao.Action.CONFIRM:DAO.BookingDao.Action.COMPLETE;
+        var action = bookings.action(job, cancelling);
         String verb=cancelling?cancel.getText():primary.getText();
         String message=verb+" booking BK-"+job.id()+"?\n"+job.title()+"  /  "+job.date()+
             (action==DAO.BookingDao.Action.COMPLETE?"\nConfirm delivery to unlock the customer's review.":"");
         if(JOptionPane.showConfirmDialog(this,message,verb,JOptionPane.YES_NO_OPTION)!=JOptionPane.YES_OPTION)return;
         try{
-            bookings.act(actor,job,action);
+            bookings.apply(job,action);
             JOptionPane.showMessageDialog(this,"BK-"+job.id()+switch(action){
                 case COMPLETE -> " completed. The customer can now review your service.";
                 case CONFIRM -> " confirmed.";

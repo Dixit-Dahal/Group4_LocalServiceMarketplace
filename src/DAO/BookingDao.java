@@ -115,6 +115,10 @@ public final class BookingDao {
                         check(edit.getPreferredDate()!=null && !edit.getPreferredDate().isBefore(LocalDate.now())
                             && !edit.getTitle().isBlank() && !edit.getDescription().isBlank() && !edit.getLocation().isBlank(),
                             "Check the request details and date.");
+                        try (var category = bind(db, "SELECT label FROM market_categories WHERE label=?", edit.getCategory());
+                             var rows = category.executeQuery()) {
+                            check(rows.next(), "Select an available service category.");
+                        }
                         update(db,"UPDATE service_requests SET category=?,title=?,description=?,preferred_date=?,time_window=?,location=? WHERE id=? AND user_id=?",
                             edit.getCategory(),edit.getTitle(),edit.getDescription(),edit.getPreferredDate(),edit.getTimeWindow(),edit.getLocation(),job.id(),actor);
                     }
@@ -141,7 +145,7 @@ public final class BookingDao {
                     }
                     case CANCEL -> {
                         check((customer || worker) && Set.of("Pending","Assigned","Confirmed").contains(state),"This request cannot be cancelled.");
-                        try(var guard=bind(db,"SELECT request_id FROM booking_terms WHERE request_id=? AND checkout_id IS NOT NULL FOR UPDATE",job.id());var r=guard.executeQuery()){
+                        try(var guard=bind(db,"SELECT request_id FROM booking_terms WHERE request_id=? AND (checkout_id IS NOT NULL OR paid_at IS NOT NULL) FOR UPDATE",job.id());var r=guard.executeQuery()){
                             check(!r.next(),"A payment is pending or paid. Resolve checkout first.");
                         }
                         if(assigned>0) update(db,"UPDATE bookings SET cancelled_at=CURRENT_TIMESTAMP WHERE request_id=?",job.id());

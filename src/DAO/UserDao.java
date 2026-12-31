@@ -14,7 +14,7 @@ public class UserDao {
     MySqlConnection mysql = new MySqlConnection();
 
     public int signUp(UserData user, boolean customer) throws java.sql.SQLException, java.security.GeneralSecurityException {
-        String email = user.getEmail().strip().toLowerCase(java.util.Locale.ROOT);
+        String email = user.getEmail();
         try (var conn = mysql.connect()) {
             if (conn == null) throw new java.sql.SQLException("Database unavailable");
             conn.setAutoCommit(false);
@@ -29,7 +29,7 @@ public class UserDao {
                 try (var insert = conn.prepareStatement("INSERT INTO users(username,email,password) VALUES(?,?,?)", java.sql.Statement.RETURN_GENERATED_KEYS)) {
                     insert.setString(1,user.getUsername());
                     insert.setString(2,email);
-                    insert.setString(3,hashPassword(user.getPassword()));
+                    insert.setString(3,hashPassword(user.copyPassword()));
                     insert.executeUpdate();
                     try (var keys=insert.getGeneratedKeys()) {
                         if (!keys.next()) throw new java.sql.SQLException("No user ID returned");
@@ -75,17 +75,17 @@ public class UserDao {
         }
     }
 
-    private String hashPassword(String password) throws java.security.GeneralSecurityException {
+    private String hashPassword(char[] password) throws java.security.GeneralSecurityException {
         byte[] salt = new byte[16];
         new java.security.SecureRandom().nextBytes(salt);
-        var spec = new javax.crypto.spec.PBEKeySpec(password.toCharArray(), salt, 600000, 256);
+        var spec = new javax.crypto.spec.PBEKeySpec(password, salt, 600000, 256);
         try {
             var factory = javax.crypto.SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256");
             var encoder = java.util.Base64.getEncoder();
             return "PBKDF2-SHA256$600000$" + encoder.encodeToString(salt) + "$"
                     + encoder.encodeToString(factory.generateSecret(spec).getEncoded());
         } finally {
-            spec.clearPassword();
+            java.util.Arrays.fill(password, (char)0); spec.clearPassword();
         }
     }
 }

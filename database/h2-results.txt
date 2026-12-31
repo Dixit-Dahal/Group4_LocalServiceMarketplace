@@ -1,0 +1,82 @@
+PASS isolated H2
+PASS original registration entry
+PASS full name
+PASS full name
+PASS valid email
+PASS 8 to 256
+PASS 8 to 256
+PASS do not match
+PASS accept the terms
+PASS accept the terms
+PASS link reachable
+PASS terms dialog, content and close
+PASS reading never grants consent
+PASS no signup before consent
+PASS registered successfully
+PASS already registered
+PASS Provider registered
+PASS Duplicate user
+PASS customer login + role
+PASS provider login + role
+PASS wrong password rejected
+PASS two records only
+PASS customer UI login
+PASS past
+PASS location
+PASS description
+PASS posted successfully
+PASS one request saved
+PASS request fields saved
+PASS location
+PASS updated
+PASS edit without duplicate
+PASS phone
+PASS address saved
+PASS Profile saved
+PASS profile persisted
+PASS profile cancel
+PASS return to requests
+PASS signed-in profile save available
+PASS profile reopened saved name
+PASS phone and email reopened
+PASS CustomerProfile.main signed out, no account access
+PASS discover and use in request
+PASS listing search
+PASS provider UI login and assigned booking
+PASS unconfirmed blocked
+PASS  confirmed.
+PASS confirmation saved
+PASS second provider
+PASS wrong provider blocked
+PASS early review blocked
+PASS  completed.
+PASS delivery timestamp
+PASS repeat completion disabled
+PASS duplicate completion rejected
+PASS customer sees completed
+PASS provider sees review
+PASS category database
+PASS keyword area price rating
+PASS maximum price
+PASS location exclusion
+PASS literal search
+PASS Skill duplicate rejected
+PASS Skill updated
+PASS Skill wrong owner rejected
+PASS Skill removed
+PASS Experience duplicate rejected
+PASS Experience updated
+PASS Experience wrong owner rejected
+PASS Experience removed
+PASS Listing duplicate rejected
+PASS Listing updated
+PASS Listing wrong owner rejected
+PASS Listing removed
+PASS provider public review
+PASS second review rejected
+PASS unconfigured checkout fails closed
+PASS additional customer request
+PASS future completion rejected
+PASS cancel confirmed booking
+PASS anonymous request blocked
+PASS provider logout returns to Register

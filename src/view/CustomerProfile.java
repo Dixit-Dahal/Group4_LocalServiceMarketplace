@@ -17,7 +17,7 @@ public class CustomerProfile extends JFrame {
         setMinimumSize(new Dimension(720, 600));
         setSize(920, 660);
         setLocationRelativeTo(null);
-        new ProfileActions(this, home, id, inputs, fullName, photo, txtSearch,
+        new controller.ProfileController(this, home, id, inputs, fullName, photo, txtSearch,
                 upload, remove, save, cancel, btnAbout, btnMenu, btnHome);
     }
 

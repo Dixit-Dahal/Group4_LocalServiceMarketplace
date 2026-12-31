@@ -30,7 +30,25 @@ public class ServiceRequestController {
         this(view, 0); // no logged-in user yet
     }
 
-    public void submitRequest() {
+    public void loadCategories() {
+        if (userId <= 0) return;
+        try {
+            var categories = DAO.MarketDao.categories();
+            var menu = view.getCategoryCombo();
+            menu.removeAllItems();
+            menu.addItem("Select a service");
+            categories.forEach(menu::addItem);
+            if (categories.isEmpty()) showError("No categories configured. Run 01_categories.sql in Workbench.");
+        } catch (java.sql.SQLException ex) {
+            showError(Database.MySqlConnection.explain(ex));
+        }
+    }
+
+    public void submitRequest(DAO.BookingDao.Job editing) {
+        if (userId <= 0) {
+            showError("Sign in as a customer before submitting a request.");
+            return;
+        }
         // 1. Read the inputs from the form
         Object categoryItem = view.getCategoryCombo().getSelectedItem();
         String category = (categoryItem == null) ? "" : categoryItem.toString().trim();
@@ -84,7 +102,7 @@ public class ServiceRequestController {
             return;
         }
 
-        if (userId <= 0 || location.length()>500 || description.length()>4000 || preferredDate.getYear()>9999) {
+        if (location.length()>500 || description.length()>4000 || preferredDate.getYear()>9999) {
             showError("Sign in and check the date, address (500 characters) and description (4000 characters).");
             return;
         }
@@ -93,17 +111,24 @@ public class ServiceRequestController {
                 category, title, description, preferredDate, timeWindow, location);
         request.setUserId(userId);
 
-        // 4. Save via DAO
-        if (dao.insertRequest(request)) {
-            JOptionPane.showMessageDialog(view,
-                    "Service request posted successfully!",
-                    "Success", JOptionPane.INFORMATION_MESSAGE);
-            clearForm();
-        } else {
-            showError("Could not save the request. Please check the database connection.");
+        try {
+            if (editing != null) {
+                new DAO.BookingDao().edit(userId, editing, request);
+                JOptionPane.showMessageDialog(view, "Request updated.");
+                view.dispose();
+            } else if (dao.insertRequest(request)) {
+                JOptionPane.showMessageDialog(view, "Service request posted successfully!",
+                        "Success", JOptionPane.INFORMATION_MESSAGE);
+                clearForm();
+            } else {
+                showError("Check your customer account and selected category.");
+            }
+        } catch (IllegalArgumentException ex) {
+            showError(ex.getMessage());
+        } catch (java.sql.SQLException ex) {
+            showError(Database.MySqlConnection.explain(ex));
         }
     }
-
     private void clearForm() {
         view.getCategoryCombo().setSelectedIndex(0);
         view.getTitleField().setText("");

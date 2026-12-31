@@ -11,7 +11,7 @@ import java.time.format.*;
 import javax.swing.*;
 
 /** Keeps the existing editable field and adds a keyboard-accessible calendar. */
-final class DateControl {
+public final class DateControl {
     private DateControl() {}
 
     static boolean allowed(LocalDate date, boolean birth) {
@@ -19,7 +19,7 @@ final class DateControl {
         return birth ? !date.isAfter(LocalDate.now()) : !date.isBefore(LocalDate.now());
     }
 
-    static void attach(JTextField field, boolean birth) {
+    public static void attach(JTextField field, boolean birth) {
         DateTimeFormatter format = birth
                 ? DateTimeFormatter.ofPattern("dd/MM/uuuu").withResolverStyle(ResolverStyle.STRICT)
                 : DateTimeFormatter.ISO_LOCAL_DATE;

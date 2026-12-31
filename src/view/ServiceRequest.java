@@ -1,22 +1,25 @@
 package view;
 
 import java.awt.*;
-import java.time.LocalDate;
+import controller.RequestActions;
 import javax.swing.*;
 
 /** Customer service request form. Data access stays in the existing controller and DAOs. */
 public class ServiceRequest extends JFrame {
     private final int userId;
+    private final controller.ServiceRequestController requests;
     private DAO.BookingDao.Job editing;
 
     public ServiceRequest(){this(0);}
     public ServiceRequest(int userId){
         this.userId=userId;
+        requests=new controller.ServiceRequestController(this,userId);
         initComponents();
+        requests.loadCategories();
         btnHome.setText(userId > 0 ? "My profile" : "Register");
         for (var button : new JButton[]{btnHome,btnServices,btnAbout,btnmyrequests,clearButton})
             button.setBackground(Color.WHITE);
-        txtSearchServices.setToolTipText("Type a category and press Enter");
+        txtSearchServices.setToolTipText("Search services or enter a category and press Enter");
         bxRequestTitle.setToolTipText("For example, Laptop keeps overheating");
         for(var input:new JTextField[]{txtSearchServices,bxRequestTitle,jComboBox1,bxLocation}){
             input.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(new Color(201,214,226)),
@@ -57,8 +60,8 @@ public class ServiceRequest extends JFrame {
     public JTextField getLocationField(){return bxLocation;}
     public JTextField getDateField(){return jComboBox1;}
 
-    void showRequests(Component owner){new RequestActions(userId,owner).show();}
-    boolean selectCategory(String term){
+    public void showRequests(Component owner){new RequestActions(userId,owner).show();}
+    public boolean selectCategory(String term){
         if(term==null || term.isBlank())return false;
         for(int i=1;i<bxcategory.getItemCount();i++){
             if(bxcategory.getItemAt(i).toLowerCase(java.util.Locale.ROOT).contains(term.strip().toLowerCase(java.util.Locale.ROOT))){
@@ -68,7 +71,7 @@ public class ServiceRequest extends JFrame {
         }
         return false;
     }
-    void startEdit(DAO.BookingDao.Job job){
+    public void startEdit(DAO.BookingDao.Job job){
         editing=job;
         lblcreate.setText("Edit request #"+job.id());
         btnsubmit.setText("Save changes");
@@ -83,32 +86,6 @@ public class ServiceRequest extends JFrame {
         bxLocation.setText(job.location());
     }
 
-    private void saveEdit(){
-        try{
-            String title=bxRequestTitle.getText().strip();
-            String description=jTextField4.getText().strip();
-            String address=bxLocation.getText().strip();
-            if(bxcategory.getSelectedIndex()<1 || bxTimeWindow.getSelectedIndex()<1 ||
-                title.isEmpty() || title.length()>100 || description.isEmpty() || description.length()>4000 ||
-                address.isEmpty() || address.length()>500){
-                JOptionPane.showMessageDialog(this,"Check all fields. Use up to 100 characters for the title, 4000 for the description and 500 for the address.");
-                return;
-            }
-            LocalDate date=LocalDate.parse(jComboBox1.getText().strip());
-            var request=new model.ServiceRequestModel((String)bxcategory.getSelectedItem(),title,description,
-                date,(String)bxTimeWindow.getSelectedItem(),address);
-            request.setUserId(userId);
-            new DAO.BookingDao().edit(userId,editing,request);
-            JOptionPane.showMessageDialog(this,"Request updated.");
-            dispose();
-        }catch(java.time.format.DateTimeParseException ex){
-            JOptionPane.showMessageDialog(this,"Enter a valid date in YYYY-MM-DD format.");
-        }catch(IllegalArgumentException ex){
-            JOptionPane.showMessageDialog(this,ex.getMessage());
-        }catch(java.sql.SQLException ex){
-            JOptionPane.showMessageDialog(this,RequestActions.databaseMessage(ex));
-        }
-    }
 
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
@@ -472,7 +449,7 @@ public class ServiceRequest extends JFrame {
     private void txtSearchServicesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtSearchServicesActionPerformed
         String term=txtSearchServices.getText().strip();
         if(!selectCategory(term)){
-            JOptionPane.showMessageDialog(this,"Enter part of a category, such as repair or plumbing.");
+            MarketView.attempt(this, () -> MarketView.discover(this, term));
             return;
         }
         bxRequestTitle.requestFocusInWindow();
@@ -492,8 +469,7 @@ public class ServiceRequest extends JFrame {
     }//GEN-LAST:event_btnHomeActionPerformed
 
     private void btnServicesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnServicesActionPerformed
-        bxcategory.requestFocusInWindow();
-        bxcategory.showPopup();
+        MarketView.attempt(this, () -> MarketView.discover(this, txtSearchServices.getText().strip()));
     }//GEN-LAST:event_btnServicesActionPerformed
 
     private void btnmyrequestsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnmyrequestsActionPerformed
@@ -501,7 +477,7 @@ public class ServiceRequest extends JFrame {
     }//GEN-LAST:event_btnmyrequestsActionPerformed
 
     private void btnAboutActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAboutActionPerformed
-        ProfileActions.about(this);
+        controller.ProfileController.about(this);
     }//GEN-LAST:event_btnAboutActionPerformed
 
     private void jComboBox1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jComboBox1ActionPerformed
@@ -521,12 +497,7 @@ public class ServiceRequest extends JFrame {
     }//GEN-LAST:event_clearButtonActionPerformed
 
     private void btnsubmitActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnsubmitActionPerformed
-        if(userId<=0){
-            JOptionPane.showMessageDialog(this,"Sign in as a customer before submitting a request.");
-            return;
-        }
-        if(editing==null)new controller.ServiceRequestController(this,userId).submitRequest();
-        else saveEdit();
+        requests.submitRequest(editing);
     }//GEN-LAST:event_btnsubmitActionPerformed
 
     private void jTextField4ActionPerformed(java.awt.event.ActionEvent evt){

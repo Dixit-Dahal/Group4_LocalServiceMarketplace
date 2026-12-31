@@ -1,4 +1,4 @@
-package view;
+package controller;
 
 import DAO.ProfileDao;
 import DAO.ProfileDao.Profile;
@@ -8,11 +8,11 @@ import java.io.*;
 import java.time.*;
 import javax.imageio.ImageIO;
 import javax.swing.*;
-import view.MarketView;
+import view.DateControl;
 import view.Register;
 import view.ServiceRequest;
 
-final class ProfileActions {
+public final class ProfileController {
     private final ProfileDao dao=new ProfileDao();
     private final JFrame frame;
     private final ServiceRequest home;
@@ -22,7 +22,7 @@ final class ProfileActions {
     private byte[] photo;
     private Profile saved;
 
-    ProfileActions(JFrame frame, ServiceRequest home, int id, JTextField[] fields, JLabel name, JLabel preview,
+    public ProfileController(JFrame frame, ServiceRequest home, int id, JTextField[] fields, JLabel name, JLabel preview,
                    JTextField search, JButton upload, JButton remove, JButton save, JButton cancel,
                    JButton about, JButton menu, JButton back) {
         this.frame=frame;
@@ -53,7 +53,7 @@ final class ProfileActions {
             popup.add("Service requests").addActionListener(a->leave(false));
             popup.add("My Requests").addActionListener(a->{ if(home!=null) home.showRequests(frame); else signIn(); });
             popup.add(id>0?"Sign out":"Register").addActionListener(a->leave(true));
-            if(id>0) popup.add("Home address").addActionListener(a->MarketView.address(frame,id));
+            if(id>0) popup.add("Home address").addActionListener(a->editAddress());
             popup.show(menu,0,menu.getHeight());
         });
         search.addFocusListener(new FocusAdapter(){
@@ -76,7 +76,7 @@ final class ProfileActions {
         } else restore();
     }
     private void message(String text) {JOptionPane.showMessageDialog(frame,text);}
-    static void about(Component owner) {
+    public static void about(Component owner) {
         JOptionPane.showMessageDialog(owner,"Setyu connects customers with local services.\nSearch by category, submit a request or check My Requests.");
     }
     private Profile read() {
@@ -91,6 +91,20 @@ final class ProfileActions {
         photo=saved.photo();
         refreshPhoto();
     }
+    private void editAddress() {
+        try {
+            String current = DAO.MarketDao.address(id, null);
+            String value = JOptionPane.showInputDialog(frame, "Home address", current);
+            if (value == null) return;
+            DAO.MarketDao.address(id, value.strip());
+            message("Address saved.");
+        } catch (IllegalArgumentException ex) {
+            message(ex.getMessage());
+        } catch (java.sql.SQLException ex) {
+            message(RequestActions.databaseMessage(ex));
+        }
+    }
+
     private void save() {
         try {
             var value=read();

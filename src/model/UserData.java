@@ -1,56 +1,33 @@
-
-
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package model;
 
-/**
- *
- * @author acer
- */
-public class UserData {
-    private int user_id;
-    private String username;
-    private String email;
-    private String password;
+import java.util.Arrays;
+import java.util.Locale;
 
-    public String getUsername() {
-        return username;
+public final class UserData implements AutoCloseable {
+    private final String username;
+    private final String email;
+    private final char[] password;
+
+    public UserData(String name, String email, char[] password) {
+        this.username = name.strip();
+        this.email = email.strip().toLowerCase(Locale.ROOT);
+        this.password = password.clone();
     }
 
-    public void setUsername(String username) {
-        this.username = username;
+    public void validate(char[] repeat, boolean accepted) {
+        if (username.length() > 120 || username.contains("<") || !username.matches(".*\\p{L}.*"))
+            throw new IllegalArgumentException("Enter your full name.");
+        if (!email.matches("[^\\s@]+@[^\\s@]+\\.[^\\s@]+") || email.length() > 254)
+            throw new IllegalArgumentException("Enter a valid email.");
+        if (password.length < 8 || password.length > 256 ||
+                java.nio.CharBuffer.wrap(password).chars().allMatch(Character::isWhitespace))
+            throw new IllegalArgumentException("Use 8 to 256 characters, including a non-space character.");
+        if (!Arrays.equals(password, repeat)) throw new IllegalArgumentException("Passwords do not match.");
+        if (!accepted) throw new IllegalArgumentException("Please accept the terms and privacy policy.");
     }
 
-    public String getPassword() {
-        return password;
-    }
-
-    public void setPassword(String password) {
-        this.password = password;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
-    }
-
-    public int getUserId() {
-        return user_id;
-    }
-
-    public void setUserId(int user_id) {
-        this.user_id = user_id;
-    }
-
-    public UserData(String username, String email, String password) {
-        this.username = username;
-        this.email = email;
-        this.password = password;
-    }
+    public String getUsername() { return username; }
+    public String getEmail() { return email; }
+    public char[] copyPassword() { return password.clone(); }
+    @Override public void close() { Arrays.fill(password, '\0'); }
 }

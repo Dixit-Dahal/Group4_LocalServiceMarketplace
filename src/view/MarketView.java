@@ -6,7 +6,7 @@ import java.awt.*;
 import java.math.BigDecimal;
 import java.sql.SQLException;
 import javax.swing.*;
-import view.RequestActions;
+import controller.RequestActions;
 import view.ServiceRequest;
 import static javax.swing.JOptionPane.*;
 
@@ -18,12 +18,7 @@ final class MarketView {
         catch(IllegalArgumentException e){showMessageDialog(parent,e.getMessage());}
         catch(SQLException e){showMessageDialog(parent,RequestActions.databaseMessage(e));}
     }
-    static void address(Component parent,int id){
-        attempt(parent,()->{
-            String value=showInputDialog(parent,"Home address",MarketDao.address(id,null));
-            if(value!=null){MarketDao.address(id,value.strip());showMessageDialog(parent,"Address saved.");}
-        });
-    }
+
     static void provider(JFrame parent,int id,JMenu menu,Runnable refresh){
         for(var kind:Kind.values()) menu.add("Manage "+kind.name().toLowerCase()+"s").addActionListener(e->{
             attempt(parent,()->manage(parent,id,kind));

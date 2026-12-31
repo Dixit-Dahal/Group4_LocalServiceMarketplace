@@ -1,0 +1,7 @@
+PASS matching synthetic response
+PASS unpaid response
+PASS rejected id
+PASS rejected client_reference_id
+PASS rejected currency
+PASS rejected amount_total
+PASS rejected livemode

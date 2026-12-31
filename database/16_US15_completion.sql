@@ -1,0 +1,2 @@
+UPDATE service_requests s JOIN bookings b ON b.request_id=s.id SET s.status='Completed',b.completed_at=NOW() WHERE s.id=@request AND b.request_id=@request AND b.provider_id=@worker AND s.status='Confirmed' AND s.preferred_date<=CURRENT_DATE AND b.completed_at IS NULL;
+SELECT s.status,b.completed_at FROM service_requests s JOIN bookings b ON b.request_id=s.id WHERE s.id=@request AND s.user_id=@customer;

@@ -1,4 +1,4 @@
-package view;
+package controller;
 
 import DAO.BookingDao;
 import DAO.BookingDao.Job;
@@ -9,15 +9,15 @@ import javax.swing.*;
 import view.ServiceRequest;
 import static javax.swing.JOptionPane.*;
 
-final class RequestActions {
+public final class RequestActions {
     private final BookingDao dao = new BookingDao();
     private final int customer;
     private final Component owner;
-    RequestActions(int customer, Component owner) {
+    public RequestActions(int customer, Component owner) {
         this.customer=customer;
         this.owner=owner;
     }
-    void show() {
+    public void show() {
         if(customer<=0) { showMessageDialog(owner,"Sign in as a customer first."); return; }
         try {
             var jobs=dao.list(customer,false);
@@ -108,11 +108,11 @@ final class RequestActions {
         } catch(IllegalArgumentException ex){showMessageDialog(owner,ex.getMessage());}
         catch(SQLException ex){showMessageDialog(owner,databaseMessage(ex));}
     }
-    static String databaseMessage(SQLException ex) {
+    public static String databaseMessage(SQLException ex) {
         return ex.getErrorCode()==1146 ? "Booking table missing. Run marketplace-migration.sql in Workbench."
             : "Database operation failed. Check the connection, then refresh before retrying.";
     }
-    static JScrollPane details(Job job) {
+    public static JScrollPane details(Job job) {
         var text=new JTextArea(job.details(),11,42);
         text.setEditable(false);text.setLineWrap(true);text.setWrapStyleWord(true);text.setCaretPosition(0);
         return new JScrollPane(text);

@@ -88,20 +88,7 @@ public class Register extends JFrame {
         chkTerms.setOpaque(false);
         canvas.setComponentZOrder(txtterms, 0);
         canvas.setComponentZOrder(jTextField4, 0);
-        btnSignupProvider.addActionListener(e -> {
-            if (!validSignup()) return;
-            try {
-                var user = new model.UserData(jTextField4.getText().strip(), jTextField2.getText().strip(),
-                        new String(jPasswordField2.getPassword()));
-                int id = new DAO.UserDao().signUp(user, false);
-                message(id > 0 ? "Provider registered. Log in to continue." : "Email already registered.");
-            } catch (java.sql.SQLException | java.security.GeneralSecurityException ex) {
-                message(ex instanceof java.sql.SQLException sql ? Database.MySqlConnection.explain(sql) : "Could not secure the password.");
-            }
-        });
-        addLoginListener(this::login);
     }
-
     private void showTerms(String terms) {
         var body = new javax.swing.JTextArea(terms, 19, 44);
         body.setFont(new java.awt.Font("Segoe UI", java.awt.Font.PLAIN, 14));
@@ -132,40 +119,19 @@ public class Register extends JFrame {
                 javax.swing.KeyStroke.getKeyStroke("control L"), javax.swing.JComponent.WHEN_IN_FOCUSED_WINDOW);
         lblLogin.setToolTipText("Customer or provider login (Ctrl+L)");
     }
-    public void addAddUserListener(ActionListener listener) {
-        btnSignupCustomer.addActionListener(e -> {
-            if (validSignup()) listener.actionPerformed(e);
-        });
-    }
-
+    public void onCustomer(ActionListener action) { btnSignupCustomer.addActionListener(action); }
+    public void onProvider(ActionListener action) { btnSignupProvider.addActionListener(action); }
+    public char[] confirmation() { return jPasswordField4.getPassword(); }
+    public boolean acceptedTerms() { return chkTerms.isSelected(); }
     public JTextField getUsernameField() { return jTextField4; }
     public JTextField getEmailField() { return jTextField2; }
     public JPasswordField getPasswordField() { return jPasswordField2; }
 
-    private void message(String text) {
+    public void message(String text) {
         javax.swing.JOptionPane.showMessageDialog(this, text);
     }
 
-    private boolean validSignup() {
-        String name = jTextField4.getText().strip();
-        String email = jTextField2.getText().strip();
-        char[] password = jPasswordField2.getPassword();
-        char[] repeat = jPasswordField4.getPassword();
-        try {
-            if (name.length() > 120 || name.contains("<") || !name.matches(".*\\p{L}.*")) message("Enter your full name.");
-            else if (!email.matches("[^\\s@]+@[^\\s@]+\\.[^\\s@]+") || email.length()>254) message("Enter a valid email.");
-            else if (password.length < 8 || password.length > 256 || java.nio.CharBuffer.wrap(password).chars().allMatch(Character::isWhitespace)) message("Use 8 to 256 characters, including a non-space character.");
-            else if (!java.util.Arrays.equals(password, repeat)) message("Passwords do not match.");
-            else if (!chkTerms.isSelected()) message("Please accept the terms and privacy policy.");
-            else return true;
-            return false;
-        } finally {
-            java.util.Arrays.fill(password, '\0');
-            java.util.Arrays.fill(repeat, '\0');
-        }
-    }
-
-    private void login() {
+    public void promptLogin(java.util.function.BiConsumer<String,char[]> authenticate) {
         var email = new JTextField(jTextField2.getText(), 24);
         var password = new JPasswordField();
         Object[] fields = {"Email", email, "Password", password};
@@ -173,13 +139,7 @@ public class Register extends JFrame {
                 javax.swing.JOptionPane.OK_CANCEL_OPTION) != javax.swing.JOptionPane.OK_OPTION) return;
         char[] secret = password.getPassword();
         try {
-            int id = new DAO.UserDao().login(email.getText(), secret);
-            if (id <= 0) { message("Incorrect email or password."); return; }
-            JFrame next = new DAO.BookingDao().isProvider(id) ? new CompleteBooking(id) : new ServiceRequest(id);
-            next.setVisible(true);
-            dispose();
-        } catch (java.sql.SQLException | java.security.GeneralSecurityException ex) {
-            message(ex instanceof java.sql.SQLException sql ? Database.MySqlConnection.explain(sql) : "Could not verify the password.");
+            authenticate.accept(email.getText(), secret);
         } finally {
             java.util.Arrays.fill(secret, '\0');
         }
