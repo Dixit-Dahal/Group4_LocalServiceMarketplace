@@ -1,31 +1,36 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package model;
 
 import java.math.BigDecimal;
 
-/**
- *
- * @author shresthashreejen
- */
 public class ServiceData {
+
     private int serviceId;
     private int providerId;
+    private Integer categoryId;
+
+    // Original branch fields
     private String title;
     private String description;
     private String category;
     private BigDecimal price;
     private String imagePath;
+
+    // Develop branch fields
+    private String serviceTitle;
+    private String serviceDescription;
+    private String serviceCategory;
+    private double servicePrice;
+    private String serviceImage;
+
     private String status;
-    private int categoryId;
+    private double averageRating;
+    private int reviewCount;
 
     // Default constructor
     public ServiceData() {
     }
 
-    // Parameterized constructor
+    // Original branch constructor
     public ServiceData(int serviceId, int providerId,
             String title, String description,
             String category, BigDecimal price,
@@ -33,16 +38,39 @@ public class ServiceData {
 
         this.serviceId = serviceId;
         this.providerId = providerId;
-        this.title = title;
-        this.description = description;
-        this.category = category;
-        this.price = price;
-        this.imagePath = imagePath;
+        setTitle(title);
+        setDescription(description);
+        setCategory(category);
+        setPrice(price);
+        setImagePath(imagePath);
         this.status = status;
         this.categoryId = categoryId;
     }
 
-    // Getters and Setters
+    // Develop branch: create new service
+    public ServiceData(int providerId, String title,
+            String description, String category,
+            double price, String image, String status) {
+
+        this.providerId = providerId;
+        setServiceTitle(title);
+        setServiceDescription(description);
+        setServiceCategory(category);
+        setServicePrice(price);
+        setServiceImage(image);
+        this.status = status;
+    }
+
+    // Develop branch: retrieve existing service
+    public ServiceData(int serviceId, int providerId,
+            String title, String description,
+            String category, double price,
+            String image, String status) {
+
+        this(providerId, title, description, category,
+                price, image, status);
+        this.serviceId = serviceId;
+    }
 
     public int getServiceId() {
         return serviceId;
@@ -60,12 +88,22 @@ public class ServiceData {
         this.providerId = providerId;
     }
 
+    public Integer getCategoryId() {
+        return categoryId;
+    }
+
+    public void setCategoryId(Integer categoryId) {
+        this.categoryId = categoryId;
+    }
+
+    // Original branch getters and setters
     public String getTitle() {
         return title;
     }
 
     public void setTitle(String title) {
         this.title = title;
+        this.serviceTitle = title;
     }
 
     public String getDescription() {
@@ -74,6 +112,7 @@ public class ServiceData {
 
     public void setDescription(String description) {
         this.description = description;
+        this.serviceDescription = description;
     }
 
     public String getCategory() {
@@ -82,6 +121,7 @@ public class ServiceData {
 
     public void setCategory(String category) {
         this.category = category;
+        this.serviceCategory = category;
     }
 
     public BigDecimal getPrice() {
@@ -90,6 +130,7 @@ public class ServiceData {
 
     public void setPrice(BigDecimal price) {
         this.price = price;
+        this.servicePrice = price == null ? 0.0 : price.doubleValue();
     }
 
     public String getImagePath() {
@@ -98,6 +139,53 @@ public class ServiceData {
 
     public void setImagePath(String imagePath) {
         this.imagePath = imagePath;
+        this.serviceImage = imagePath;
+    }
+
+    // Develop branch getters and setters
+    public String getServiceTitle() {
+        return serviceTitle;
+    }
+
+    public void setServiceTitle(String serviceTitle) {
+        this.serviceTitle = serviceTitle;
+        this.title = serviceTitle;
+    }
+
+    public String getServiceDescription() {
+        return serviceDescription;
+    }
+
+    public void setServiceDescription(String serviceDescription) {
+        this.serviceDescription = serviceDescription;
+        this.description = serviceDescription;
+    }
+
+    public String getServiceCategory() {
+        return serviceCategory;
+    }
+
+    public void setServiceCategory(String serviceCategory) {
+        this.serviceCategory = serviceCategory;
+        this.category = serviceCategory;
+    }
+
+    public double getServicePrice() {
+        return servicePrice;
+    }
+
+    public void setServicePrice(double servicePrice) {
+        this.servicePrice = servicePrice;
+        this.price = BigDecimal.valueOf(servicePrice);
+    }
+
+    public String getServiceImage() {
+        return serviceImage;
+    }
+
+    public void setServiceImage(String serviceImage) {
+        this.serviceImage = serviceImage;
+        this.imagePath = serviceImage;
     }
 
     public String getStatus() {
@@ -108,11 +196,19 @@ public class ServiceData {
         this.status = status;
     }
 
-    public int getCategoryId() {
-        return categoryId;
+    public double getAverageRating() {
+        return averageRating;
     }
 
-    public void setCategoryId(int categoryId) {
-        this.categoryId = categoryId;
+    public void setAverageRating(double averageRating) {
+        this.averageRating = averageRating;
+    }
+
+    public int getReviewCount() {
+        return reviewCount;
+    }
+
+    public void setReviewCount(int reviewCount) {
+        this.reviewCount = reviewCount;
     }
 }
