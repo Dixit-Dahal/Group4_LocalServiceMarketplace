@@ -132,12 +132,24 @@ public class Register extends JFrame {
     }
 
     public void promptLogin(java.util.function.BiConsumer<String,char[]> authenticate) {
+        if ("loginPage".equals(getContentPane().getName())) return;
         var email = new JTextField(jTextField2.getText(), 24);
         var password = new JPasswordField();
         Object[] fields = {"Email", email, "Password", password};
         if (javax.swing.JOptionPane.showConfirmDialog(this, fields, "Log in",
-                javax.swing.JOptionPane.OK_CANCEL_OPTION) != javax.swing.JOptionPane.OK_OPTION) return;
+                javax.swing.JOptionPane.OK_CANCEL_OPTION) == javax.swing.JOptionPane.OK_OPTION)
+            submitLogin(authenticate, email, password);
+    }
+
+    public void clearPasswords() {
+        jPasswordField2.setText("");
+        jPasswordField4.setText("");
+    }
+
+    private void submitLogin(java.util.function.BiConsumer<String,char[]> authenticate,
+                             JTextField email, JPasswordField password) {
         char[] secret = password.getPassword();
+        password.setText("");
         try {
             authenticate.accept(email.getText(), secret);
         } finally {

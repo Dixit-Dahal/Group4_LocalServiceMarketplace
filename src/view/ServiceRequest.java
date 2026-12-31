@@ -16,8 +16,8 @@ public class ServiceRequest extends JFrame {
         requests=new controller.ServiceRequestController(this,userId);
         initComponents();
         requests.loadCategories();
-        btnHome.setText(userId > 0 ? "My profile" : "Register");
-        for (var button : new JButton[]{btnHome,btnServices,btnAbout,btnmyrequests,clearButton})
+        btnHome.setToolTipText("Return to the request form without clearing your work");
+        for (var button : new JButton[]{btnHome,btnProfile,btnAbout,btnMenu,clearButton})
             button.setBackground(Color.WHITE);
         txtSearchServices.setToolTipText("Search services or enter a category and press Enter");
         bxRequestTitle.setToolTipText("For example, Laptop keeps overheating");
@@ -27,7 +27,7 @@ public class ServiceRequest extends JFrame {
         }
         jTextField4.setMargin(new Insets(9,10,9,10));
         descriptionScroll.setBorder(BorderFactory.createLineBorder(new Color(201,214,226)));
-        for(var button:new JButton[]{btnHome,btnServices,btnAbout,btnmyrequests,clearButton,btnsubmit})
+        for(var button:new JButton[]{btnHome,btnProfile,btnAbout,btnMenu,clearButton,btnsubmit})
             button.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
         DateControl.attach(jComboBox1,false);
         for(Component component:jComboBox1.getComponents()){
@@ -76,8 +76,8 @@ public class ServiceRequest extends JFrame {
         lblcreate.setText("Edit request #"+job.id());
         btnsubmit.setText("Save changes");
         clearButton.setText("Reset");
-        btnHome.setText("Back");
-        btnmyrequests.setEnabled(false);
+        btnHome.setToolTipText("Return to the main request form");
+        btnProfile.setEnabled(false);
         bxcategory.setSelectedItem(job.category());
         bxRequestTitle.setText(job.title());
         jTextField4.setText(job.description());
@@ -98,8 +98,8 @@ public class ServiceRequest extends JFrame {
         txtSearchServices = new javax.swing.JTextField();
         navigation = new javax.swing.JPanel();
         btnHome = new javax.swing.JButton();
-        btnServices = new javax.swing.JButton();
-        btnmyrequests = new javax.swing.JButton();
+        btnProfile = new javax.swing.JButton();
+        btnMenu = new javax.swing.JButton();
         btnAbout = new javax.swing.JButton();
         hero = new javax.swing.JPanel();
         lblservices = new javax.swing.JLabel();
@@ -148,7 +148,7 @@ public class ServiceRequest extends JFrame {
         setTitle("Setyu | Service Requests");
 
         header.setBackground(new java.awt.Color(255, 255, 255));
-        header.setLayout(new java.awt.BorderLayout(0, 0));
+        header.setLayout(new java.awt.BorderLayout());
 
         nav.setBackground(new java.awt.Color(255, 255, 255));
         nav.setBorder(javax.swing.BorderFactory.createEmptyBorder(6, 22, 6, 22));
@@ -177,7 +177,7 @@ public class ServiceRequest extends JFrame {
         navigation.setBackground(new java.awt.Color(255, 255, 255));
         navigation.setBorder(javax.swing.BorderFactory.createEmptyBorder(4, 0, 4, 0));
 
-        btnHome.setText("My profile");
+        btnHome.setText("Home");
         btnHome.setForeground(new java.awt.Color(18, 43, 86));
         btnHome.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         btnHome.setOpaque(true);
@@ -185,21 +185,21 @@ public class ServiceRequest extends JFrame {
         btnHome.addActionListener(this::btnHomeActionPerformed);
         navigation.add(btnHome);
 
-        btnServices.setText("Services");
-        btnServices.setForeground(new java.awt.Color(18, 43, 86));
-        btnServices.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
-        btnServices.setOpaque(true);
-        btnServices.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 15, 10, 15));
-        btnServices.addActionListener(this::btnServicesActionPerformed);
-        navigation.add(btnServices);
+        btnProfile.setText("Profile");
+        btnProfile.setForeground(new java.awt.Color(18, 43, 86));
+        btnProfile.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        btnProfile.setOpaque(true);
+        btnProfile.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 15, 10, 15));
+        btnProfile.addActionListener(this::btnProfileActionPerformed);
+        navigation.add(btnProfile);
 
-        btnmyrequests.setText("My Requests");
-        btnmyrequests.setForeground(new java.awt.Color(18, 43, 86));
-        btnmyrequests.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
-        btnmyrequests.setOpaque(true);
-        btnmyrequests.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 15, 10, 15));
-        btnmyrequests.addActionListener(this::btnmyrequestsActionPerformed);
-        navigation.add(btnmyrequests);
+        btnMenu.setText("Menu");
+        btnMenu.setForeground(new java.awt.Color(18, 43, 86));
+        btnMenu.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        btnMenu.setOpaque(true);
+        btnMenu.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 15, 10, 15));
+        btnMenu.addActionListener(this::btnMenuActionPerformed);
+        navigation.add(btnMenu);
 
         btnAbout.setText("About");
         btnAbout.setForeground(new java.awt.Color(18, 43, 86));
@@ -456,25 +456,42 @@ public class ServiceRequest extends JFrame {
     }//GEN-LAST:event_txtSearchServicesActionPerformed
 
     private void btnHomeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnHomeActionPerformed
-        if(editing!=null){dispose();return;}
-        if(userId<=0){
-            var signIn = new Register();
-            new controller.RegisterController(signIn).open();
+        if (editing != null) {
             dispose();
             return;
         }
-        var home=new Customer(this,userId);
-        home.setVisible(true);
-        setVisible(false);
+        txtSearchServices.setText("");
+        bxcategory.requestFocusInWindow();
     }//GEN-LAST:event_btnHomeActionPerformed
 
-    private void btnServicesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnServicesActionPerformed
-        MarketView.attempt(this, () -> MarketView.discover(this, txtSearchServices.getText().strip()));
-    }//GEN-LAST:event_btnServicesActionPerformed
+    private void btnProfileActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnProfileActionPerformed
+        if (userId <= 0) {
+            returnToSignIn();
+            return;
+        }
+        var profile = new Customer(this, userId);
+        profile.setVisible(true);
+        setVisible(false);
+    }//GEN-LAST:event_btnProfileActionPerformed
 
-    private void btnmyrequestsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnmyrequestsActionPerformed
-        showRequests(this);
-    }//GEN-LAST:event_btnmyrequestsActionPerformed
+    private void returnToSignIn() {
+        dispose();
+        new controller.RegisterController(new Register()).open();
+    }
+
+    private void btnMenuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnMenuActionPerformed
+        JPopupMenu menu = new JPopupMenu();
+        menu.add("Services").addActionListener(e ->
+                MarketView.attempt(this, () -> MarketView.discover(this, txtSearchServices.getText().strip())));
+        var mine = menu.add("My Requests");
+        mine.setEnabled(editing == null);
+        mine.addActionListener(e -> showRequests(this));
+        if (editing == null) {
+            menu.addSeparator();
+            menu.add(userId > 0 ? "Sign out" : "Register").addActionListener(e -> returnToSignIn());
+        }
+        menu.show(btnMenu, 0, btnMenu.getHeight());
+    }//GEN-LAST:event_btnMenuActionPerformed
 
     private void btnAboutActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAboutActionPerformed
         controller.ProfileController.about(this);
@@ -513,8 +530,8 @@ public class ServiceRequest extends JFrame {
     private javax.swing.JLabel availability;
     private javax.swing.JButton btnAbout;
     private javax.swing.JButton btnHome;
-    private javax.swing.JButton btnServices;
-    private javax.swing.JButton btnmyrequests;
+    private javax.swing.JButton btnProfile;
+    private javax.swing.JButton btnMenu;
     private javax.swing.JButton btnsubmit;
     private javax.swing.JPanel buttons;
     private javax.swing.JTextField bxLocation;

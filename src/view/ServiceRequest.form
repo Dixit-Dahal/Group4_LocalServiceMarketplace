@@ -153,7 +153,7 @@
               <SubComponents>
                 <Component class="javax.swing.JButton" name="btnHome">
                   <Properties>
-                    <Property name="text" type="java.lang.String" value="My profile"/>
+                    <Property name="text" type="java.lang.String" value="Home"/>
                     <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                       <Color blue="56" green="2b" red="12" type="rgb"/>
                     </Property>
@@ -171,9 +171,9 @@
                     <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnHomeActionPerformed"/>
                   </Events>
                 </Component>
-                <Component class="javax.swing.JButton" name="btnServices">
+                <Component class="javax.swing.JButton" name="btnProfile">
                   <Properties>
-                    <Property name="text" type="java.lang.String" value="Services"/>
+                    <Property name="text" type="java.lang.String" value="Profile"/>
                     <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                       <Color blue="56" green="2b" red="12" type="rgb"/>
                     </Property>
@@ -188,12 +188,12 @@
                     </Property>
                   </Properties>
                   <Events>
-                    <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnServicesActionPerformed"/>
+                    <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnProfileActionPerformed"/>
                   </Events>
                 </Component>
-                <Component class="javax.swing.JButton" name="btnmyrequests">
+                <Component class="javax.swing.JButton" name="btnMenu">
                   <Properties>
-                    <Property name="text" type="java.lang.String" value="My Requests"/>
+                    <Property name="text" type="java.lang.String" value="Menu"/>
                     <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                       <Color blue="56" green="2b" red="12" type="rgb"/>
                     </Property>
@@ -208,7 +208,7 @@
                     </Property>
                   </Properties>
                   <Events>
-                    <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnmyrequestsActionPerformed"/>
+                    <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnMenuActionPerformed"/>
                   </Events>
                 </Component>
                 <Component class="javax.swing.JButton" name="btnAbout">
