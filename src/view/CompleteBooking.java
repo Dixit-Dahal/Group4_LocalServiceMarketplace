@@ -312,6 +312,8 @@ public class CompleteBooking extends javax.swing.JFrame {
 
         account.add(userBox, java.awt.BorderLayout.CENTER);
 
+        logout.setIcon(view.SetyuIcon.EXIT);
+        logout.setIconTextGap(6);
         logout.setText("Sign out");
         logout.setForeground(new java.awt.Color(18, 43, 86));
         logout.setFont(new java.awt.Font("Dialog", 1, 13)); // NOI18N
@@ -375,12 +377,16 @@ public class CompleteBooking extends javax.swing.JFrame {
         searchBox.setBorder(javax.swing.BorderFactory.createEmptyBorder(5, 0, 5, 0));
         searchBox.setLayout(new java.awt.BorderLayout(8, 6));
 
+        searchLabel.setIcon(view.SetyuIcon.SEARCH);
+        searchLabel.setIconTextGap(6);
         searchLabel.setText("Search");
         searchLabel.setForeground(new java.awt.Color(80, 98, 121));
         searchLabel.setFont(new java.awt.Font("Dialog", 0, 13)); // NOI18N
         searchBox.add(searchLabel, java.awt.BorderLayout.WEST);
         searchBox.add(query, java.awt.BorderLayout.CENTER);
 
+        reload.setIcon(view.SetyuIcon.REFRESH);
+        reload.setIconTextGap(6);
         reload.setText("Refresh");
         reload.setForeground(new java.awt.Color(18, 43, 86));
         reload.setFont(new java.awt.Font("Dialog", 1, 13)); // NOI18N
@@ -457,16 +463,22 @@ public class CompleteBooking extends javax.swing.JFrame {
 
         actions.setBackground(new java.awt.Color(255, 255, 255));
 
+        details.setIcon(view.SetyuIcon.LIST);
+        details.setIconTextGap(6);
         details.setText("Details");
         details.setForeground(new java.awt.Color(18, 43, 86));
         details.setFont(new java.awt.Font("Dialog", 1, 13)); // NOI18N
         actions.add(details);
 
+        cancel.setIcon(view.SetyuIcon.CLOSE);
+        cancel.setIconTextGap(6);
         cancel.setText("Cancel booking");
         cancel.setForeground(new java.awt.Color(18, 43, 86));
         cancel.setFont(new java.awt.Font("Dialog", 1, 13)); // NOI18N
         actions.add(cancel);
 
+        primary.setIcon(view.SetyuIcon.CHECK);
+        primary.setIconTextGap(6);
         primary.setText("Mark Complete");
         primary.setBackground(new java.awt.Color(0, 118, 110));
         primary.setForeground(new java.awt.Color(255, 255, 255));

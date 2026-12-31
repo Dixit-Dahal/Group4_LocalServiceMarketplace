@@ -95,6 +95,10 @@
               <SubComponents>
                 <Component class="javax.swing.JLabel" name="searchLabel">
                   <Properties>
+                      <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.RADConnectionPropertyEditor">
+                        <Connection code="view.SetyuIcon.SEARCH" type="code"/>
+                      </Property>
+                      <Property name="iconTextGap" type="int" value="6"/>
                     <Property name="text" type="java.lang.String" value="Search"/>
                     <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                       <Color blue="7c" green="64" red="50" type="rgb"/>
@@ -153,6 +157,10 @@
               <SubComponents>
                 <Component class="javax.swing.JButton" name="btnHome">
                   <Properties>
+                      <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.RADConnectionPropertyEditor">
+                        <Connection code="view.SetyuIcon.HOME" type="code"/>
+                      </Property>
+                      <Property name="iconTextGap" type="int" value="6"/>
                     <Property name="text" type="java.lang.String" value="Home"/>
                     <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                       <Color blue="56" green="2b" red="12" type="rgb"/>
@@ -173,6 +181,10 @@
                 </Component>
                 <Component class="javax.swing.JButton" name="btnProfile">
                   <Properties>
+                      <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.RADConnectionPropertyEditor">
+                        <Connection code="view.SetyuIcon.USER" type="code"/>
+                      </Property>
+                      <Property name="iconTextGap" type="int" value="6"/>
                     <Property name="text" type="java.lang.String" value="Profile"/>
                     <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                       <Color blue="56" green="2b" red="12" type="rgb"/>
@@ -193,6 +205,10 @@
                 </Component>
                 <Component class="javax.swing.JButton" name="btnMenu">
                   <Properties>
+                      <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.RADConnectionPropertyEditor">
+                        <Connection code="view.SetyuIcon.MENU" type="code"/>
+                      </Property>
+                      <Property name="iconTextGap" type="int" value="6"/>
                     <Property name="text" type="java.lang.String" value="Menu"/>
                     <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                       <Color blue="56" green="2b" red="12" type="rgb"/>
@@ -213,6 +229,10 @@
                 </Component>
                 <Component class="javax.swing.JButton" name="btnAbout">
                   <Properties>
+                      <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.RADConnectionPropertyEditor">
+                        <Connection code="view.SetyuIcon.INFO" type="code"/>
+                      </Property>
+                      <Property name="iconTextGap" type="int" value="6"/>
                     <Property name="text" type="java.lang.String" value="About"/>
                     <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                       <Color blue="56" green="2b" red="12" type="rgb"/>
@@ -984,6 +1004,10 @@
           <SubComponents>
             <Component class="javax.swing.JButton" name="clearButton">
               <Properties>
+                      <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.RADConnectionPropertyEditor">
+                        <Connection code="view.SetyuIcon.RESET" type="code"/>
+                      </Property>
+                      <Property name="iconTextGap" type="int" value="6"/>
                 <Property name="text" type="java.lang.String" value="Clear"/>
                 <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                   <Color blue="56" green="2b" red="12" type="rgb"/>
@@ -1004,6 +1028,10 @@
             </Component>
             <Component class="javax.swing.JButton" name="btnsubmit">
               <Properties>
+                      <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.RADConnectionPropertyEditor">
+                        <Connection code="view.SetyuIcon.SEND" type="code"/>
+                      </Property>
+                      <Property name="iconTextGap" type="int" value="6"/>
                 <Property name="text" type="java.lang.String" value="Submit request"/>
                 <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                   <Color blue="6e" green="75" red="0" type="rgb"/>

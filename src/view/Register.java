@@ -23,6 +23,10 @@ public class Register extends JFrame {
     private static final java.util.logging.Logger logger=java.util.logging.Logger.getLogger(Register.class.getName());
     public Register() {
         initComponents();
+        SetyuIcon.USER.inside(jTextField4);
+        SetyuIcon.MAIL.inside(jTextField2);
+        SetyuIcon.LOCK.inside(jPasswordField2);
+        SetyuIcon.LOCK.inside(jPasswordField4);
         lblPrivacyPolicy.setOpaque(false);
         jPasswordField2.setToolTipText("Use 8 to 256 characters");
         btnSignupCustomer.setBackground(new java.awt.Color(0,119,111));

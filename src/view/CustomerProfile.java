@@ -8,6 +8,7 @@ public class CustomerProfile extends JFrame {
 
     CustomerProfile(ServiceRequest home, int id) {
         initComponents();
+        SetyuIcon.SEARCH.inside(txtSearch);
         txtSearch.setToolTipText("Search services by category and press Enter");
         txtSearch.getAccessibleContext().setAccessibleName("Search services");
         photo.setHorizontalAlignment(SwingConstants.CENTER);
@@ -95,6 +96,8 @@ public class CustomerProfile extends JFrame {
         links.setBackground(new java.awt.Color(255, 255, 255));
         links.setLayout(new java.awt.GridLayout(1, 3, 4, 4));
 
+        btnAbout.setIcon(view.SetyuIcon.INFO);
+        btnAbout.setIconTextGap(6);
         btnAbout.setText("About");
         btnAbout.setForeground(new java.awt.Color(18, 43, 86));
         btnAbout.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
@@ -102,6 +105,8 @@ public class CustomerProfile extends JFrame {
         btnAbout.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 14, 10, 14));
         links.add(btnAbout);
 
+        btnHome.setIcon(view.SetyuIcon.HOME);
+        btnHome.setIconTextGap(6);
         btnHome.setText("Home");
         btnHome.setForeground(new java.awt.Color(18, 43, 86));
         btnHome.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
@@ -109,6 +114,8 @@ public class CustomerProfile extends JFrame {
         btnHome.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 14, 10, 14));
         links.add(btnHome);
 
+        btnMenu.setIcon(view.SetyuIcon.MENU);
+        btnMenu.setIconTextGap(6);
         btnMenu.setText("Menu");
         btnMenu.setForeground(new java.awt.Color(18, 43, 86));
         btnMenu.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
@@ -174,6 +181,8 @@ public class CustomerProfile extends JFrame {
         photoActions.setBackground(new java.awt.Color(255, 255, 255));
         photoActions.setLayout(new java.awt.BorderLayout(3, 3));
 
+        upload.setIcon(view.SetyuIcon.UPLOAD);
+        upload.setIconTextGap(6);
         upload.setText("Upload photo");
         upload.setForeground(new java.awt.Color(255, 255, 255));
         upload.setBackground(new java.awt.Color(18, 43, 86));
@@ -182,6 +191,8 @@ public class CustomerProfile extends JFrame {
         upload.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 14, 10, 14));
         photoActions.add(upload, java.awt.BorderLayout.CENTER);
 
+        remove.setIcon(view.SetyuIcon.REMOVE);
+        remove.setIconTextGap(6);
         remove.setText("Remove");
         remove.setForeground(new java.awt.Color(0, 117, 110));
         remove.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
@@ -304,6 +315,8 @@ public class CustomerProfile extends JFrame {
         changes.setBackground(new java.awt.Color(255, 255, 255));
         changes.setLayout(new java.awt.GridLayout(1, 2, 12, 12));
 
+        cancel.setIcon(view.SetyuIcon.CLOSE);
+        cancel.setIconTextGap(6);
         cancel.setText("Cancel");
         cancel.setForeground(new java.awt.Color(18, 43, 86));
         cancel.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
@@ -311,6 +324,8 @@ public class CustomerProfile extends JFrame {
         cancel.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 14, 10, 14));
         changes.add(cancel);
 
+        save.setIcon(view.SetyuIcon.CHECK);
+        save.setIconTextGap(6);
         save.setText("Save profile");
         save.setForeground(new java.awt.Color(255, 255, 255));
         save.setBackground(new java.awt.Color(0, 117, 110));

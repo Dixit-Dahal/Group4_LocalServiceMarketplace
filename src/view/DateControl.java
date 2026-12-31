@@ -23,9 +23,11 @@ public final class DateControl {
         DateTimeFormatter format = birth
                 ? DateTimeFormatter.ofPattern("dd/MM/uuuu").withResolverStyle(ResolverStyle.STRICT)
                 : DateTimeFormatter.ISO_LOCAL_DATE;
-        JButton button = new JButton("▾");
+        JButton button = new JButton(SetyuIcon.CALENDAR);
         button.setName("calendar");
-        button.setFont(new Font("Dialog",Font.BOLD,11));
+        button.setContentAreaFilled(false);
+        button.setBorder(BorderFactory.createEmptyBorder(1,4,1,4));
+        button.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
         button.setForeground(new Color(0,117,110));
         button.setMargin(new Insets(0, 0, 0, 0));
         button.setToolTipText("Choose date (Alt+Down)");
@@ -34,13 +36,13 @@ public final class DateControl {
         Insets margin = field.getMargin();
         int width = Math.max(26, button.getPreferredSize().width);
         field.setMargin(new Insets(margin.top, margin.left, margin.bottom, width + 2));
-        field.setLayout(null);
-        field.add(button);
-        Runnable resize = () -> button.setBounds(field.getWidth()-width-1, 1, width, Math.max(0,field.getHeight()-2));
-        field.addComponentListener(new java.awt.event.ComponentAdapter() {
-            public void componentResized(java.awt.event.ComponentEvent e) { resize.run(); }
+        // Lay out the calendar during validation, including the very first paint.
+        field.setLayout(new FlowLayout() {
+            @Override public void layoutContainer(Container parent) {
+                button.setBounds(parent.getWidth()-width-1, 1, width, Math.max(0,parent.getHeight()-2));
+            }
         });
-        resize.run();
+        field.add(button);
         field.addPropertyChangeListener("enabled", e -> button.setEnabled(field.isEnabled()));
         field.registerKeyboardAction(e -> button.doClick(), KeyStroke.getKeyStroke("alt DOWN"), JComponent.WHEN_FOCUSED);
         button.addActionListener(e -> {

@@ -30,14 +30,7 @@ public class ServiceRequest extends JFrame {
         for(var button:new JButton[]{btnHome,btnProfile,btnAbout,btnMenu,clearButton,btnsubmit})
             button.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
         DateControl.attach(jComboBox1,false);
-        for(Component component:jComboBox1.getComponents()){
-            if(component instanceof JButton calendar){
-                calendar.setText("\u25bc");
-                calendar.setForeground(new Color(0,117,110));
-                calendar.setFont(new Font("Dialog",Font.BOLD,11));
-                calendar.setMargin(new Insets(0,0,0,0));
-            }
-        }
+        SetyuIcon.LOCATION.inside(bxLocation);
         jTextField4.registerKeyboardAction(this::jTextField4ActionPerformed,
             KeyStroke.getKeyStroke("control ENTER"),JComponent.WHEN_FOCUSED);
         cmbServiceCategory.setLabelFor(bxcategory);
@@ -75,6 +68,7 @@ public class ServiceRequest extends JFrame {
         editing=job;
         lblcreate.setText("Edit request #"+job.id());
         btnsubmit.setText("Save changes");
+        btnsubmit.setIcon(SetyuIcon.CHECK);
         clearButton.setText("Reset");
         btnHome.setToolTipText("Return to the main request form");
         btnProfile.setEnabled(false);
@@ -161,6 +155,8 @@ public class ServiceRequest extends JFrame {
         searchBar.setBorder(javax.swing.BorderFactory.createEmptyBorder(11, 12, 11, 12));
         searchBar.setLayout(new java.awt.BorderLayout(8, 8));
 
+        searchLabel.setIcon(view.SetyuIcon.SEARCH);
+        searchLabel.setIconTextGap(6);
         searchLabel.setText("Search");
         searchLabel.setForeground(new java.awt.Color(80, 100, 124));
         searchLabel.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
@@ -177,6 +173,8 @@ public class ServiceRequest extends JFrame {
         navigation.setBackground(new java.awt.Color(255, 255, 255));
         navigation.setBorder(javax.swing.BorderFactory.createEmptyBorder(4, 0, 4, 0));
 
+        btnHome.setIcon(view.SetyuIcon.HOME);
+        btnHome.setIconTextGap(6);
         btnHome.setText("Home");
         btnHome.setForeground(new java.awt.Color(18, 43, 86));
         btnHome.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
@@ -185,6 +183,8 @@ public class ServiceRequest extends JFrame {
         btnHome.addActionListener(this::btnHomeActionPerformed);
         navigation.add(btnHome);
 
+        btnProfile.setIcon(view.SetyuIcon.USER);
+        btnProfile.setIconTextGap(6);
         btnProfile.setText("Profile");
         btnProfile.setForeground(new java.awt.Color(18, 43, 86));
         btnProfile.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
@@ -193,6 +193,8 @@ public class ServiceRequest extends JFrame {
         btnProfile.addActionListener(this::btnProfileActionPerformed);
         navigation.add(btnProfile);
 
+        btnMenu.setIcon(view.SetyuIcon.MENU);
+        btnMenu.setIconTextGap(6);
         btnMenu.setText("Menu");
         btnMenu.setForeground(new java.awt.Color(18, 43, 86));
         btnMenu.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
@@ -201,6 +203,8 @@ public class ServiceRequest extends JFrame {
         btnMenu.addActionListener(this::btnMenuActionPerformed);
         navigation.add(btnMenu);
 
+        btnAbout.setIcon(view.SetyuIcon.INFO);
+        btnAbout.setIconTextGap(6);
         btnAbout.setText("About");
         btnAbout.setForeground(new java.awt.Color(18, 43, 86));
         btnAbout.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
@@ -422,6 +426,8 @@ public class ServiceRequest extends JFrame {
 
         buttons.setBackground(new java.awt.Color(255, 255, 255));
 
+        clearButton.setIcon(view.SetyuIcon.RESET);
+        clearButton.setIconTextGap(6);
         clearButton.setText("Clear");
         clearButton.setForeground(new java.awt.Color(18, 43, 86));
         clearButton.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
@@ -430,6 +436,8 @@ public class ServiceRequest extends JFrame {
         clearButton.addActionListener(this::clearButtonActionPerformed);
         buttons.add(clearButton);
 
+        btnsubmit.setIcon(view.SetyuIcon.SEND);
+        btnsubmit.setIconTextGap(6);
         btnsubmit.setText("Submit request");
         btnsubmit.setBackground(new java.awt.Color(0, 117, 110));
         btnsubmit.setForeground(new java.awt.Color(255, 255, 255));
@@ -481,14 +489,14 @@ public class ServiceRequest extends JFrame {
 
     private void btnMenuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnMenuActionPerformed
         JPopupMenu menu = new JPopupMenu();
-        menu.add("Services").addActionListener(e ->
+        menu.add(new JMenuItem("Services", SetyuIcon.SERVICES)).addActionListener(e ->
                 MarketView.attempt(this, () -> MarketView.discover(this, txtSearchServices.getText().strip())));
-        var mine = menu.add("My Requests");
+        var mine = menu.add(new JMenuItem("My Requests", SetyuIcon.LIST));
         mine.setEnabled(editing == null);
         mine.addActionListener(e -> showRequests(this));
         if (editing == null) {
             menu.addSeparator();
-            menu.add(userId > 0 ? "Sign out" : "Register").addActionListener(e -> returnToSignIn());
+            menu.add(new JMenuItem(userId > 0 ? "Sign out" : "Register", SetyuIcon.EXIT)).addActionListener(e -> returnToSignIn());
         }
         menu.show(btnMenu, 0, btnMenu.getHeight());
     }//GEN-LAST:event_btnMenuActionPerformed
