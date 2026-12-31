@@ -48,7 +48,6 @@ public class login extends javax.swing.JFrame {
         jLabel8 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setPreferredSize(new java.awt.Dimension(1487, 1058));
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
@@ -76,9 +75,11 @@ public class login extends javax.swing.JFrame {
         LoginButton.setText("Log in ");
         LoginButton.addActionListener(this::LoginButtonActionPerformed);
 
+        continueAsAdminButton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/user-gear.png"))); // NOI18N
         continueAsAdminButton.setText("Continue as an Admin");
         continueAsAdminButton.addActionListener(this::continueAsAdminButtonActionPerformed);
 
+        continueWithGoogleButton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/search (1).png"))); // NOI18N
         continueWithGoogleButton.setText("Continue with Google");
         continueWithGoogleButton.addActionListener(this::continueWithGoogleButtonActionPerformed);
 

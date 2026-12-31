@@ -1,22 +1,80 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
- */
 package view;
 
-/**
- *
- * @author shresthashreejen
- */
 public class filterpopup extends javax.swing.JPanel {
 
-    /**
-     * Creates new form filterpopup
-     */
+    private final controller.ServiceController serviceController =
+            new controller.ServiceController();
+    private String selectedCategory = "All";
+    private javax.swing.JToggleButton allButton;
+    private boolean applied = false;
+
     public filterpopup() {
         initComponents();
+        loadCategories();
+
+        jSlider1.setMinimum(0);
+        jSlider1.setMaximum(5000);
+        jSlider1.setValue(5000);
+        jSlider1.addChangeListener(e -> showPrice());
+        showPrice();
+
+        presetPanel.setVisible(false);
+        jPanel2.setVisible(false);
+        setPreferredSize(null);
     }
 
+    private void loadCategories() {
+        javax.swing.JPanel panel = new javax.swing.JPanel(
+                new java.awt.GridLayout(0, 3, 10, 10));
+        panel.setOpaque(false);
+        javax.swing.ButtonGroup group = new javax.swing.ButtonGroup();
+
+        java.util.List<String> names = new java.util.ArrayList<>();
+        names.add("All");
+        names.addAll(serviceController.getCategories());
+
+        for (String name : names) {
+            javax.swing.JToggleButton button = new javax.swing.JToggleButton(name);
+            button.addActionListener(e -> selectedCategory = name);
+            group.add(button);
+            panel.add(button);
+            if (name.equals("All")) {
+                allButton = button;
+                button.setSelected(true);
+            }
+        }
+
+        ((javax.swing.GroupLayout) getLayout()).replace(ButtonFitness, panel);
+        ButtonAll.setVisible(false);
+        ButtonPlumbing.setVisible(false);
+        ButtonElectrical.setVisible(false);
+        ButtonCleaning.setVisible(false);
+        ButtonTutoring.setVisible(false);
+        ButtonWeb.setVisible(false);
+    }
+
+    private void showPrice() {
+        int value = jSlider1.getValue();
+        lblPriceBadge.setText(value == jSlider1.getMaximum() ? "Any" : "Rs." + value);
+    }
+
+    public void clearApplied() {
+        applied = false;
+    }
+
+    public boolean isApplied() {
+        return applied;
+    }
+
+    public String getSelectedCategory() {
+        return selectedCategory;
+    }
+
+    public java.math.BigDecimal getMaxPrice() {
+        int value = jSlider1.getValue();
+        return java.math.BigDecimal.valueOf(
+                value == jSlider1.getMaximum() ? 99999999 : value);
+    }
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -26,6 +84,7 @@ public class filterpopup extends javax.swing.JPanel {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        filler1 = new javax.swing.Box.Filler(new java.awt.Dimension(0, 0), new java.awt.Dimension(0, 0), new java.awt.Dimension(32767, 32767));
         jPanel1 = new javax.swing.JPanel();
         resetB = new javax.swing.JButton();
         filterv = new javax.swing.JLabel();
@@ -37,14 +96,41 @@ public class filterpopup extends javax.swing.JPanel {
         RatingV = new javax.swing.JLabel();
         jSeparator4 = new javax.swing.JSeparator();
         resultB = new javax.swing.JButton();
+        ButtonAll = new javax.swing.JButton();
+        ButtonPlumbing = new javax.swing.JButton();
+        ButtonElectrical = new javax.swing.JButton();
+        ButtonCleaning = new javax.swing.JButton();
+        ButtonTutoring = new javax.swing.JButton();
+        ButtonWeb = new javax.swing.JButton();
+        ButtonFitness = new javax.swing.JButton();
+        RatingPanel = new javax.swing.JPanel();
+        bnstar1 = new javax.swing.JToggleButton();
+        bnstar2 = new javax.swing.JToggleButton();
+        bnstar3 = new javax.swing.JToggleButton();
+        bnstar4 = new javax.swing.JToggleButton();
+        bnstar5 = new javax.swing.JToggleButton();
+        jSlider1 = new javax.swing.JSlider();
+        priceHeaderPanel = new javax.swing.JPanel();
+        lblPriceBadge = new javax.swing.JLabel();
+        jPanel2 = new javax.swing.JPanel();
+        jLabel1 = new javax.swing.JLabel();
+        jLabel2 = new javax.swing.JLabel();
+        jLabel3 = new javax.swing.JLabel();
+        presetPanel = new javax.swing.JPanel();
+        btnUnder40 = new javax.swing.JToggleButton();
+        btnUnder85 = new javax.swing.JToggleButton();
+        btnAnyPrice = new javax.swing.JToggleButton();
 
         setBackground(new java.awt.Color(255, 255, 255));
         setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        setPreferredSize(new java.awt.Dimension(700, 380));
 
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel1.setPreferredSize(new java.awt.Dimension(300, 53));
 
         resetB.setForeground(new java.awt.Color(102, 102, 255));
         resetB.setText("Reset Filters");
+        resetB.addActionListener(this::resetBActionPerformed);
 
         filterv.setFont(new java.awt.Font("Helvetica", 1, 18)); // NOI18N
         filterv.setText("Filters");
@@ -59,6 +145,7 @@ public class filterpopup extends javax.swing.JPanel {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(resetB)
                 .addContainerGap())
+            .addComponent(jSeparator1, javax.swing.GroupLayout.Alignment.TRAILING)
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -67,7 +154,9 @@ public class filterpopup extends javax.swing.JPanel {
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(filterv, javax.swing.GroupLayout.DEFAULT_SIZE, 33, Short.MAX_VALUE)
                     .addComponent(resetB))
-                .addGap(14, 14, 14))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jSeparator1, javax.swing.GroupLayout.PREFERRED_SIZE, 3, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(5, 5, 5))
         );
 
         Category.setFont(new java.awt.Font("Helvetica", 1, 14)); // NOI18N
@@ -77,73 +166,370 @@ public class filterpopup extends javax.swing.JPanel {
         hour.setText("MAX PRICE / HOUR");
 
         RatingV.setFont(new java.awt.Font("Helvetica", 1, 14)); // NOI18N
-        RatingV.setText("MINIMUN RATING");
+        RatingV.setText("MINIMUM RATING");
 
         resultB.setBackground(new java.awt.Color(51, 102, 255));
         resultB.setFont(new java.awt.Font("Helvetica", 1, 14)); // NOI18N
         resultB.setForeground(new java.awt.Color(255, 255, 255));
         resultB.setText("Show Results");
+        resultB.addActionListener(this::resultBActionPerformed);
+
+        ButtonAll.setFont(new java.awt.Font("Helvetica Neue", 1, 13)); // NOI18N
+        ButtonAll.setText("All");
+
+        ButtonPlumbing.setFont(new java.awt.Font("Helvetica Neue", 1, 13)); // NOI18N
+        ButtonPlumbing.setText("Plumbing");
+
+        ButtonElectrical.setFont(new java.awt.Font("Helvetica Neue", 1, 13)); // NOI18N
+        ButtonElectrical.setText("Electrical");
+
+        ButtonCleaning.setFont(new java.awt.Font("Helvetica Neue", 1, 13)); // NOI18N
+        ButtonCleaning.setText("Cleaning");
+        ButtonCleaning.addActionListener(this::ButtonCleaningActionPerformed);
+
+        ButtonTutoring.setFont(new java.awt.Font("Helvetica Neue", 1, 13)); // NOI18N
+        ButtonTutoring.setText("Tutoring");
+        ButtonTutoring.addActionListener(this::ButtonTutoringActionPerformed);
+
+        ButtonWeb.setFont(new java.awt.Font("Helvetica Neue", 1, 13)); // NOI18N
+        ButtonWeb.setText("Web Desgin");
+
+        ButtonFitness.setFont(new java.awt.Font("Helvetica Neue", 1, 13)); // NOI18N
+        ButtonFitness.setText("Fitness");
+        ButtonFitness.addActionListener(this::ButtonFitnessActionPerformed);
+
+        RatingPanel.setBackground(new java.awt.Color(255, 255, 255));
+
+        bnstar1.setBackground(new java.awt.Color(255, 251, 235));
+        bnstar1.setForeground(new java.awt.Color(217, 119, 6));
+        bnstar1.setText("★");
+
+        bnstar2.setBackground(new java.awt.Color(255, 251, 235));
+        bnstar2.setForeground(new java.awt.Color(217, 119, 6));
+        bnstar2.setText("★");
+
+        bnstar3.setBackground(new java.awt.Color(255, 251, 235));
+        bnstar3.setForeground(new java.awt.Color(217, 119, 6));
+        bnstar3.setText("★");
+
+        bnstar4.setBackground(new java.awt.Color(255, 251, 235));
+        bnstar4.setForeground(new java.awt.Color(217, 119, 6));
+        bnstar4.setText("★");
+
+        bnstar5.setBackground(new java.awt.Color(255, 251, 235));
+        bnstar5.setForeground(new java.awt.Color(217, 119, 6));
+        bnstar5.setText("★");
+        bnstar5.addActionListener(this::bnstar5ActionPerformed);
+
+        javax.swing.GroupLayout RatingPanelLayout = new javax.swing.GroupLayout(RatingPanel);
+        RatingPanel.setLayout(RatingPanelLayout);
+        RatingPanelLayout.setHorizontalGroup(
+            RatingPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(RatingPanelLayout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(bnstar1)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(bnstar2)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(bnstar3)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(bnstar4)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(bnstar5))
+        );
+        RatingPanelLayout.setVerticalGroup(
+            RatingPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(RatingPanelLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(RatingPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(bnstar1)
+                    .addComponent(bnstar2)
+                    .addComponent(bnstar3)
+                    .addComponent(bnstar4)
+                    .addComponent(bnstar5))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+
+        jSlider1.setMaximum(150);
+        jSlider1.setMinimum(20);
+        jSlider1.setValue(150);
+        jSlider1.setMaximumSize(new java.awt.Dimension(32767, 36));
+        jSlider1.setPreferredSize(new java.awt.Dimension(260, 32));
+
+        priceHeaderPanel.setBackground(new java.awt.Color(255, 255, 255));
+
+        lblPriceBadge.setFont(new java.awt.Font("Helvetica Neue", 1, 13)); // NOI18N
+        lblPriceBadge.setForeground(new java.awt.Color(79, 70, 229));
+        lblPriceBadge.setText("$150+/hr");
+
+        javax.swing.GroupLayout priceHeaderPanelLayout = new javax.swing.GroupLayout(priceHeaderPanel);
+        priceHeaderPanel.setLayout(priceHeaderPanelLayout);
+        priceHeaderPanelLayout.setHorizontalGroup(
+            priceHeaderPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(priceHeaderPanelLayout.createSequentialGroup()
+                .addComponent(lblPriceBadge, javax.swing.GroupLayout.PREFERRED_SIZE, 57, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 12, Short.MAX_VALUE))
+        );
+        priceHeaderPanelLayout.setVerticalGroup(
+            priceHeaderPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, priceHeaderPanelLayout.createSequentialGroup()
+                .addGap(0, 12, Short.MAX_VALUE)
+                .addComponent(lblPriceBadge))
+        );
+
+        jPanel2.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel2.setForeground(new java.awt.Color(255, 255, 255));
+
+        jLabel1.setForeground(new java.awt.Color(148, 163, 184));
+        jLabel1.setText("$20");
+
+        jLabel2.setForeground(new java.awt.Color(148, 163, 184));
+        jLabel2.setText("$85");
+
+        jLabel3.setForeground(new java.awt.Color(148, 163, 184));
+        jLabel3.setText("$150+");
+
+        javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
+        jPanel2.setLayout(jPanel2Layout);
+        jPanel2Layout.setHorizontalGroup(
+            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addGap(15, 15, 15)
+                .addComponent(jLabel1)
+                .addGap(103, 103, 103)
+                .addComponent(jLabel2)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 104, Short.MAX_VALUE)
+                .addComponent(jLabel3)
+                .addGap(15, 15, 15))
+        );
+        jPanel2Layout.setVerticalGroup(
+            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel1)
+                    .addComponent(jLabel2)
+                    .addComponent(jLabel3))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+
+        presetPanel.setBackground(new java.awt.Color(255, 255, 255));
+        presetPanel.setMaximumSize(new java.awt.Dimension(32767, 44));
+
+        btnUnder40.setText("Under $40");
+
+        btnUnder85.setText("Under $85");
+        btnUnder85.addActionListener(this::btnUnder85ActionPerformed);
+
+        btnAnyPrice.setText("Any Price");
+        btnAnyPrice.addActionListener(this::btnAnyPriceActionPerformed);
+
+        javax.swing.GroupLayout presetPanelLayout = new javax.swing.GroupLayout(presetPanel);
+        presetPanel.setLayout(presetPanelLayout);
+        presetPanelLayout.setHorizontalGroup(
+            presetPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(presetPanelLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(btnUnder40)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(btnUnder85)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(btnAnyPrice)
+                .addContainerGap(12, Short.MAX_VALUE))
+        );
+        presetPanelLayout.setVerticalGroup(
+            presetPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, presetPanelLayout.createSequentialGroup()
+                .addContainerGap(7, Short.MAX_VALUE)
+                .addGroup(presetPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnUnder40)
+                    .addComponent(btnUnder85)
+                    .addComponent(btnAnyPrice))
+                .addContainerGap())
+        );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addComponent(jSeparator1)
-            .addComponent(jSeparator2, javax.swing.GroupLayout.Alignment.TRAILING)
+            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, 350, Short.MAX_VALUE)
             .addComponent(jSeparator3)
-            .addComponent(jSeparator4)
             .addGroup(layout.createSequentialGroup()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addGap(0, 0, Short.MAX_VALUE)
+                        .addComponent(jSeparator2, javax.swing.GroupLayout.PREFERRED_SIZE, 338, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(15, 15, 15)
-                        .addComponent(Category, javax.swing.GroupLayout.PREFERRED_SIZE, 103, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(17, 17, 17)
-                        .addComponent(hour))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(16, 16, 16)
-                        .addComponent(RatingV, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(33, 33, 33)
-                        .addComponent(resultB, javax.swing.GroupLayout.PREFERRED_SIZE, 248, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(47, Short.MAX_VALUE))
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                .addGroup(layout.createSequentialGroup()
+                                    .addGap(15, 15, 15)
+                                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                        .addComponent(ButtonFitness)
+                                        .addComponent(Category, javax.swing.GroupLayout.PREFERRED_SIZE, 88, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addGroup(layout.createSequentialGroup()
+                                            .addComponent(ButtonAll, javax.swing.GroupLayout.PREFERRED_SIZE, 49, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addGap(18, 18, 18)
+                                            .addComponent(ButtonPlumbing, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addGap(18, 18, 18)
+                                            .addComponent(ButtonElectrical))
+                                        .addGroup(layout.createSequentialGroup()
+                                            .addComponent(ButtonCleaning, javax.swing.GroupLayout.PREFERRED_SIZE, 84, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addGap(18, 18, 18)
+                                            .addComponent(ButtonTutoring)
+                                            .addGap(18, 18, 18)
+                                            .addComponent(ButtonWeb))))
+                                .addGroup(layout.createSequentialGroup()
+                                    .addContainerGap()
+                                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                        .addComponent(RatingPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addComponent(jSlider1, javax.swing.GroupLayout.PREFERRED_SIZE, 321, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addGroup(layout.createSequentialGroup()
+                                            .addGap(6, 6, 6)
+                                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                                .addGroup(layout.createSequentialGroup()
+                                                    .addGap(6, 6, 6)
+                                                    .addComponent(presetPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))))
+                                .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                                    .addGap(14, 14, 14)
+                                    .addComponent(hour)
+                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                    .addComponent(priceHeaderPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addGroup(layout.createSequentialGroup()
+                                .addGap(18, 18, 18)
+                                .addComponent(RatingV, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(layout.createSequentialGroup()
+                                .addContainerGap()
+                                .addComponent(jSeparator4, javax.swing.GroupLayout.PREFERRED_SIZE, 338, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addGap(0, 0, Short.MAX_VALUE)))
+                .addContainerGap())
+            .addGroup(layout.createSequentialGroup()
+                .addGap(46, 46, 46)
+                .addComponent(resultB, javax.swing.GroupLayout.PREFERRED_SIZE, 248, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(3, 3, 3)
+                .addComponent(Category, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jSeparator1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(ButtonAll)
+                    .addComponent(ButtonPlumbing)
+                    .addComponent(ButtonElectrical))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(ButtonCleaning)
+                    .addComponent(ButtonTutoring)
+                    .addComponent(ButtonWeb))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(ButtonFitness)
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(jSeparator2, javax.swing.GroupLayout.PREFERRED_SIZE, 15, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(hour, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(priceHeaderPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addComponent(jSlider1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(Category, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(129, 129, 129)
-                .addComponent(jSeparator2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
-                .addComponent(hour, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(105, 105, 105)
-                .addComponent(jSeparator3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
+                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(presetPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, Short.MAX_VALUE)
+                .addComponent(jSeparator3, javax.swing.GroupLayout.PREFERRED_SIZE, 3, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(RatingV, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 92, Short.MAX_VALUE)
-                .addComponent(jSeparator4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(RatingPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(34, 34, 34)
+                .addComponent(jSeparator4, javax.swing.GroupLayout.PREFERRED_SIZE, 5, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(57, 57, 57)
                 .addComponent(resultB, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(33, 33, 33))
+                .addGap(68, 68, 68))
         );
     }// </editor-fold>//GEN-END:initComponents
 
+    private void resetBActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_resetBActionPerformed
+        // TODO add your handling code here:
+                allButton.doClick();
+        jSlider1.setValue(jSlider1.getMaximum());
+    }//GEN-LAST:event_resetBActionPerformed
+
+    private void resultBActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_resultBActionPerformed
+        // TODO add your handling code here:
+                applied = true;
+        javax.swing.SwingUtilities.getWindowAncestor(this).dispose();
+    }//GEN-LAST:event_resultBActionPerformed
+
+    private void btnUnder85ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnUnder85ActionPerformed
+        // TODO add your handling code here:
+                applied = true;
+        javax.swing.SwingUtilities.getWindowAncestor(this).dispose();
+    }//GEN-LAST:event_btnUnder85ActionPerformed
+
+    private void btnAnyPriceActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAnyPriceActionPerformed
+        // TODO add your handling code here:
+        applied = true;
+        javax.swing.SwingUtilities.getWindowAncestor(this).dispose();
+    }//GEN-LAST:event_btnAnyPriceActionPerformed
+
+    private void bnstar5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bnstar5ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_bnstar5ActionPerformed
+
+    private void ButtonCleaningActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ButtonCleaningActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_ButtonCleaningActionPerformed
+
+    private void ButtonTutoringActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ButtonTutoringActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_ButtonTutoringActionPerformed
+
+    private void ButtonFitnessActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ButtonFitnessActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_ButtonFitnessActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton ButtonAll;
+    private javax.swing.JButton ButtonCleaning;
+    private javax.swing.JButton ButtonElectrical;
+    private javax.swing.JButton ButtonFitness;
+    private javax.swing.JButton ButtonPlumbing;
+    private javax.swing.JButton ButtonTutoring;
+    private javax.swing.JButton ButtonWeb;
     private javax.swing.JLabel Category;
+    private javax.swing.JPanel RatingPanel;
     private javax.swing.JLabel RatingV;
+    private javax.swing.JToggleButton bnstar1;
+    private javax.swing.JToggleButton bnstar2;
+    private javax.swing.JToggleButton bnstar3;
+    private javax.swing.JToggleButton bnstar4;
+    private javax.swing.JToggleButton bnstar5;
+    private javax.swing.JToggleButton btnAnyPrice;
+    private javax.swing.JToggleButton btnUnder40;
+    private javax.swing.JToggleButton btnUnder85;
+    private javax.swing.Box.Filler filler1;
     private javax.swing.JLabel filterv;
     private javax.swing.JLabel hour;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
     private javax.swing.JPanel jPanel1;
+    private javax.swing.JPanel jPanel2;
     private javax.swing.JSeparator jSeparator1;
     private javax.swing.JSeparator jSeparator2;
     private javax.swing.JSeparator jSeparator3;
     private javax.swing.JSeparator jSeparator4;
+    private javax.swing.JSlider jSlider1;
+    private javax.swing.JLabel lblPriceBadge;
+    private javax.swing.JPanel presetPanel;
+    private javax.swing.JPanel priceHeaderPanel;
     private javax.swing.JButton resetB;
     private javax.swing.JButton resultB;
     // End of variables declaration//GEN-END:variables

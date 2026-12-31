@@ -113,7 +113,7 @@ public class ProductPage extends javax.swing.JFrame {
         searchIcon.setIcon(new com.formdev.flatlaf.extras.FlatSVGIcon("view\\icons\\searchIcon.svg", 49, 54));
         searchIcon.setText("icon");
 
-        searchBar.setText("jTextField1");
+        searchBar.setText("Search");
 
         javax.swing.GroupLayout searchFieldLayout = new javax.swing.GroupLayout(searchField);
         searchField.setLayout(searchFieldLayout);
@@ -484,7 +484,7 @@ public class ProductPage extends javax.swing.JFrame {
             .addGroup(pageBackgroundLayout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(pageBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(navigationBar, javax.swing.GroupLayout.DEFAULT_SIZE, 1428, Short.MAX_VALUE)
+                    .addComponent(navigationBar, javax.swing.GroupLayout.PREFERRED_SIZE, 1428, Short.MAX_VALUE)
                     .addGroup(pageBackgroundLayout.createSequentialGroup()
                         .addGap(7, 7, 7)
                         .addGroup(pageBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
