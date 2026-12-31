@@ -183,7 +183,7 @@ public class CustomerProfile extends JFrame {
 
         upload.setIcon(view.SetyuIcon.UPLOAD);
         upload.setIconTextGap(6);
-        upload.setText("Upload photo");
+        upload.setText("Add Profile Photo");
         upload.setForeground(new java.awt.Color(255, 255, 255));
         upload.setBackground(new java.awt.Color(18, 43, 86));
         upload.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N

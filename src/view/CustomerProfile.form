@@ -389,7 +389,7 @@
                         <Connection code="view.SetyuIcon.UPLOAD" type="code"/>
                       </Property>
                       <Property name="iconTextGap" type="int" value="6"/>
-                        <Property name="text" type="java.lang.String" value="Upload photo"/>
+                        <Property name="text" type="java.lang.String" value="Add Profile Photo"/>
                         <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                           <Color blue="ff" green="ff" red="ff" type="rgb"/>
                         </Property>

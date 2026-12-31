@@ -284,3 +284,58 @@ SELECT COUNT(*) AS remaining_demo_users FROM users WHERE id IN (@customer,@worke
 SET @customer=NULL,@worker=NULL,@actor=NULL,@request=NULL,@listing=NULL,@run=NULL,@setyu_demo=NULL;
 Use localservicemarketplace;
 Show tables;
+
+
+
+select * from market_categories;
+
+describe provider_accounts;
+
+
+
+
+
+
+
+-- categories Table: 
+-- category_id	int	NO	PRI		auto_increment
+-- category_name	varchar(100)	NO	MUL		
+-- category_icon	varchar(255)	YES			
+-- parent_category_id	int	YES	MUL
+
+-- products Table:
+-- product_id	int	NO	PRI		auto_increment
+-- product_title	varchar(150)	NO			
+-- product_description	text	YES			
+-- product_image	varchar(255)	YES			
+-- product_price	decimal(10,2)	YES			
+-- product_rating	decimal(3,2)	YES
+
+-- reviews Table:
+-- review_id	int	NO	PRI		auto_increment
+-- service_id	int	NO	MUL		
+-- user_id	int	NO			
+-- rating	int	NO			
+-- review_title	varchar(150)	YES			
+-- review_comment	text	YES			
+-- created_at	timestamp	YES		CURRENT_TIMESTAMP	DEFAULT_GENERATED
+
+-- services Table:
+-- service_id	int	NO	PRI		auto_increment
+-- provider_id	int	NO	MUL		
+-- service_title	varchar(150)	NO			
+-- service_description	text	NO			
+-- service_category	varchar(100)	NO			
+-- service_price	decimal(10,2)	NO			
+-- service_image	varchar(255)	YES			
+-- status	enum('Active','Inactive')	YES		Active	
+-- created_at	timestamp	YES		CURRENT_TIMESTAMP	DEFAULT_GENERATED
+-- updated_at	timestamp	YES		CURRENT_TIMESTAMP	DEFAULT_GENERATED on update CURRENT_TIMESTAMP
+-- category_id	int	YES	MUL
+
+
+-- users table:
+-- 
+
+describe market_categories;
+describe users;

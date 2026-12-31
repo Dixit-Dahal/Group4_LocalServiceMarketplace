@@ -6,7 +6,7 @@ import java.awt.*;
 import java.awt.event.*;
 import java.io.*;
 import java.time.*;
-import javax.imageio.ImageIO;
+
 import javax.swing.*;
 import view.DateControl;
 import view.Register;
@@ -20,12 +20,15 @@ public final class ProfileController {
     private final JLabel name, preview;
     private final int id;
     private byte[] photo;
+    private final JButton upload, remove;
     private Profile saved;
 
     public ProfileController(JFrame frame, ServiceRequest home, int id, JTextField[] fields, JLabel name, JLabel preview,
                    JTextField search, JButton upload, JButton remove, JButton save, JButton cancel,
                    JButton about, JButton menu, JButton back) {
         this.frame=frame;
+        this.upload=upload;
+        this.remove=remove;
         this.home=home;
         this.id=id;
         this.fields=fields;
@@ -116,40 +119,23 @@ public final class ProfileController {
         catch (java.sql.SQLException ex) {message("Could not confirm the save. Check your database and reopen the profile.");}
     }
     private void refreshPhoto() {
-        int side=preview==name?24:70;
-        preview.setIcon(photo==null?null:new ImageIcon(new ImageIcon(photo).getImage().getScaledInstance(side,side,Image.SCALE_SMOOTH)));
-        if(preview!=name) preview.setText(photo==null?"No Photo":"");
+        upload.setText(photo==null?"Add Profile Photo":"Change Profile Photo");
+        remove.setEnabled(photo!=null);
+        preview.setIcon(null);
+        if (preview!=name) preview.setText(photo==null?"No Photo":"");
+        if (photo!=null) {
+            try {
+                preview.setIcon(new ImageIcon(Avatar.circle(Avatar.decode(photo),preview==name?24:70)));
+            } catch(IOException | RuntimeException badImage) {
+                if (preview!=name) preview.setText("No preview");
+            }
+        }
     }
     private void upload() {
-        JFileChooser picker=new JFileChooser();
-        picker.setFileFilter(new javax.swing.filechooser.FileNameExtensionFilter("PNG or JPEG","png","jpg","jpeg"));
-        if (picker.showOpenDialog(frame)!=JFileChooser.APPROVE_OPTION) return;
-        try {
-            photo=thumbnail(picker.getSelectedFile());
+        byte[] selected=new PhotoEditor(frame,CameraWorker::new).edit(photo!=null);
+        if (selected!=null) {
+            photo=selected;
             refreshPhoto();
-        } catch(IOException | RuntimeException ex) {message("Choose a valid PNG or JPEG up to 5 MB and 16 megapixels.");}
-    }
-    static byte[] thumbnail(File file) throws IOException {
-        if(file.length()>5*1024*1024) throw new IOException();
-        try(var input=ImageIO.createImageInputStream(file)) {
-            if(input==null) throw new IOException();
-            var readers=ImageIO.getImageReaders(input);
-            if(!readers.hasNext()) throw new IOException();
-            var reader=readers.next();
-            try {
-                reader.setInput(input);
-                if(!reader.getFormatName().matches("(?i)jpeg|png") || (long)reader.getWidth(0)*reader.getHeight(0)>16000000) throw new IOException();
-                var source=reader.read(0);
-                int side=Math.min(source.getWidth(),source.getHeight());
-                var crop=source.getSubimage((source.getWidth()-side)/2,(source.getHeight()-side)/2,side,side);
-                var small=new java.awt.image.BufferedImage(160,160,java.awt.image.BufferedImage.TYPE_INT_ARGB);
-                Graphics2D g=small.createGraphics();
-                g.setRenderingHint(RenderingHints.KEY_INTERPOLATION,RenderingHints.VALUE_INTERPOLATION_BILINEAR);
-                g.drawImage(crop,0,0,160,160,null);g.dispose();
-                var out=new ByteArrayOutputStream();
-                ImageIO.write(small,"png",out);
-                return out.toByteArray();
-            } finally {reader.dispose();}
         }
     }
     private boolean canLeave() {
