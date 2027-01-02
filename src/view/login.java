@@ -79,7 +79,7 @@ public class login extends javax.swing.JFrame {
         continueAsAdminButton.setText("Continue as an Admin");
         continueAsAdminButton.addActionListener(this::continueAsAdminButtonActionPerformed);
 
-        continueWithGoogleButton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/search (1).png"))); // NOI18N
+        continueWithGoogleButton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/search.png"))); // NOI18N
         continueWithGoogleButton.setText("Continue with Google");
         continueWithGoogleButton.addActionListener(this::continueWithGoogleButtonActionPerformed);
 
@@ -169,7 +169,7 @@ public class login extends javax.swing.JFrame {
 
         getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(580, 210, 400, 490));
 
-        jLabel8.setIcon(new javax.swing.ImageIcon(getClass().getResource("/view/loginBackground.JPG"))); // NOI18N
+        jLabel8.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/loginBackground.JPG"))); // NOI18N
         getContentPane().add(jLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1550, 1058));
 
         pack();
