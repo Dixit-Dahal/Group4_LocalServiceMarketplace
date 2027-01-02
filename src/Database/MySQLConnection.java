@@ -2,6 +2,7 @@ package Database;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
+import java.sql.SQLException;
 
 public class MySQLConnection implements DatabaseConnection {
 
@@ -10,7 +11,11 @@ public class MySQLConnection implements DatabaseConnection {
         try {
             String database = "LocalServiceMarketplace";
             String username = "root";
-            String password = "password";
+            String password = System.getenv("LOCAL_SERVICE_DB_PASSWORD");
+
+            if (password == null || password.isBlank()) {
+                throw new SQLException("Database password environment variable is missing.");
+            }
 
             Connection connection = DriverManager.getConnection(
                     "jdbc:mysql://localhost:3306/" + database,
