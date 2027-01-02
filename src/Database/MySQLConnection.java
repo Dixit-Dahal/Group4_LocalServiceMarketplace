@@ -13,9 +13,9 @@ public class MySQLConnection implements DataConnection{
     @Override
     public Connection openConnection() {
         try{
-            String Database = "setyu_db";
+            String Database = "setyu";
             String username = "root";
-            String password = "12345678";
+            String password = System.getenv("SETYU_DB_PASSWORD");
             
             Connection connection;
             connection = DriverManager.getConnection(
