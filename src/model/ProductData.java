@@ -11,6 +11,8 @@ import java.math.BigDecimal;
 public class ProductData {
       // Product attributes
     private int productId;
+    private int providerId;
+    private Integer categoryId;
     private String title;
     private String description;
     private String imagePath;
@@ -81,5 +83,21 @@ public class ProductData {
 
     public void setRating(Double rating) {
         this.rating = rating;
+    }
+    
+    public int getProviderId() {
+        return providerId;
+    }
+
+    public void setProviderId(int providerId) {
+        this.providerId = providerId;
+    }
+
+    public Integer getCategoryId() {
+        return categoryId;
+    }
+
+    public void setCategoryId(Integer categoryId) {
+        this.categoryId = categoryId;
     }
 }

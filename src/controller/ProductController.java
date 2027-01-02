@@ -19,9 +19,11 @@ import java.math.BigDecimal;
 public class ProductController {
     private final ServiceDAO serviceDAO = new ServiceDAO();
     private final ProductPage productPage;
+    private final int customerId;
 
-    public ProductController(ProductPage productPage) {
+    public ProductController(ProductPage productPage, int customerId) {
         this.productPage = productPage;
+        this.customerId = customerId;
     }
 
     // Retrieves a service using its unique ID.
@@ -120,6 +122,8 @@ public class ProductController {
         ProductData product = new ProductData();
 
         product.setProductId(service.getServiceId());
+        product.setProviderId(service.getProviderId());
+        product.setCategoryId(service.getCategoryId());
         product.setTitle(service.getServiceTitle());
         product.setDescription(service.getServiceDescription());
         

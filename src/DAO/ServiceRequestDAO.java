@@ -12,6 +12,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Types;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -28,7 +29,81 @@ import java.util.Map;
 public class ServiceRequestDAO {
 
     private final MySQLConnection mySQL = new MySQLConnection();
+    
+    public int createBooking(
+            int customerId,
+            int providerId,
+            int categoryId,
+            String serviceName,
+            String description,
+            BigDecimal budget,
+            String location,
+            java.sql.Date preferredDate,
+            java.sql.Time preferredTime) {
 
+        String sql = "INSERT INTO service_requests "
+                + "(customer_id, category_id, service_name, description, "
+                + "budget, location, preferred_date, preferred_time, "
+                + "status, accepted_provider_id) "
+                + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'OPEN', ?)";
+
+        try (Connection con = mySQL.openConnection()) {
+
+            if (con == null) {
+                return 0;
+            }
+
+            try (PreparedStatement ps = con.prepareStatement(
+                    sql, PreparedStatement.RETURN_GENERATED_KEYS)) {
+
+                ps.setInt(1, customerId);
+                ps.setInt(2, categoryId);
+                ps.setString(3, serviceName);
+                ps.setString(4, description);
+
+                if (budget != null) {
+                    ps.setBigDecimal(5, budget);
+                } else {
+                    ps.setNull(5, Types.DECIMAL);
+                }
+
+                ps.setString(6, location);
+
+                if (preferredDate != null) {
+                    ps.setDate(7, preferredDate);
+                } else {
+                    ps.setNull(7, Types.DATE);
+                }
+
+                if (preferredTime != null) {
+                    ps.setTime(8, preferredTime);
+                } else {
+                    ps.setNull(8, Types.TIME);
+                }
+
+                ps.setInt(9, providerId);
+
+                int affectedRows = ps.executeUpdate();
+
+                if (affectedRows == 0) {
+                    return 0;
+                }
+
+                try (ResultSet keys = ps.getGeneratedKeys()) {
+                    if (keys.next()) {
+                        return keys.getInt(1);
+                    }
+                }
+            }
+
+        } catch (SQLException e) {
+            System.out.println(
+                    "Error creating booking: " + e.getMessage());
+        }
+
+        return 0;
+    }
+    
     // Retrieves all bookings assigned to a provider.
     public List<ServiceRequest> getAllBookingsByProviderId(int providerId) {
 
