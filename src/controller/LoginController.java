@@ -4,8 +4,7 @@ import DAO.UserDAO;
 import java.awt.Window;
 import javax.swing.JOptionPane;
 import model.User;
-//import view.CustomerDiscoveryPage;
-//import view.Register;
+import view.CustomerDiscoveryPage;
 
 public class LoginController {
 
@@ -31,8 +30,9 @@ public class LoginController {
                     "Login Status",
                     JOptionPane.INFORMATION_MESSAGE
             );
-//            loginWindow.dispose();
-//            new CustomerDiscoveryPage().setVisible(true);
+            loginWindow.dispose();
+            new CustomerDiscoveryPage(user.getId()).setVisible(true);
+            
         } else {
             JOptionPane.showMessageDialog(
                     loginWindow,
@@ -136,7 +136,7 @@ public class LoginController {
 
                     User user = userDAO.findGoogleUserByEmail(cleanEmail);
 
-                    if (user != null) {
+                    if (user != null && "CUSTOMER".equalsIgnoreCase(user.getRole())) {
 
                         JOptionPane.showMessageDialog(
                                 loginWindow,
@@ -145,9 +145,9 @@ public class LoginController {
                                 "Login Successful",
                                 JOptionPane.INFORMATION_MESSAGE
                         );
-
-                        // TODO: Connect customer dashboard navigation.
-                        // loginWindow.dispose();
+                        
+                         loginWindow.dispose();
+                         new CustomerDiscoveryPage(user.getId()).setVisible(true);
 
                     } else {
 
@@ -177,12 +177,19 @@ public class LoginController {
 
     // 5. "Sign up" button
     public void openRegister(Window loginWindow) {
-        // 5. "Sign up" button
-        JOptionPane.showMessageDialog(
-                loginWindow,
-                "Registration page is currently being built by another team member.",
-                "Sign Up",
-                JOptionPane.INFORMATION_MESSAGE
+
+        view.Register registerWindow = new view.Register();
+
+        RegisterController registerController = new RegisterController(
+                registerWindow,
+                () -> {
+                    registerWindow.dispose();
+                    loginWindow.setVisible(true);
+                },
+                loginWindow::dispose
         );
+
+        loginWindow.setVisible(false);
+        registerController.open();
     }
 }

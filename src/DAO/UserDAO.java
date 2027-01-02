@@ -65,7 +65,63 @@ public class UserDAO {
             return null;
         }
     }
+    
+    public User registerUser(
+            String fullName,
+            String email,
+            char[] password,
+            String role
+    ) throws SQLException, GeneralSecurityException {
 
+        if (!"CUSTOMER".equals(role) && !"PROVIDER".equals(role)) {
+            throw new IllegalArgumentException("Invalid registration role.");
+        }
+
+        String sql = "INSERT INTO users "
+                   + "(full_name, email, password_hash, role) "
+                   + "VALUES (?, ?, ?, ?)";
+
+        String passwordHash = PasswordUtils.hashPassword(
+                new String(password)
+        );
+
+        try (Connection connection = database.openConnection()) {
+
+            if (connection == null) {
+                throw new SQLException("Database connection failed.");
+            }
+
+            try (PreparedStatement statement = connection.prepareStatement(
+                    sql, PreparedStatement.RETURN_GENERATED_KEYS)) {
+
+                statement.setString(1, fullName.trim());
+                statement.setString(2, email.trim().toLowerCase());
+                statement.setString(3, passwordHash);
+                statement.setString(4, role);
+
+                int affectedRows = statement.executeUpdate();
+
+                if (affectedRows == 0) {
+                    throw new SQLException("Account creation failed.");
+                }
+
+                try (ResultSet keys = statement.getGeneratedKeys()) {
+
+                    if (keys.next()) {
+                        return new User(
+                                keys.getInt(1),
+                                email.trim().toLowerCase(),
+                                null,
+                                role
+                        );
+                    }
+                }
+            }
+        }
+
+        throw new SQLException("Account created, but user ID was not returned.");
+    }
+    
     public boolean emailExists(String email) {
 
         String sql = "SELECT 1 FROM users WHERE LOWER(email) = ?";
