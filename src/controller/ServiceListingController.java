@@ -23,11 +23,21 @@ import view.ProductPage;
 public class ServiceListingController {
     
     
-    private final ServiceController serviceController =
-            new ServiceController();
+    private final ServiceController serviceController;
+    private final CategoryController categoryController;
+    
+    private final int customerId;
 
-    private final CategoryController categoryController =
-            new CategoryController();
+    
+    public ServiceListingController() {
+        this(0);
+    }
+
+    public ServiceListingController(int customerId) {
+        this.customerId = customerId;
+        this.serviceController = new ServiceController();
+        this.categoryController = new CategoryController();
+    }
 
     public List<ServiceData> getAllActiveServices() {
         return serviceController.getAllActiveServices();
@@ -146,7 +156,7 @@ public class ServiceListingController {
         ProductPage productPage = new ProductPage();
 
         ProductController productController =
-                new ProductController(productPage);
+                new ProductController(productPage, customerId);
 
         productController.loadProduct(serviceId);
 

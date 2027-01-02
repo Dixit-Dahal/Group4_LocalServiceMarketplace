@@ -722,7 +722,7 @@ public class ProductPage extends javax.swing.JFrame {
 
             ProductPage page = new ProductPage();
 
-            ProductController controller = new ProductController(page);
+            ProductController controller = new ProductController(page, 0);
 
             page.setVisible(true);
             

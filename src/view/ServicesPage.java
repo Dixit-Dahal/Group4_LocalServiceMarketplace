@@ -35,15 +35,19 @@ public class ServicesPage extends javax.swing.JFrame {
     private Icon toggleOnIcon;
     private Icon toggleOffIcon;
 
-    // Temporary provider ID for backend testing.
-    private final int currentProviderId = 1;
+    private final int currentProviderId;
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(ServicesPage.class.getName());
 
     /**
      * Creates new form ServicesPage
      */
-    public ServicesPage() {
+    public ServicesPage(){
+        this(1);    // Retain standalone testing support.
+    }
+    
+    public ServicesPage(int providerId) {
+        this.currentProviderId = providerId;
         initComponents();
         
         pageController.loadCategories(

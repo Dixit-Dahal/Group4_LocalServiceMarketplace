@@ -29,8 +29,10 @@ import view.ServiceListingPage;
 public class CustomerDiscoveryPageController {
     
     private final CustomerDiscoveryController discoveryController;
+    private final int customerId;
 
-    public CustomerDiscoveryPageController() {
+    public CustomerDiscoveryPageController(int customerId) {
+        this.customerId = customerId;
         discoveryController = new CustomerDiscoveryController();
     }
     
@@ -160,7 +162,8 @@ public class CustomerDiscoveryPageController {
                 
                     new ServiceListingPage(
                             category.getCategoryName(),
-                            category.getCategoryId()
+                            category.getCategoryId(),
+                            customerId
                     ).setVisible(true);
             
                     java.awt.Window window =
@@ -329,7 +332,7 @@ public class CustomerDiscoveryPageController {
         ProductPage productPage = new ProductPage();
 
         ProductController productController =
-                new ProductController(productPage);
+        new ProductController(productPage, customerId);
 
         productController.loadProduct(serviceId);
 

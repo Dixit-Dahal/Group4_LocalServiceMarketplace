@@ -12,8 +12,7 @@ public class ServiceListingPage extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(ServiceListingPage.class.getName());
 
-    private final controller.ServiceListingController listingController =
-        new controller.ServiceListingController();
+    private final controller.ServiceListingController listingController;
     
     /**
      * Creates new form ServiceListingPage
@@ -21,14 +20,19 @@ public class ServiceListingPage extends javax.swing.JFrame {
     
     public ServiceListingPage() {
         initComponents();
+        listingController = new controller.ServiceListingController();
     }
     
     public ServiceListingPage(
             String title,
-            int categoryId) {
+            int categoryId,
+            int customerId) {
 
         initComponents();
 
+        listingController =
+                new controller.ServiceListingController(customerId);
+    
         listingController.loadListingPage(
             title,
             categoryId,
@@ -269,7 +273,7 @@ public class ServiceListingPage extends javax.swing.JFrame {
 
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(() -> {
-            new ServiceListingPage("Plumbing Services", 1).setVisible(true);
+            new ServiceListingPage("Plumbing Services", 1, 0).setVisible(true);
         });
     }
 

@@ -16,34 +16,34 @@ import controller.CustomerDiscoveryPageController;
 public class CustomerDiscoveryPage extends javax.swing.JFrame {
     
     private final CustomerDiscoveryController discoveryController =
-            new CustomerDiscoveryController();
-    private final CustomerDiscoveryPageController pageController =
-        new CustomerDiscoveryPageController();
+        new CustomerDiscoveryController();
+
+    private final CustomerDiscoveryPageController pageController;
+
+    private final int customerId;
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(CustomerDiscoveryPage.class.getName());
 
     /**
      * Creates new form CustomerDiscoveryPage
      */
-    public CustomerDiscoveryPage() {
+    public CustomerDiscoveryPage(int customerId) {
+        this.customerId = customerId;
+
         initComponents();
 
-//      setSize(1440, 1024);
-//      setResizable(false);
-//      setLocationRelativeTo(null);
-//
-    
+        pageController = new CustomerDiscoveryPageController(customerId);
+
         pageController.loadServices(
             bestDealsCardsPanel,
             topRatedCardsPanel
         );
 
         pageController.loadCategorySections(
-            categorySectionsPanel, 
+            categorySectionsPanel,
             mainPanel
         );
     }
-
 
     
     /**
@@ -252,13 +252,13 @@ public class CustomerDiscoveryPage extends javax.swing.JFrame {
 
     private void viewAllTopRatedActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_viewAllTopRatedActionPerformed
        
-        new ServiceListingPage("Top Rated", 0).setVisible(true);
+        new ServiceListingPage("Top Rated", 0, customerId).setVisible(true);
         this.dispose();
     }//GEN-LAST:event_viewAllTopRatedActionPerformed
 
     private void viewAllBestDealsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_viewAllBestDealsActionPerformed
         
-        new ServiceListingPage("Best Deals", 0).setVisible(true);
+        new ServiceListingPage("Best Deals", 0, customerId).setVisible(true);
         this.dispose();
     }//GEN-LAST:event_viewAllBestDealsActionPerformed
 
@@ -300,7 +300,7 @@ public class CustomerDiscoveryPage extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new CustomerDiscoveryPage().setVisible(true));
+        java.awt.EventQueue.invokeLater(() -> new CustomerDiscoveryPage(0).setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
