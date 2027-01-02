@@ -43,6 +43,14 @@ public class CustomerDiscoveryPage extends javax.swing.JFrame {
             categorySectionsPanel,
             mainPanel
         );
+        
+        new controller.NavigationController(
+                this,
+                customerId,
+                "CUSTOMER",
+                homeButton,
+                menuButton
+        );
     }
 
     

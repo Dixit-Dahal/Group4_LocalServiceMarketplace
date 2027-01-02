@@ -5,6 +5,7 @@ import java.awt.Window;
 import javax.swing.JOptionPane;
 import model.User;
 import view.CustomerDiscoveryPage;
+import view.ServicesPage;
 
 public class LoginController {
 
@@ -31,7 +32,18 @@ public class LoginController {
                     JOptionPane.INFORMATION_MESSAGE
             );
             loginWindow.dispose();
-            new CustomerDiscoveryPage(user.getId()).setVisible(true);
+            if ("CUSTOMER".equalsIgnoreCase(user.getRole())) {
+                new CustomerDiscoveryPage(user.getId()).setVisible(true);
+            } else if ("PROVIDER".equalsIgnoreCase(user.getRole())) {
+                new ServicesPage(user.getId()).setVisible(true);
+            } else {
+                JOptionPane.showMessageDialog(
+                        null,
+                        "Your account has an unsupported role.",
+                        "Login Error",
+                        JOptionPane.ERROR_MESSAGE
+                );
+}
             
         } else {
             JOptionPane.showMessageDialog(
@@ -123,7 +135,7 @@ public class LoginController {
     }
         
     // 4. "Continue with Google" button
-        public void handleGoogleLogin(Window loginWindow) {
+    public void handleGoogleLogin(Window loginWindow) {
 
         GoogleAuthController googleAuth = new GoogleAuthController();
 
@@ -136,7 +148,7 @@ public class LoginController {
 
                     User user = userDAO.findGoogleUserByEmail(cleanEmail);
 
-                    if (user != null && "CUSTOMER".equalsIgnoreCase(user.getRole())) {
+                    if (user != null) {
 
                         JOptionPane.showMessageDialog(
                                 loginWindow,
@@ -145,9 +157,23 @@ public class LoginController {
                                 "Login Successful",
                                 JOptionPane.INFORMATION_MESSAGE
                         );
-                        
-                         loginWindow.dispose();
-                         new CustomerDiscoveryPage(user.getId()).setVisible(true);
+
+                        loginWindow.dispose();
+
+                        if ("CUSTOMER".equalsIgnoreCase(user.getRole())) {
+                            new CustomerDiscoveryPage(user.getId()).setVisible(true);
+
+                        } else if ("PROVIDER".equalsIgnoreCase(user.getRole())) {
+                            new ServicesPage(user.getId()).setVisible(true);
+
+                        } else {
+                            JOptionPane.showMessageDialog(
+                                    null,
+                                    "Your account has an unsupported role.",
+                                    "Login Error",
+                                    JOptionPane.ERROR_MESSAGE
+                            );
+                        }
 
                     } else {
 

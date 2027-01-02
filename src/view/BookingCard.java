@@ -15,14 +15,29 @@ public class BookingCard extends javax.swing.JPanel {
 
     private ServiceRequest request;
     private Runnable onCompleteAction;
+    private Runnable onAcceptAction;
+    private javax.swing.JButton acceptBookingButton;
 
     public BookingCard() {
         initComponents();
     }
 
     // Constructor for dynamically creating booking cards.
-    public BookingCard(ServiceRequest request) {
+       public BookingCard(ServiceRequest request) {
         initComponents();
+
+        acceptBookingButton = new javax.swing.JButton("Accept Booking");
+        acceptBookingButton.setBackground(new java.awt.Color(40, 140, 90));
+        acceptBookingButton.setForeground(java.awt.Color.WHITE);
+        acceptBookingButton.setFont(new java.awt.Font("Segoe UI", 1, 13));
+        acceptBookingButton.setFocusable(false);
+        acceptBookingButton.setCursor(
+                new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR)
+        );
+
+        add(acceptBookingButton,
+                new org.netbeans.lib.awtextra.AbsoluteConstraints(950, 65, 200, 40));
+
         setBookingData(request);
     }
 
@@ -117,7 +132,11 @@ public class BookingCard extends javax.swing.JPanel {
     // Show completion button only for confirmed bookings.
     completeBookingButton.setVisible(
             "ACCEPTED".equalsIgnoreCase(status)
-    );
+        );
+    
+    acceptBookingButton.setVisible(
+                "OPEN".equalsIgnoreCase(status)
+        );
     }
     // Allows the controller to define the completion action.
     public void setOnCompleteAction(Runnable action) {
@@ -127,6 +146,17 @@ public class BookingCard extends javax.swing.JPanel {
         completeBookingButton.addActionListener(e -> {
             if (onCompleteAction != null) {
                 onCompleteAction.run();
+            }
+        });
+    }
+    
+    public void setOnAcceptAction(Runnable action) {
+
+        this.onAcceptAction = action;
+
+        acceptBookingButton.addActionListener(e -> {
+            if (onAcceptAction != null) {
+                onAcceptAction.run();
             }
         });
     }

@@ -12,14 +12,6 @@ import javax.swing.JOptionPane;
 import model.ServiceRequest;
 import view.ManageBookings;
 
-/**
- *
- * @author Kael
- */
-/**
- *
- * @author Kael
- */
 public class ProviderBookingController {
 
     private final int providerId;
@@ -50,8 +42,12 @@ public class ProviderBookingController {
         List<ServiceRequest> cancelledBookings =
                 requestDAO.getCancelledBookingsByProviderId(providerId);
 
-        view.displayAllBookings(allBookings, this::confirmCompletion);
-
+        view.displayAllBookings(
+                allBookings,
+                this::confirmCompletion,
+                this::confirmAcceptance
+        );
+        
         view.displayActiveBookings(activeBookings, this::confirmCompletion);
 
         view.displayCompletedBookings(completedBookings);
@@ -115,6 +111,41 @@ public class ProviderBookingController {
             }
 
             // Refresh all tabs, statistics, and charts.
+            loadBookings();
+        }
+    }
+    
+    // Asks the provider to confirm before accepting a booking.
+    private void confirmAcceptance(ServiceRequest request) {
+
+        int choice = JOptionPane.showConfirmDialog(
+                view,
+                "Do you want to accept this booking request?",
+                "Confirm Booking Acceptance",
+                JOptionPane.YES_NO_OPTION
+        );
+
+        if (choice == JOptionPane.YES_OPTION) {
+
+            boolean success = requestDAO.acceptBooking(
+                    request.getRequestId(),
+                    providerId
+            );
+
+            if (success) {
+                JOptionPane.showMessageDialog(
+                        view,
+                        "Booking accepted successfully."
+                );
+            } else {
+                JOptionPane.showMessageDialog(
+                        view,
+                        "Unable to accept this booking. It may already have been processed or may not belong to your account.",
+                        "Update Failed",
+                        JOptionPane.ERROR_MESSAGE
+                );
+            }
+
             loadBookings();
         }
     }

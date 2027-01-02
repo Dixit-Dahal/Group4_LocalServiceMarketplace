@@ -50,6 +50,35 @@ public class ServicesPage extends javax.swing.JFrame {
         this.currentProviderId = providerId;
         initComponents();
         
+        MyProfileButton.setText("My Profile");
+        MyProfileButton.addActionListener(evt -> {
+            ManageProviderExperience experiencePage =
+                    new ManageProviderExperience(currentProviderId);
+            experiencePage.setVisible(true);
+            dispose();
+        });
+        MyServicesButton.setText("My Services");
+        MyServicesButton.addActionListener(evt -> {
+            ManageProviderSkills skillsPage =
+                    new ManageProviderSkills(currentProviderId);
+            skillsPage.setVisible(true);
+            dispose();
+        });
+        SettingsButton.setText("Settings");
+        LogoutButton.setText("Logout");
+
+        javax.swing.JMenuItem manageBookingsItem =
+                new javax.swing.JMenuItem("Manage Bookings");
+
+        popupMenu.addSeparator();
+        popupMenu.add(manageBookingsItem);
+
+        manageBookingsItem.addActionListener(evt -> {
+            ManageBookings bookingsView = new ManageBookings(currentProviderId);
+            bookingsView.setVisible(true);
+            dispose();
+        });
+        
         pageController.loadCategories(
         serviceCategorySelectionMenu,
         categoryController
@@ -91,6 +120,13 @@ public class ServicesPage extends javax.swing.JFrame {
         });
         
         loadServices();
+        
+        new controller.NavigationController(
+                this,
+                providerId,
+                "PROVIDER",
+                homeButton
+        );
     }
     
     
@@ -652,7 +688,8 @@ public class ServicesPage extends javax.swing.JFrame {
     }//GEN-LAST:event_aboutButtonActionPerformed
 
     private void menuButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_menuButtonActionPerformed
-        // TODO add your handling code here:
+        
+        popupMenu.show(menuButton, 0, menuButton.getHeight());
     }//GEN-LAST:event_menuButtonActionPerformed
 
     private void serviceTitleValActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_serviceTitleValActionPerformed

@@ -15,7 +15,7 @@ public class UserDAO {
     private final MySQLConnection database = new MySQLConnection();
 
     public User loginUser(String email, String password) {
-        return authenticate(email, password, "CUSTOMER");
+        return authenticate(email, password, null);
     }
 
     public User loginAdmin(String email, String password) {
@@ -25,7 +25,11 @@ public class UserDAO {
     private User authenticate(String email, String password, String requiredRole) {
 
         String sql = "SELECT user_id, email, password_hash, role "
-                   + "FROM users WHERE LOWER(email) = ? AND role = ?";
+                   + "FROM users WHERE LOWER(email) = ?";
+
+        if (requiredRole != null) {
+            sql += " AND role = ?";
+        }
 
         try (Connection connection = database.openConnection()) {
 
@@ -37,7 +41,10 @@ public class UserDAO {
             try (PreparedStatement statement = connection.prepareStatement(sql)) {
 
                 statement.setString(1, email.trim().toLowerCase());
-                statement.setString(2, requiredRole);
+
+                if (requiredRole != null) {
+                    statement.setString(2, requiredRole);
+                }
 
                 try (ResultSet result = statement.executeQuery()) {
 

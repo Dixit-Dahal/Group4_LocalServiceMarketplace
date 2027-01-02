@@ -17,14 +17,24 @@ public class ManageProviderExperience extends javax.swing.JFrame {
      * Creates new form ManageProviderExperience
      */
     public ManageProviderExperience() {
+        this(3);
+    }
+
+    public ManageProviderExperience(int providerId) {
         initComponents();
 
         setResizable(false);
         setLocationRelativeTo(null);
 
-        // Provider ID 3 for testing.
         ProviderExperienceController controller =
-                new ProviderExperienceController(3, this);
+                new ProviderExperienceController(providerId, this);
+
+        new controller.NavigationController(
+                this,
+                providerId,
+                "PROVIDER",
+                homeButton
+        );
     }
 
     /**

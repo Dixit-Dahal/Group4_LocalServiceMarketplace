@@ -115,7 +115,7 @@ public class ServiceRequestDAO {
                 + "FROM service_requests sr "
                 + "JOIN users u ON sr.customer_id = u.user_id "
                 + "WHERE sr.accepted_provider_id = ? "
-                + "AND sr.status IN ('ACCEPTED', 'COMPLETED', 'CANCELLED') "
+                + "AND sr.status IN ('OPEN', 'ACCEPTED', 'COMPLETED', 'CANCELLED') "
                 + "ORDER BY sr.created_at DESC";
 
         return getBookings(sql, providerId);
@@ -401,6 +401,36 @@ public class ServiceRequestDAO {
 
         } catch (SQLException e) {
             System.out.println("Error completing booking: " + e.getMessage());
+        }
+
+        return false;
+    }
+    
+    // Accepts an open booking assigned to this provider.
+    public boolean acceptBooking(int requestId, int providerId) {
+
+        String sql = "UPDATE service_requests "
+                + "SET status = 'ACCEPTED' "
+                + "WHERE request_id = ? "
+                + "AND accepted_provider_id = ? "
+                + "AND status = 'OPEN'";
+
+        try (Connection con = mySQL.openConnection()) {
+
+            if (con == null) {
+                return false;
+            }
+
+            try (PreparedStatement pstm = con.prepareStatement(sql)) {
+
+                pstm.setInt(1, requestId);
+                pstm.setInt(2, providerId);
+
+                return pstm.executeUpdate() == 1;
+            }
+
+        } catch (SQLException e) {
+            System.out.println("Error accepting booking: " + e.getMessage());
         }
 
         return false;

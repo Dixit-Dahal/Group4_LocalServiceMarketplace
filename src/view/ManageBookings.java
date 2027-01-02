@@ -38,24 +38,28 @@ public class ManageBookings extends javax.swing.JFrame {
     private static final java.util.logging.Logger logger =
             java.util.logging.Logger.getLogger(ManageBookings.class.getName());
 
+    
+    private final int providerId;
+    
     // Statistics labels.
     private JLabel completedCountLabel;
     private JLabel totalEarningsLabel;
 
-    public ManageBookings() {
+        public ManageBookings() {
+        this(3); // Retain standalone testing support.
+    }
 
+    public ManageBookings(int providerId) {
+        this.providerId = providerId;
         initComponents();
 
-        // Restore each tab's correct viewport.
         allScrollPane.setViewportView(allBookingsPanel);
         activeScrollPane.setViewportView(activeBookingsPanel);
         completedScrollPane.setViewportView(completedContentPanel);
         cancelledScrollPane.setViewportView(cancelledBookingsPanel);
 
-        // Add statistics labels.
         setupCompletedStatistics();
 
-        // Set chart panel dimensions.
         pieChartPanel.setPreferredSize(new Dimension(600, 350));
         pieChartPanel.setMinimumSize(new Dimension(600, 350));
         pieChartPanel.setLayout(new java.awt.BorderLayout());
@@ -70,6 +74,14 @@ public class ManageBookings extends javax.swing.JFrame {
 
         lineChartPanel.setBorder(
                 BorderFactory.createTitledBorder("Completed Bookings Over Time")
+        );
+
+        new ProviderBookingController(providerId, this);
+        new controller.NavigationController(
+                this,
+                providerId,
+                "PROVIDER",
+                homeButton
         );
     }
 
@@ -109,12 +121,14 @@ public class ManageBookings extends javax.swing.JFrame {
     // Displays all bookings assigned to the provider.
     public void displayAllBookings(
             List<ServiceRequest> bookings,
-            Consumer<ServiceRequest> onComplete) {
+            Consumer<ServiceRequest> onComplete,
+            Consumer<ServiceRequest> onAccept) {
 
         displayBookingsInPanel(
                 allBookingsPanel,
                 bookings,
                 onComplete,
+                onAccept,
                 "No bookings available."
         );
     }
@@ -128,6 +142,7 @@ public class ManageBookings extends javax.swing.JFrame {
                 activeBookingsPanel,
                 bookings,
                 onComplete,
+                null,
                 "No active bookings available."
         );
     }
@@ -139,6 +154,7 @@ public class ManageBookings extends javax.swing.JFrame {
         displayBookingsInPanel(
                 completedBookingsListPanel,
                 bookings,
+                null,
                 null,
                 "No completed bookings available."
         );
@@ -152,6 +168,7 @@ public class ManageBookings extends javax.swing.JFrame {
                 cancelledBookingsPanel,
                 bookings,
                 null,
+                null,
                 "No cancelled bookings available."
         );
     }
@@ -161,6 +178,7 @@ public class ManageBookings extends javax.swing.JFrame {
             JPanel panel,
             List<ServiceRequest> bookings,
             Consumer<ServiceRequest> onComplete,
+            Consumer<ServiceRequest> onAccept,
             String emptyMessage) {
 
         panel.removeAll();
@@ -184,6 +202,11 @@ public class ManageBookings extends javax.swing.JFrame {
                 card.setAlignmentX(Component.CENTER_ALIGNMENT);
 
                 if (onComplete != null) {
+                    if (onAccept != null) {
+                    card.setOnAcceptAction(
+                            () -> onAccept.accept(request)
+                    );
+                }
                     card.setOnCompleteAction(
                             () -> onComplete.accept(request)
                     );
@@ -392,8 +415,8 @@ public class ManageBookings extends javax.swing.JFrame {
         headerPanel = new javax.swing.JPanel();
         logoLabel1 = new javax.swing.JLabel();
         aboutButton = new javax.swing.JButton();
-        homeButton = new javax.swing.JButton();
         menuButton = new javax.swing.JButton();
+        homeButton = new javax.swing.JButton();
         profileButton = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -489,29 +512,29 @@ public class ManageBookings extends javax.swing.JFrame {
         aboutButton.addActionListener(this::aboutButtonActionPerformed);
         headerPanel.add(aboutButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(940, 40, -1, -1));
 
-        homeButton.setBackground(new java.awt.Color(239, 248, 253));
-        homeButton.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
-        homeButton.setForeground(new java.awt.Color(25, 105, 180));
-        homeButton.setText("Menu");
-        homeButton.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
-        homeButton.setBorderPainted(false);
-        homeButton.setContentAreaFilled(false);
-        homeButton.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        homeButton.setFocusPainted(false);
-        homeButton.addActionListener(this::homeButtonActionPerformed);
-        headerPanel.add(homeButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(1200, 40, -1, -1));
-
         menuButton.setBackground(new java.awt.Color(239, 248, 253));
-        menuButton.setFont(new java.awt.Font("Segoe UI", 0, 20)); // NOI18N
-        menuButton.setForeground(new java.awt.Color(24, 59, 99));
-        menuButton.setText("Home");
+        menuButton.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        menuButton.setForeground(new java.awt.Color(25, 105, 180));
+        menuButton.setText("Menu");
         menuButton.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
         menuButton.setBorderPainted(false);
         menuButton.setContentAreaFilled(false);
         menuButton.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         menuButton.setFocusPainted(false);
         menuButton.addActionListener(this::menuButtonActionPerformed);
-        headerPanel.add(menuButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(1070, 40, -1, -1));
+        headerPanel.add(menuButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(1200, 40, -1, -1));
+
+        homeButton.setBackground(new java.awt.Color(239, 248, 253));
+        homeButton.setFont(new java.awt.Font("Segoe UI", 0, 20)); // NOI18N
+        homeButton.setForeground(new java.awt.Color(24, 59, 99));
+        homeButton.setText("Home");
+        homeButton.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        homeButton.setBorderPainted(false);
+        homeButton.setContentAreaFilled(false);
+        homeButton.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        homeButton.setFocusPainted(false);
+        homeButton.addActionListener(this::homeButtonActionPerformed);
+        headerPanel.add(homeButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(1070, 40, -1, -1));
 
         profileButton.setBackground(new java.awt.Color(239, 248, 253));
         profileButton.setFont(new java.awt.Font("Segoe UI", 0, 20)); // NOI18N
@@ -534,13 +557,13 @@ public class ManageBookings extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_aboutButtonActionPerformed
 
-    private void homeButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_homeButtonActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_homeButtonActionPerformed
-
     private void menuButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_menuButtonActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_menuButtonActionPerformed
+
+    private void homeButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_homeButtonActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_homeButtonActionPerformed
 
     private void profileButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_profileButtonActionPerformed
         // TODO add your handling code here:
@@ -571,9 +594,6 @@ public class ManageBookings extends javax.swing.JFrame {
         java.awt.EventQueue.invokeLater(() -> {
 
             ManageBookings view = new ManageBookings();
-
-            ProviderBookingController controller =
-                    new ProviderBookingController(3, view);
 
             view.setVisible(true);
         });

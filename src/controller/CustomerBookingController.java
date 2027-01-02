@@ -22,6 +22,7 @@ public class CustomerBookingController {
     private final int customerId;
     private final CustomerManageBookings view;
     private final ServiceRequestDAO bookingDAO;
+    private final PaymentController paymentController = new PaymentController();
 
     private List<ServiceRequest> allBookings;
 
@@ -151,16 +152,28 @@ public class CustomerBookingController {
             javax.swing.JPanel panel,
             ServiceRequest request
     ) {
-
         CustomerBookingCard card = new CustomerBookingCard(request);
 
         card.setOnCancelAction(() -> cancelBooking(request));
 
-        panel.add(card);
+        String paymentStatus = paymentController.getPaymentStatus(
+                request.getRequestId(),
+                customerId
+        );
 
+        if ("PENDING".equalsIgnoreCase(paymentStatus)) {
+            card.setPaymentButtonText("Verify Payment");
+        } else if ("PAID".equalsIgnoreCase(paymentStatus)) {
+            card.setPaymentButtonText("Payment Completed");
+            card.setPaymentButtonEnabled(false);
+        }
+
+        card.setOnPaymentAction(() -> handlePayment(request, card));
+
+        panel.add(card);
         panel.add(javax.swing.Box.createVerticalStrut(15));
     }
-
+    
     // Handles booking cancellation.
     private void cancelBooking(ServiceRequest request) {
 
@@ -227,5 +240,76 @@ public class CustomerBookingController {
 
         panel.revalidate();
         panel.repaint();
+    }
+    
+    private void handlePayment(
+            ServiceRequest request,
+            CustomerBookingCard card
+    ) {
+        String paymentStatus = paymentController.getPaymentStatus(
+                request.getRequestId(),
+                customerId
+        );
+
+        if ("PAID".equalsIgnoreCase(paymentStatus)) {
+            JOptionPane.showMessageDialog(
+                    view,
+                    "This booking has already been paid.",
+                    "Payment Completed",
+                    JOptionPane.INFORMATION_MESSAGE
+            );
+            card.setPaymentButtonText("Payment Completed");
+            card.setPaymentButtonEnabled(false);
+            return;
+        }
+
+        if ("PENDING".equalsIgnoreCase(paymentStatus)) {
+            boolean verified = paymentController.verifyPayment(
+                    request,
+                    customerId
+            );
+
+            if (verified) {
+                JOptionPane.showMessageDialog(
+                        view,
+                        "Payment verified successfully!",
+                        "Payment Successful",
+                        JOptionPane.INFORMATION_MESSAGE
+                );
+                loadCustomerBookings();
+            } else {
+                JOptionPane.showMessageDialog(
+                        view,
+                        "Payment is not completed yet. Complete checkout in your browser, then click Verify Payment.",
+                        "Payment Pending",
+                        JOptionPane.INFORMATION_MESSAGE
+                );
+            }
+
+            return;
+        }
+
+        boolean started = paymentController.startCheckout(
+                request,
+                customerId
+        );
+
+        if (started) {
+            card.setPaymentButtonText("Verify Payment");
+
+            JOptionPane.showMessageDialog(
+                    view,
+                    "Checkout has been opened in your browser. Complete the payment there, then return and click Verify Payment.",
+                    "Checkout Opened",
+                    JOptionPane.INFORMATION_MESSAGE
+            );
+        } else {
+            JOptionPane.showMessageDialog(
+                    view,
+                    "Could not start checkout. Check your Stripe configuration and try again.",
+                    "Payment Error",
+                    JOptionPane.ERROR_MESSAGE
+            );
+        }
     }
 }

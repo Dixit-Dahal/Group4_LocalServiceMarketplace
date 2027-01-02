@@ -15,6 +15,7 @@ public class CustomerBookingCard extends javax.swing.JPanel {
 
     private ServiceRequest request;
     private Runnable onCancelAction;
+    private Runnable onPaymentAction;
 
     public CustomerBookingCard() {
         initComponents();
@@ -133,6 +134,12 @@ public class CustomerBookingCard extends javax.swing.JPanel {
         cancelBookingButton.setVisible(
                 "ACCEPTED".equalsIgnoreCase(status)
         );
+        
+        paymentButton.setVisible(
+                "ACCEPTED".equalsIgnoreCase(status)
+                && price != null
+                && price.compareTo(java.math.BigDecimal.ZERO) > 0
+        );
     }
 
     // Allows the controller to define the cancellation action.
@@ -146,7 +153,26 @@ public class CustomerBookingCard extends javax.swing.JPanel {
             }
         });
     }
+    
+    
+    public void setOnPaymentAction(Runnable action) {
+        this.onPaymentAction = action;
 
+        paymentButton.addActionListener(e -> {
+            if (onPaymentAction != null) {
+                onPaymentAction.run();
+            }
+        });
+    }
+
+    public void setPaymentButtonText(String text) {
+        paymentButton.setText(text);
+    }
+    
+    public void setPaymentButtonEnabled(boolean enabled) {
+        paymentButton.setEnabled(enabled);
+    }
+    
     public ServiceRequest getRequest() {
         return request;
     }
@@ -168,6 +194,7 @@ public class CustomerBookingCard extends javax.swing.JPanel {
         bookingStatusLabel = new javax.swing.JLabel();
         cancelBookingButton = new javax.swing.JButton();
         bookingPriceLabel = new javax.swing.JLabel();
+        paymentButton = new javax.swing.JButton();
 
         setBackground(new java.awt.Color(255, 255, 255));
         setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(66, 67, 68)));
@@ -207,13 +234,21 @@ public class CustomerBookingCard extends javax.swing.JPanel {
         cancelBookingButton.setText("Cancel Booking");
         cancelBookingButton.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         cancelBookingButton.setFocusable(false);
-        add(cancelBookingButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(950, 65, 200, 40));
+        add(cancelBookingButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(950, 60, 200, 40));
 
         bookingPriceLabel.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         bookingPriceLabel.setForeground(new java.awt.Color(35, 45, 60));
         bookingPriceLabel.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         bookingPriceLabel.setText("Agreed Price: Rs. 0.00");
         add(bookingPriceLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(650, 15, 250, 25));
+
+        paymentButton.setBackground(new java.awt.Color(40, 110, 200));
+        paymentButton.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        paymentButton.setForeground(java.awt.Color.white);
+        paymentButton.setText("Pay Now");
+        paymentButton.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        paymentButton.setFocusable(false);
+        add(paymentButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(950, 110, 200, 40));
     }// </editor-fold>//GEN-END:initComponents
 
 
@@ -224,6 +259,7 @@ public class CustomerBookingCard extends javax.swing.JPanel {
     private javax.swing.JLabel bookingPriceLabel;
     private javax.swing.JLabel bookingStatusLabel;
     private javax.swing.JButton cancelBookingButton;
+    private javax.swing.JButton paymentButton;
     private javax.swing.JLabel providerNameLabel;
     private javax.swing.JLabel serviceNameLabel;
     // End of variables declaration//GEN-END:variables
